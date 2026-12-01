@@ -242,7 +242,7 @@ export default function CountryHeader(): React.JSX.Element {
                   href={item.href}
                   className={`transition-all duration-200 hover:-translate-y-0.5 font-nav! font-bold tracking-widest flex items-center gap-1.5 text-xs xl:text-base ${isActive
                     ? 'text-white'
-                    : 'text-white/90 hover:text-white'
+                    : 'text-white'
                     }`}
                 >
                   {item.icon && <Icon icon={item.icon} className="w-4 h-4 xl:w-5 xl:h-5 text-white" />}

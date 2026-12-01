@@ -39,7 +39,7 @@ const SERVICE_COPY = {
     ],
   },
   business: {
-    name: "Business Solutions Services",
+    name: "Business Security Solutions",
     description: "SGA Security develops integrated security solutions based on each organisation's operational needs, combining personnel, procedures and technology to protect people and assets.",
     points: [
       "Security solutions tailored to business requirements.",
@@ -158,7 +158,7 @@ export interface ServiceData {
 // -------------------------------------------------------------------
 
 const securityGuarding: ServiceData = {
-    serviceName: 'Security Guarding',
+    serviceName: 'Guarding Services',
     serviceIcon: 'mdi:shield-account',
     serviceType: 'Corporate',
     heroImage: '/images/services/guarding.jpg',
@@ -166,7 +166,7 @@ const securityGuarding: ServiceData = {
     heroTitle: 'Professional Security Personnel for Your Business',
     heroDescription:
         'Our trained security guards provide round-the-clock protection for your business premises, assets, and personnel. With extensive experience and rigorous training, our security personnel are equipped to handle various security challenges across {country}.',
-    overviewTitle: 'About Security Guarding',
+    overviewTitle: 'About Guarding Services',
     overviewDescription:
         'Security guarding is the foundation of physical security for businesses, providing visible deterrence and immediate response capabilities. Our security guards undergo comprehensive training in access control, patrol procedures, incident reporting, and emergency response. They serve as the first line of defense, monitoring entry points, conducting regular patrols, and maintaining a visible security presence that deters potential threats. Our guards are trained to be professional, courteous, and observant, ensuring they can identify and respond to security concerns while maintaining positive interaction with authorized personnel and visitors. For corporate clients, our security guarding services are tailored to business environments, including office buildings, warehouses, manufacturing facilities, and retail locations.',
     overviewImage: '/images/services/guarding.jpg',
@@ -180,9 +180,11 @@ const securityGuarding: ServiceData = {
         { title: 'Business-Focused', description: 'Security solutions tailored to corporate environments and business operations.' },
     ],
     relatedServices: [
-        { image: '/images/group/guarding.png', category: 'Security Service', title: 'Risk Assessment', summary: 'Comprehensive security audits for your business.', link: '/{cc}/services/corporate/risk-assessment' },
+        { image: '/images/group/guarding.png', category: 'Security Service', title: 'Risk Assessment Services', summary: 'Comprehensive security audits for your business.', link: '/{cc}/services/corporate/risk-assessment' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
     ],
-    metaTitle: 'Security Guarding Services - SGA Security {country}',
+    metaTitle: 'Guarding Services - SGA Security {country}',
     metaDescription: 'Professional on-site security personnel trained to protect your business assets and ensure safety in {country}. 24/7 security guarding services for corporate clients.',
 }
 
@@ -208,7 +210,9 @@ const riskAssessment: ServiceData = {
         { title: 'Implementation Support', description: 'Guidance on implementing recommended security improvements.' },
     ],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
     ],
     metaTitle: `${SERVICE_COPY.risk.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.risk.description,
@@ -247,9 +251,9 @@ const courier: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
-        { image: '/images/services/tracking.jpg', category: 'Security Service', title: 'Fleet Tracking', summary: 'Real-time tracking of vehicles, assets and drivers.', link: '/{cc}/services/corporate/tracking' },
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/tracking.jpg', category: 'Security Service', title: 'Electronic Cargo Tracking System', summary: 'Real-time tracking of vehicles, assets and drivers.', link: '/{cc}/services/corporate/tracking' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
     ],
     metaTitle: `${SERVICE_COPY.courier.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.courier.description,
@@ -285,7 +289,9 @@ const alarmResponse: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
+        { image: '/images/services/control-room.jpg', category: 'Security Service', title: 'Control Room Services', summary: '24/7 monitored control room coordinating response.', link: '/{cc}/services/corporate/control-room' },
     ],
     metaTitle: `${SERVICE_COPY.alarm.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.alarm.description,
@@ -307,8 +313,9 @@ const fleetTracking: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/cit.jpg', category: 'Security Service', title: 'CIT & Cash Management', summary: 'Armoured cash transport and secure cash handling.', link: '/{cc}/services/corporate/cit-and-cash-management' },
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/cit.jpg', category: 'Security Service', title: 'CIT & Cash Management Services', summary: 'Armoured cash transport and secure cash handling.', link: '/{cc}/services/corporate/cit-and-cash-management' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
     ],
     metaTitle: `${SERVICE_COPY.tracking.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.tracking.description,
@@ -330,9 +337,9 @@ const cashManagement: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
-        { image: '/images/services/tracking.jpg', category: 'Security Service', title: 'Fleet Tracking', summary: 'Real-time tracking of vehicles, assets and drivers.', link: '/{cc}/services/corporate/tracking' },
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/tracking.jpg', category: 'Security Service', title: 'Electronic Cargo Tracking System', summary: 'Real-time tracking of vehicles, assets and drivers.', link: '/{cc}/services/corporate/tracking' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
     ],
     metaTitle: `${SERVICE_COPY.cash.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.cash.description,
@@ -355,8 +362,9 @@ const securityDogs: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
     ],
     metaTitle: `${SERVICE_COPY.k9.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.k9.description,
@@ -379,8 +387,9 @@ const cctv: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/control-room.jpg', category: 'Security Service', title: 'Control Room Services', summary: '24/7 monitored control room coordinating response.', link: '/{cc}/services/corporate/control-room' },
     ],
     metaTitle: `${SERVICE_COPY.cctv.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.cctv.description,
@@ -402,9 +411,9 @@ const fireDetection: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
         { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
     ],
     metaTitle: `${SERVICE_COPY.fire.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.fire.description,
@@ -426,9 +435,9 @@ const controlRoom: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
         { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
     ],
     metaTitle: `${SERVICE_COPY.controlRoom.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.controlRoom.description,
@@ -450,9 +459,9 @@ const reception: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
         { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
-        { image: '/images/services/control-room.jpg', category: 'Security Service', title: 'Control Room', summary: '24/7 monitored control room coordinating response.', link: '/{cc}/services/corporate/control-room' },
+        { image: '/images/services/control-room.jpg', category: 'Security Service', title: 'Control Room Services', summary: '24/7 monitored control room coordinating response.', link: '/{cc}/services/corporate/control-room' },
     ],
     metaTitle: `${SERVICE_COPY.reception.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.reception.description,
@@ -474,8 +483,9 @@ const closeProtection: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
     ],
     metaTitle: `${SERVICE_COPY.closeProtection.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.closeProtection.description,
@@ -497,9 +507,9 @@ const businessSolutions: ServiceData = {
     featuresTitle: '',
     features: [],
     relatedServices: [
-        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/services/guarding.jpg', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel for your business.', link: '/{cc}/services/corporate/security-guarding' },
         { image: '/images/services/cctv.jpg', category: 'Security Service', title: 'CCTV Services', summary: 'CCTV, access control and alarm systems.', link: '/{cc}/services/corporate/cctv' },
-        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
+        { image: '/images/services/alarm-response.jpg', category: 'Security Service', title: 'Alarm Response Services', summary: 'Monitored alarms with armed response teams on call.', link: '/{cc}/services/corporate/alarm-response' },
     ],
     metaTitle: `${SERVICE_COPY.business.name} - SGA Security {country}`,
     metaDescription: SERVICE_COPY.business.description,
@@ -727,8 +737,8 @@ export const individualServicesMenu: MenuService[] = [
 
 export const corporateServicesMenu: MenuService[] = [
   {
-    title: 'Business Solutions Services',
-    path: '/services/corporate/business-solutions',
+    title: 'Business Security Solutions',
+    path: 'https://www.sgasecurity.com/home-security-solution/',
     description: SERVICE_COPY.business.description,
     imageUrl: '/images/group/core-services/guarding.jpg',
   },

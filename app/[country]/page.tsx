@@ -68,7 +68,6 @@ export default async function CountryHomePage({ params }: Props) {
                     }}
                     customLayout={true}
                     smallTitle={data.about.title}
-                    h3Title={`SGA Security ${c.name}`}
                     h2Title={data.about.largeTitle}
                     customDescription={data.about.description}
                     buttonText="Discover Our Story"

@@ -222,13 +222,6 @@ export default function DocumentPreviewModal({
                         </div>
 
                         <div className="flex shrink-0 items-center justify-self-end gap-2">
-                            <a
-                                href={`/api/documents/download/${encodeURIComponent(title)}.pdf?url=${encodeURIComponent(fileUrl)}`}
-                                aria-label="Download PDF"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white"
-                            >
-                                <Icon icon="solar:download-minimalistic-broken" className="h-5 w-5" />
-                            </a>
                             <button
                                 type="button"
                                 onClick={onClose}
