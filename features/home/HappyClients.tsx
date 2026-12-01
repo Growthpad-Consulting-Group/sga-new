@@ -29,8 +29,12 @@ const clients: Client[] = (() => {
   return list
 })()
 
-// Industry filters, in the order they first appear across the countries
-const filterOptions: string[] = ['ALL', ...Array.from(new Set(clients.map((client) => client.category)))]
+// Industry filters, in the order they first appear across the countries, with "Other Industries" last
+const filterOptions: string[] = [
+  'ALL',
+  ...Array.from(new Set(clients.map((client) => client.category)))
+    .sort((a, b) => Number(a === 'Other Industries') - Number(b === 'Other Industries')),
+]
 
 export default function HappyClients() {
   const [activeFilter, setActiveFilter] = useState('ALL')
@@ -50,7 +54,7 @@ export default function HappyClients() {
   const loopedPages = pages.length > 1 ? [...pages, pages[0]] : pages
 
   const [hovered, setHovered] = useState(false)
-  const carousel = useInfiniteCarousel(pages.length, 1, hovered ? 0 : 10000)
+  const carousel = useInfiniteCarousel(pages.length, 1, hovered ? 0 : 6000)
 
   const handleFilterChange = (filter: string) => {
     setActiveFilter(filter)

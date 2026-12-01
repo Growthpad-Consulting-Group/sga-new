@@ -98,7 +98,7 @@ export default function ServicePageTemplate({
         if (relatedPaused || !relatedServices || relatedServices.length <= relatedPerView) return
         const timer = setInterval(() => {
             setRelatedServicesIndex((prev) => (prev >= relatedServices.length - relatedPerView ? 0 : prev + 1))
-        }, 10000)
+        }, 6000)
         return () => clearInterval(timer)
     }, [relatedPaused, relatedServices, relatedPerView])
 
