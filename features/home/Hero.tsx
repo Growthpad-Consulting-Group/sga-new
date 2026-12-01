@@ -154,7 +154,6 @@ export default function Hero({
                     mainText = parts.slice(1).join(separator) // Join remaining parts
                   }
 
-                  const isGroupPage = !countryName || countryName === 'SGA Group'
 
                   const handleClick = (e: React.MouseEvent) => {
                     if (button.onClick) {
@@ -162,17 +161,7 @@ export default function Hero({
                       return
                     }
 
-                    // On group page, trigger modal for regional selection
-                    if (isGroupPage && (button.href.includes('/services/individual') || button.href.includes('/services/corporate'))) {
-                      e.preventDefault()
-                      const path = button.href.includes('/services/individual') 
-                        ? '/services/individual' 
-                        : '/services/corporate'
-                      openCountryModal(path)
-                      return
-                    }
-                    
-                    // On country pages, navigation happens normally via href
+                    // Navigation happens via the href (group cards open the group services pages)
                   }
 
                   // Check if button should be rendered simply (for rounded-full buttons)

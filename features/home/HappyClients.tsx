@@ -29,13 +29,17 @@ const clients: Client[] = (() => {
   return list
 })()
 
-// Industry filters, in the order they first appear across the countries, with "Other Industries" last
+// Industry filters: Financial Institutions and Multinationals first, then the rest in the order they
+// first appear across the countries, with "Other Industries" last
+const FIRST_FILTERS = ['Diplomatic Missions', 'Financial Institutions', 'Multinationals']
+const LAST_FILTERS = ['Other Industries']
+const industryNames = Array.from(new Set(clients.map((client) => client.category)))
 const filterOptions: string[] = [
   'ALL',
-  ...Array.from(new Set(clients.map((client) => client.category)))
-    .sort((a, b) => Number(a === 'Other Industries') - Number(b === 'Other Industries')),
+  ...FIRST_FILTERS.filter((name) => industryNames.includes(name)),
+  ...industryNames.filter((name) => !FIRST_FILTERS.includes(name) && !LAST_FILTERS.includes(name)),
+  ...LAST_FILTERS.filter((name) => industryNames.includes(name)),
 ]
-
 export default function HappyClients() {
   const [activeFilter, setActiveFilter] = useState('ALL')
 
