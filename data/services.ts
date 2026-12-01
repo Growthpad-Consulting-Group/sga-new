@@ -123,6 +123,8 @@ export interface ServiceData {
     serviceIcon: string
     serviceType: 'Individual' | 'Corporate'
     heroImage: string
+    /** Optional extra photos for the hero slider; heroImage is used when this is empty */
+    heroImages?: string[]
     heroTitle: string
     /** Use `{country}` as placeholder for country name e.g. "Kenya" */
     heroDescription: string
@@ -160,6 +162,7 @@ const securityGuarding: ServiceData = {
     serviceIcon: 'mdi:shield-account',
     serviceType: 'Corporate',
     heroImage: '/images/services/guarding.jpg',
+    heroImages: ['/images/services/guarding.jpg', '/images/services/guarding-2.jpg', '/images/services/guarding-3.jpg'],
     heroTitle: 'Professional Security Personnel for Your Business',
     heroDescription:
         'Our trained security guards provide round-the-clock protection for your business premises, assets, and personnel. With extensive experience and rigorous training, our security personnel are equipped to handle various security challenges across {country}.',
@@ -232,6 +235,7 @@ const courier: ServiceData = {
     serviceIcon: 'mdi:truck-fast',
     serviceType: 'Corporate',
     heroImage: '/images/services/courier.jpg',
+    heroImages: ['/images/services/courier.jpg', '/images/services/courier-2.jpg'],
     heroTitle: SERVICE_COPY.courier.name,
     heroDescription: SERVICE_COPY.courier.description,
     overviewTitle: 'About Courier Services',
@@ -256,6 +260,7 @@ const alarmResponse: ServiceData = {
     serviceIcon: 'mdi:bell-ring',
     serviceType: 'Corporate',
     heroImage: '/images/services/alarm-response.jpg',
+    heroImages: ['/images/services/alarm-response.jpg', '/images/services/alarm-response-2.jpg'],
     heroTitle: SERVICE_COPY.alarm.name,
     heroDescription: SERVICE_COPY.alarm.description,
     overviewTitle: 'About Alarm Response',
@@ -338,6 +343,7 @@ const securityDogs: ServiceData = {
     serviceIcon: 'mdi:dog',
     serviceType: 'Corporate',
     heroImage: '/images/services/k9.jpg',
+    heroImages: ['/images/services/k9.jpg', '/images/services/k9-2.jpg', '/images/services/k9-3.jpg'],
     heroTitle: SERVICE_COPY.k9.name,
     heroDescription: SERVICE_COPY.k9.description,
     overviewTitle: 'About K-9 Services',
@@ -361,6 +367,7 @@ const cctv: ServiceData = {
     serviceIcon: 'mdi:cctv',
     serviceType: 'Corporate',
     heroImage: '/images/services/cctv.jpg',
+    heroImages: ['/images/services/cctv.jpg', '/images/services/cctv-2.jpg', '/images/services/cctv-3.jpg'],
     heroTitle: SERVICE_COPY.cctv.name,
     heroDescription: SERVICE_COPY.cctv.description,
     overviewTitle: 'About CCTV Services',
