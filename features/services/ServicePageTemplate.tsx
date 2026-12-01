@@ -189,7 +189,7 @@ export default function ServicePageTemplate({
                         </motion.div>
 
                         {/* Right Column - Image */}
-                        <div className="w-full lg:max-w-[85%] xl:max-w-[440px] lg:ml-auto">
+                        <div className="w-full lg:max-w-[92%] xl:max-w-[520px] lg:ml-auto">
                             <div className="flex items-center gap-3">
                                 {heroPhotos.length > 1 && (
                                     <button
