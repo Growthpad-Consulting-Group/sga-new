@@ -8,7 +8,8 @@ import { Link } from 'next-view-transitions'
 import SectionSeparator from '@/components/ui/SectionSeparator'
 import { useEnquiryModal } from '@/contexts/EnquiryModalContext'
 import Button from '@/components/ui/Button'
-import { CarouselArrows, useInfiniteCarousel } from '@/components/ui/Carousel'
+import { CarouselArrows } from '@/components/ui/Carousel'
+import PhotoSlider from '@/components/ui/PhotoSlider'
 
 interface ServicePageTemplateProps {
     serviceName?: string
@@ -141,9 +142,6 @@ export default function ServicePageTemplate({
 
     // Hero photos: a slider when a service has several, otherwise the single hero image
     const heroPhotos = heroImages.length > 0 ? heroImages : heroImage ? [heroImage] : []
-    const heroCarousel = useInfiniteCarousel(heroPhotos.length, 1, 6000)
-    // The first photo is repeated at the end so the loop looks continuous
-    const loopedHeroPhotos = heroPhotos.length > 1 ? [...heroPhotos, heroPhotos[0]] : heroPhotos
 
     return (
         <>
@@ -188,72 +186,15 @@ export default function ServicePageTemplate({
 
                         </motion.div>
 
-                        {/* Right Column - Image */}
-                        <div className="w-full lg:max-w-[92%] xl:max-w-[520px] lg:ml-auto">
-                            <div className="flex items-center gap-3">
-                                {heroPhotos.length > 1 && (
-                                    <button
-                                        type="button"
-                                        onClick={heroCarousel.previous}
-                                        disabled={!heroCarousel.canMove}
-                                        aria-label="Previous photo"
-                                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-dark-charcoal text-dark-charcoal transition-colors hover:border-primary-orange hover:text-primary-orange disabled:opacity-40"
-                                    >
-                                        <Icon icon="solar:arrow-left-bold" width={18} />
-                                    </button>
-                                )}
-
-                                <div className="relative w-full min-w-0 flex-1 aspect-4/3 lg:aspect-square overflow-hidden rounded-3xl shadow-2xl">
-                                    <div
-                                        className="absolute inset-0 flex"
-                                        style={heroCarousel.trackStyle}
-                                        onTransitionEnd={heroCarousel.handleTransitionEnd}
-                                    >
-                                        {loopedHeroPhotos.map((photo, index) => (
-                                            <div key={index} className="relative h-full w-full shrink-0" aria-hidden={index >= heroPhotos.length || undefined}>
-                                                <Image
-                                                    src={photo}
-                                                    alt={`${serviceName} Service - ${heroTitle}`}
-                                                    fill
-                                                    className="object-cover"
-                                                    priority={index === 0}
-                                                    sizes="(min-width: 1024px) 50vw, 100vw"
-                                                />
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {heroPhotos.length > 1 && (
-                                    <button
-                                        type="button"
-                                        onClick={heroCarousel.next}
-                                        disabled={!heroCarousel.canMove}
-                                        aria-label="Next photo"
-                                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-dark-charcoal text-dark-charcoal transition-colors hover:border-primary-orange hover:text-primary-orange disabled:opacity-40"
-                                    >
-                                        <Icon icon="solar:arrow-right-bold" width={18} />
-                                    </button>
-                                )}
-                            </div>
-
-                            {heroPhotos.length > 1 && (
-                                <div className="mt-6 flex items-center justify-center gap-2">
-                                    {heroPhotos.map((_, i) => (
-                                        <button
-                                            key={i}
-                                            type="button"
-                                            onClick={() => heroCarousel.goTo(i)}
-                                            className={`rounded-full transition-all duration-300 ${heroCarousel.currentIndex % heroPhotos.length === i
-                                                ? 'bg-primary-orange w-8 h-2'
-                                                : 'bg-dark-charcoal/30 w-2 h-2'
-                                                }`}
-                                            aria-label={`Show photo ${i + 1}`}
-                                        />
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                        {/* Right Column - Photo slider */}
+                        <PhotoSlider
+                            photos={heroPhotos}
+                            alt={`${serviceName} Service - ${heroTitle}`}
+                            sizes="(min-width: 1024px) 50vw, 100vw"
+                            priority
+                            className="lg:max-w-[92%] xl:max-w-[520px] lg:ml-auto"
+                            photoClassName="aspect-4/3 lg:aspect-square rounded-3xl shadow-2xl"
+                        />
                     </div>
 
                 </div>

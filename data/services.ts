@@ -557,6 +557,7 @@ export interface ServiceDetail {
     handlePoints?: string[]
     featuresTitle?: string
     features: ServiceFeature[]
+    heroImages?: string[]
     sections?: { title: string; paragraphs: string[]; pointsIntro?: string; points?: string[] }[]
 }
 
@@ -569,6 +570,7 @@ export function getServiceDetail(path: string, countryName: string, countryCode:
     return {
         overviewTitle: r.overviewTitle,
         overviewDescription: r.overviewDescription,
+        heroImages: r.heroImages,
         handlePointsTitle: r.handlePointsTitle,
         handlePointsIntro: r.handlePointsIntro,
         handlePoints: r.handlePoints,

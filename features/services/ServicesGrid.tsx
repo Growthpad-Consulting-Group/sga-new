@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Icon } from '@iconify/react'
 import Button from '@/components/ui/Button'
+import PhotoSlider from '@/components/ui/PhotoSlider'
 import Modal from '@/components/ui/Modal'
 import type { ServiceDetail } from '@/data/services'
 import { useEnquiryModal } from '@/contexts/EnquiryModalContext'
@@ -54,6 +55,7 @@ export default function ServicesGrid({ services, country, type, isIndividual, co
         }
         setSelected(service)
     }
+
 
     // Services that open in the modal, in grid order, so prev/next move through them and wrap around
     const navigable = services.filter((service) => Boolean(service.href) && !service.href?.startsWith('http'))
@@ -162,8 +164,16 @@ export default function ServicesGrid({ services, country, type, isIndividual, co
                 {selected && (
                     <div className="md:flex md:min-h-full">
                         {/* Image column */}
-                        <div className="relative h-56 w-full shrink-0 md:sticky md:top-0 md:h-[85vh] md:w-2/5 md:self-start">
-                            <Image src={selected.heroImage} alt={selected.serviceName} fill className="object-cover" />
+                        <div className="h-56 w-full shrink-0 md:sticky md:top-0 md:h-[85vh] md:w-2/5 md:self-start">
+                            <PhotoSlider
+                                photos={selected.detail?.heroImages?.length ? selected.detail.heroImages : [selected.heroImage]}
+                                alt={selected.serviceName}
+                                sizes="(min-width: 768px) 40vw, 100vw"
+                                className="h-full"
+                                photoClassName="h-full rounded-none"
+                                showArrows={false}
+                                dotsOverlay
+                            />
                         </div>
 
                         {/* Information column */}
