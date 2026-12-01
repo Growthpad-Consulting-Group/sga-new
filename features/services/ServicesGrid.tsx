@@ -164,7 +164,7 @@ export default function ServicesGrid({ services, country, type, isIndividual, co
                                 <p className="text-dark-charcoal leading-relaxed">{selected.heroDescription}</p>
                             </div>
 
-                            {selected.detail?.overviewDescription && (
+                            {selected.detail?.overviewDescription && selected.detail.overviewDescription !== selected.heroDescription && (
                                 <div className="space-y-4 text-dark-charcoal leading-relaxed">
                                     {selected.detail.overviewTitle && (
                                         <h4 className="text-xl font-bold text-dark-charcoal">{selected.detail.overviewTitle}</h4>
@@ -201,7 +201,7 @@ export default function ServicesGrid({ services, country, type, isIndividual, co
                                     )}
                                     <div className="grid gap-4 sm:grid-cols-2">
                                         {selected.detail.features.map((feature) => (
-                                            <div key={feature.title} className="rounded-2xl border border-gray-200 p-4">
+                                            <div key={feature.title} className="rounded-2xl border border-gray-200 p-4 transition-all duration-300 hover:scale-[1.02] hover:bg-gray-50 hover:shadow-xl hover:shadow-primary-orange/10">
                                                 <p className="font-bold text-dark-charcoal mb-1">{feature.title}</p>
                                                 <p className="text-sm text-gray-700 leading-relaxed">{feature.description}</p>
                                             </div>

@@ -80,9 +80,18 @@ export default function About({
                 </div>
               )}
               {h2Title && (
-                <h2 className="text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold text-primary-orange pt-4 md:whitespace-nowrap">
-                  {h2Title}
-                </h2>
+                h3Title ? (
+                  <h2 className="text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold text-primary-orange pt-4 md:whitespace-nowrap">
+                    {h2Title}
+                  </h2>
+                ) : (
+                  /* Without an h3 the h2 carries the divider line */
+                  <div className="section-title-container w-full">
+                    <h2 className="text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold text-primary-orange pt-4 md:whitespace-nowrap">
+                      {h2Title}
+                    </h2>
+                  </div>
+                )
               )}
               {customDescription && (
                 <p className="text-base font-normal md:text-2xl lg:text-base xl:text-xl text-dark-charcoal pb-4">
