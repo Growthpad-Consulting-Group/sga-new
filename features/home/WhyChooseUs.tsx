@@ -105,7 +105,7 @@ export default function WhyChooseUs({
   }, [accordionItems])
 
   return (
-    <section id="why-choose-us" className={`flex items-center justify-center ${backgroundColor} relative py-16 md:py-24 overflow-x-hidden`}>
+    <section id="why-choose-us" className={`flex items-center justify-center ${backgroundColor} relative ${compact ? 'pt-10 pb-16 md:pt-14 md:pb-24' : 'py-16 md:py-24'} overflow-x-hidden`}>
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -119,11 +119,14 @@ export default function WhyChooseUs({
         viewport={{ once: true }}
         className="mb-8 w-full"
       >
-        <div className="section-title-container w-full pb-1!">
-          <h2 className="section-title text-2xl md:text-3xl lg:text-4xl font-bold text-primary-orange">
-            {title ?? `Why ${countryName} trusts SGA Security`}
-          </h2>
-        </div>
+        {/* An empty title hides the heading, e.g. when the page already has one */}
+        {title !== '' && (
+          <div className="section-title-container w-full pb-1!">
+            <h2 className="section-title text-2xl md:text-3xl lg:text-4xl font-bold text-primary-orange">
+              {title ?? `Why ${countryName} trusts SGA Security`}
+            </h2>
+          </div>
+        )}
         {subtitle && (
           <p className="text-sm font-normal md:text-2xl lg:text-base xl:text-xl text-dark-charcoal">
             {subtitle}
