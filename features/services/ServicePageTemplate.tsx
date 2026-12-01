@@ -10,6 +10,7 @@ import { useEnquiryModal } from '@/contexts/EnquiryModalContext'
 import Button from '@/components/ui/Button'
 import { CarouselArrows } from '@/components/ui/Carousel'
 import PhotoSlider from '@/components/ui/PhotoSlider'
+import Breadcrumb from '@/components/ui/Breadcrumb'
 
 interface ServicePageTemplateProps {
     serviceName?: string
@@ -148,6 +149,13 @@ export default function ServicePageTemplate({
             {/* Hero Section */}
             <section id="hero" className="bg-white text-dark-charcoal pt-32 sm:pt-40 lg:pt-48 pb-12 relative overflow-hidden">
                 <div className="container-fluid mx-auto">
+                    <Breadcrumb
+                        className="pt-2"
+                        items={[
+                            { label: `${serviceType} Services`, href: `${countryCode ? `/${countryCode}` : ''}/services/${serviceType === 'Individual' ? 'individual' : 'corporate'}` },
+                            { label: serviceName },
+                        ]}
+                    />
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start lg:items-center py-8">
                         {/* Left Column - Content */}
                         <motion.div

@@ -20,7 +20,8 @@ export default function ServicesTypeHero({
 
     return (
         <section className="bg-gray-100 pt-40 pb-6 xl:pt-48 md:pb-8">
-            <div className="container-fluid mx-auto flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="container-fluid mx-auto">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <div>
                     <p className="text-sm md:text-base font-normal uppercase tracking-wide text-dark-charcoal">
                         {isIndividual ? 'Individual' : 'Corporate'} Services
@@ -32,6 +33,7 @@ export default function ServicesTypeHero({
                 <Button href={switchHref} variant="solid" size="small" className="w-auto shrink-0">
                     Explore {isIndividual ? 'Corporate' : 'Individual'} Services
                 </Button>
+            </div>
             </div>
         </section>
     )
