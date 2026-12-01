@@ -7,6 +7,8 @@ import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp'
 import SectionSeparator from '@/components/ui/SectionSeparator'
 import { industriesData, resolveIndustryData } from '@/data/industries-data'
 import { countryIndustries, type CountryCodeWithIndustries } from '@/data/industry-clients'
+import { kenyaIndustryDescriptions, ugIndustryDescriptions, tanzaniaIndustryDescriptions } from '@/data/industry-descriptions'
+import IndustriesCta from '@/features/industries/IndustriesCta'
 import type { CountryContact } from '@/data/countries-data'
 
 // Some industry images referenced in the data haven't been uploaded yet —
@@ -32,6 +34,13 @@ export default function IndustriesPageContent({ country, countryCode }: Industri
         ? countryIndustries[countryCode as CountryCodeWithIndustries]
         : undefined
 
+    // Country-specific descriptions, keyed by industry id (Kenya, Uganda) or slug (Tanzania)
+    const countryDescriptions: Record<string, string> =
+        countryCode === 'ke' ? kenyaIndustryDescriptions
+        : countryCode === 'ug' ? ugIndustryDescriptions
+        : countryCode === 'tz' ? tanzaniaIndustryDescriptions
+        : {}
+
     const industries = Object.entries(industriesData).map(([slug, data]) => {
         const resolved = resolveIndustryData(data, 'East Africa', '')
         return {
@@ -51,23 +60,23 @@ export default function IndustriesPageContent({ country, countryCode }: Industri
                 {country ? (
                     <WhyChooseUs
                         countryName={country.name}
-                        title="Industries We Serve"
-                        subtitle="Security Solutions for Every Industry"
+                        title=""
+                        subtitle=""
                         backgroundColor="bg-light-grey"
                         compact
                         accordionItems={ownIndustries
                             ? ownIndustries.map((industry) => ({
                                 id: industry.id,
                                 title: industry.title,
-                                description: industry.descriptionFrom
+                                description: countryDescriptions[industry.id] ?? (industry.descriptionFrom
                                     ? industriesData[industry.descriptionFrom]?.overviewDescription ?? ''
-                                    : '',
+                                    : ''),
                                 clients: industry.clients,
                             }))
                             : industries.map((industry) => ({
                                 id: industry.slug,
                                 title: industry.industryName,
-                                description: industry.description,
+                                description: countryDescriptions[industry.slug] ?? industry.description,
                                 image: industry.image,
                             }))}
                         image={industries[0]?.image}
@@ -76,6 +85,7 @@ export default function IndustriesPageContent({ country, countryCode }: Industri
                     <IndustriesAccordion industries={industries} />
                 )}
             </div>
+            {country ? <IndustriesCta /> : null}
             {country ? (
                 <FloatingWhatsApp
                     singleCountry={true}

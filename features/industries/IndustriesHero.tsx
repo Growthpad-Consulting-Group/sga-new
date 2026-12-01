@@ -31,8 +31,11 @@ export default function IndustriesHero(): React.JSX.Element {
                 Industries We Serve
               </p>
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-primary-orange">Security Solutions Tailored to Every Sector</span>
+                <span className="text-primary-orange">Security Solutions for Every Industry</span>
               </h1>
+              <p className="text-sm md:text-base lg:text-sm xl:text-base text-white/90">
+                Every sector faces distinct operational risks. SGA Security integrates vetted personnel, advanced surveillance technology, and tailored response protocols to safeguard people, assets, and business continuity across East Africa.
+              </p>
             </motion.div>
           </div>
         </div>
