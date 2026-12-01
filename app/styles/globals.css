@@ -250,7 +250,7 @@
   }
 
   /* Buttons use Helvetica Neue */
-  button {
+  button:not(.font-nav\!) {
     @apply font-heading! tracking-tight-0!;
   }
 }
