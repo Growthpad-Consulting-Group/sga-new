@@ -314,10 +314,10 @@ export default function Header() {
                     <div key={item.href} className="relative">
                       <button
                         onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                        className={`transition-all duration-200 hover:-translate-y-0.5 font-nav font-bold tracking-widest flex items-center gap-1.5 text-xs xl:text-base ${getNavTextColor(false)}`}
+                        className={`transition-all duration-200 hover:-translate-y-0.5 font-nav! font-bold tracking-widest flex items-center gap-0.5 text-xs xl:text-base ${getNavTextColor(false)}`}
                       >
                         {item.label}
-                        <Icon icon="mdi:plus" className="w-4 h-4 xl:w-5 xl:h-5" />
+                        <Icon icon="mdi:plus" className="-mt-2 h-3.5 w-3.5 xl:h-4 xl:w-4" />
                       </button>
                       <AnimatePresence>
                         {servicesDropdownOpen && (

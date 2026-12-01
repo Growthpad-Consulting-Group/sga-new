@@ -154,7 +154,6 @@ export const countryIndustries: Record<CountryCodeWithIndustries, CountryIndustr
         { name: 'Embassy of Iceland', logo: 'embassy-of-iceland.jpg' },
         { name: 'Embassy of Uganda', logo: 'embassy-of-uganda.png' },
         { name: 'GIZ', logo: 'giz.jpg' },
-        { name: 'Kenya High Commission', logo: 'kenya-high-commission.jpg' },
         { name: 'Royal Danish Embassy', logo: 'royal-danish-embassy-logo.jpg' },
       ],
     },
