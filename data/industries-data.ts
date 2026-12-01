@@ -56,7 +56,7 @@ const banking: IndustryData = {
     ],
     relatedServices: [
         { image: '/images/ug/residentials.png', category: 'Security Service', title: 'Alarm & Response', summary: '24/7 monitoring with rapid deployment.', link: '/{cc}/services/individual/24-7-monitoring' },
-        { image: '/images/ug/education.png', category: 'Security Service', title: 'Security Guarding', summary: 'Professional guards for financial institutions.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/ug/education.png', category: 'Security Service', title: 'Guarding Services', summary: 'Professional guards for financial institutions.', link: '/{cc}/services/corporate/security-guarding' },
     ],
     metaTitle: 'Banking & Finance Security - SGA Security {country}',
     metaDescription: 'High-security solutions for banks, financial institutions, and ATMs in {country}. Protecting financial assets, staff, and customers with advanced security systems.',
@@ -80,9 +80,9 @@ const diplomatic: IndustryData = {
         { title: 'Residential compounds for diplomatic staff', description: 'Comprehensive security coverage to protect diplomatic personnel and their families.' },
     ],
     relatedServices: [
-        { image: '/images/ug/residentials.png', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/ug/residentials.png', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel.', link: '/{cc}/services/corporate/security-guarding' },
         { image: '/images/ug/education.png', category: 'Security Service', title: 'Electronic Security', summary: 'Advanced surveillance and access control.', link: '/{cc}/services/corporate/electronic-security' },
-        { image: '/images/ug/healthcare.png', category: 'Security Service', title: 'Risk Assessment', summary: 'Comprehensive security audits.', link: '/{cc}/services/corporate/risk-assessment' },
+        { image: '/images/ug/healthcare.png', category: 'Security Service', title: 'Risk Assessment Services', summary: 'Comprehensive security audits.', link: '/{cc}/services/corporate/risk-assessment' },
     ],
     metaTitle: 'Diplomatic & Government Security - SGA Security {country}',
     metaDescription: 'High-level security services for diplomatic missions and government facilities in {country}. Protecting sensitive operations and personnel.',
@@ -106,7 +106,7 @@ const education: IndustryData = {
         { title: 'Classrooms, labs, and medical facilities', description: 'Access control and monitoring to protect students, patients, and staff during learning and treatment hours.' },
     ],
     relatedServices: [
-        { image: '/images/ug/residentials.png', category: 'Security Service', title: 'Security Guarding', summary: 'Professional guards for schools and hospitals.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/ug/residentials.png', category: 'Security Service', title: 'Guarding Services', summary: 'Professional guards for schools and hospitals.', link: '/{cc}/services/corporate/security-guarding' },
         { image: '/images/ug/education.png', category: 'Security Service', title: '24/7 Monitoring', summary: 'Continuous surveillance of your facility.', link: '/{cc}/services/individual/24-7-monitoring' },
         { image: '/images/ug/healthcare.png', category: 'Security Service', title: 'Emergency Response', summary: 'Rapid deployment for medical and security emergencies.', link: '/{cc}/services/individual/emergency-response' },
     ],
@@ -133,8 +133,8 @@ const events: IndustryData = {
     ],
     relatedServices: [
         { image: '/images/ug/residentials.png', category: 'Security Service', title: 'Event Security', summary: 'Professional security for your events.', link: '/{cc}/services/corporate/event-security' },
-        { image: '/images/ug/education.png', category: 'Security Service', title: 'Security Guarding', summary: 'Professional on-site security personnel.', link: '/{cc}/services/corporate/security-guarding' },
-        { image: '/images/ug/healthcare.png', category: 'Security Service', title: 'Risk Assessment', summary: 'Comprehensive security audits for venues.', link: '/{cc}/services/corporate/risk-assessment' },
+        { image: '/images/ug/education.png', category: 'Security Service', title: 'Guarding Services', summary: 'Professional on-site security personnel.', link: '/{cc}/services/corporate/security-guarding' },
+        { image: '/images/ug/healthcare.png', category: 'Security Service', title: 'Risk Assessment Services', summary: 'Comprehensive security audits for venues.', link: '/{cc}/services/corporate/risk-assessment' },
     ],
     metaTitle: 'Events & Venues Security - SGA Security {country}',
     metaDescription: 'Professional event security services for concerts, conferences, and sports events in {country}. Ensuring safe and secure experiences.',

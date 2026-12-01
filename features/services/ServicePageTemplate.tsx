@@ -333,7 +333,7 @@ export default function ServicePageTemplate({
                                 <div className="section-title-container w-full">
                                   <div className="flex items-end justify-between">
                                     <h3 className="section-title text-2xl md:text-3xl lg:text-4xl font-bold text-primary-orange">
-                                        Related Services
+                                        Our Other Services
                                     </h3>
                                     <CarouselArrows
                                         onPrev={handlePrevRelated}

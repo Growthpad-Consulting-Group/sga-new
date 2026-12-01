@@ -132,25 +132,6 @@ export default function ServicesGrid({ services, country, type, isIndividual, co
                     })}
                 </div>
 
-                {/* Switch Division CTA Section */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="w-full mt-12 md:mt-16 p-6 md:p-8 rounded-2xl bg-primary-orange flex flex-col lg:flex-row items-center justify-between gap-5 shadow-xl shadow-primary-orange/20"
-                >
-                    <div className="text-center lg:text-left">
-                        <h3 className="text-xl md:text-2xl font-bold text-white mb-1">
-                            Looking for {isIndividual ? 'Corporate' : 'Personal'} Security?
-                        </h3>
-                        <p className="text-white text-sm md:text-base font-medium">
-                            Explore our {isIndividual ? 'business-focused' : 'specialized home'} security solutions.
-                        </p>
-                    </div>
-                    <Button href={`${country ? `/${country}` : ''}/services/${isIndividual ? 'corporate' : 'individual'}`} variant="white" size="small">
-                        Explore {isIndividual ? 'Corporate' : 'Individual'}
-                    </Button>
-                </motion.div>
             </div>
 
             {/* Service modal: opened from a card instead of navigating away */}
