@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
+import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation'
 
 interface CVFormData {
   fullName: string
@@ -23,7 +25,12 @@ interface CVModalProps {
   jobTitles: string[]
 }
 
+const COUNTRY_NAMES_BY_CODE: Record<string, string> = { ke: 'Kenya', ug: 'Uganda', tz: 'Tanzania' }
+
 export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): React.JSX.Element | null {
+  // On a country page the country is already known, so preselect it
+  const pathname = usePathname()
+  const routeCountry = COUNTRY_NAMES_BY_CODE[pathname.split('/').filter(Boolean)[0] ?? ''] ?? ''
   const titleOptions = [...jobTitles.filter((title) => title !== 'Open Application'), 'Open Application']
   const [formData, setFormData] = useState<CVFormData>({
     fullName: '',
@@ -49,6 +56,11 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
       document.body.style.overflow = previousOverflow
     }
   }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen || !routeCountry) return
+    setFormData(prev => ({ ...prev, country: routeCountry, phone: phoneWithDialCode(routeCountry, prev.phone) }))
+  }, [isOpen, routeCountry])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -99,7 +111,7 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
     e.preventDefault()
 
     // Validate form
-    if (!formData.fullName || !formData.email || !formData.phone || !formData.country || !formData.jobTitle || !formData.cvFile || !formData.agreeToPrivacy) {
+    if (!formData.fullName || !isValidEmail(formData.email) || !formData.phone || !formData.country || !formData.jobTitle || !formData.cvFile || !formData.agreeToPrivacy) {
       alert('Please fill in all required fields')
       return
     }
@@ -251,9 +263,13 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
                         required
                         value={formData.email}
                         onChange={handleInputChange}
+                        aria-invalid={formData.email !== '' && !isValidEmail(formData.email)}
                         className="w-full px-4 py-3 text-base border-2 border-gray-300 rounded-lg focus:border-navy-blue focus:outline-hidden transition-colors"
                         placeholder="Enter your email"
                       />
+                      {formData.email !== '' && !isValidEmail(formData.email) && (
+                        <p className="mt-1 text-sm text-red-600">Please enter a valid email address, for example name@example.com</p>
+                      )}
                     </div>
 
                     {/* Phone Number */}
@@ -267,7 +283,8 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
                         name="phone"
                         required
                         value={formData.phone}
-                        onChange={handleInputChange}
+                        onChange={(e) => setFormData(prev => ({ ...prev, phone: sanitizePhone(e.target.value) }))}
+                        inputMode="tel"
                         className="w-full px-4 py-3 text-base border-2 border-gray-300 rounded-lg focus:border-navy-blue focus:outline-hidden transition-colors"
                         placeholder="Enter your phone number"
                       />
@@ -281,7 +298,7 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
                       <CountrySearchSelect
                         id="country"
                         value={formData.country}
-                        onChange={(country) => setFormData(prev => ({ ...prev, country }))}
+                        onChange={(country) => setFormData(prev => ({ ...prev, country, phone: phoneWithDialCode(country, prev.phone) }))}
                       />
                     </div>
 

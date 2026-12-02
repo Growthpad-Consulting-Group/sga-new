@@ -86,17 +86,19 @@ export default function SitemapPage(): React.JSX.Element {
             ))}
           </div>
 
-          {/* Quick Contact Section */}
-          <div className="mt-16 p-8 md:p-10 bg-white rounded-[40px] shadow-xl">
-            <h2 className="text-2xl font-bold text-dark-charcoal mb-4">Need Help Finding Something?</h2>
-            <p className="text-lg text-dark-charcoal mb-6">
-              Can't find what you're looking for? Our team is here to help you navigate our services.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button href="/contact" variant="solid" size="small" icon="mdi:email" arrow={false}>
+          {/* Quick Contact Section: same orange banner as the rest of the site */}
+          <div className="w-full mt-16 p-6 md:p-8 rounded-2xl bg-primary-orange flex flex-col lg:flex-row items-center justify-between gap-5 shadow-xl shadow-primary-orange/20">
+            <div className="text-center lg:text-left">
+              <h3 className="text-xl md:text-2xl font-bold text-white mb-1">Need Help Finding Something?</h3>
+              <p className="text-white text-sm md:text-base font-medium">
+                Can't find what you're looking for? Our team is here to help you navigate our services.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button href="/contact" variant="white" size="small" arrow={false}>
                 Contact Us
               </Button>
-              <Button href="/careers" variant="light" size="small" icon="mdi:briefcase" arrow={false}>
+              <Button href="/careers" variant="white" size="small" arrow={false}>
                 View Careers
               </Button>
             </div>

@@ -5,28 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { usePathname } from 'next/navigation'
 import { useBodyScrollLock } from '@/lib/useBodyScrollLock'
-import { isValidEmail } from '@/lib/validation'
-import countries from '@/data/countries.json'
+import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation'
 import { individualServicesMenu, corporateServicesMenu } from '@/data/services'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
 import Button from '@/components/ui/Button'
 import type { OpenEnquiryOptions } from '@/contexts/EnquiryModalContext'
-
-// Phone numbers: digits, spaces, dashes and brackets, with an optional leading +
-const sanitizePhone = (value: string): string => {
-  const cleaned = value.replace(/[^\d+\s()-]/g, '')
-  return cleaned.startsWith('+') ? '+' + cleaned.slice(1).replace(/\+/g, '') : cleaned.replace(/\+/g, '')
-}
-
-// Fill the calling code in when a country is picked and the phone field is empty or holds only a code
-const phoneWithDialCode = (country: string, phone: string): string => {
-  const dialCode = countries.find((c) => c.name === country)?.dialCode
-  const phoneIsDialCodeOnly = phone.trim() === '' || allDialCodes.includes(phone.trim())
-  return dialCode && phoneIsDialCodeOnly ? dialCode : phone
-}
-
-// Every calling code in the country list, used to tell when the phone field holds only a code
-const allDialCodes: string[] = countries.map((c) => c.dialCode).filter((code): code is string => Boolean(code))
 
 const COUNTRY_NAMES_BY_ROUTE: Record<string, string> = {
   ke: 'Kenya',
