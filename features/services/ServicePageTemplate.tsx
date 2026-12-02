@@ -1,14 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
-import { Link } from 'next-view-transitions'
 import SectionSeparator from '@/components/ui/SectionSeparator'
 import { useEnquiryModal } from '@/contexts/EnquiryModalContext'
 import Button from '@/components/ui/Button'
-import { CarouselArrows } from '@/components/ui/Carousel'
+import ItemCarousel from '@/components/ui/ItemCarousel'
+import { Link } from 'next-view-transitions'
 import PhotoSlider from '@/components/ui/PhotoSlider'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 
@@ -84,38 +83,6 @@ export default function ServicePageTemplate({
     const emergencyPhone = emergencyPhones[countryCode] || (countryCode === 'ug' ? '0717 800 752' : countryCode === 'tz' ? '0784 700 299' : '0733 700 500')
 
     const { openModal } = useEnquiryModal()
-    const [relatedServicesIndex, setRelatedServicesIndex] = useState(0)
-    const [relatedPaused, setRelatedPaused] = useState(false)
-    // Three cards on md and up, one card on mobile
-    const [relatedPerView, setRelatedPerView] = useState(3)
-
-    useEffect(() => {
-        const mq = window.matchMedia('(min-width: 768px)')
-        const update = () => setRelatedPerView(mq.matches ? 3 : 1)
-        update()
-        mq.addEventListener('change', update)
-        return () => mq.removeEventListener('change', update)
-    }, [])
-
-    // Autoplay every 10s like the group page carousel; pauses while the mouse is over it
-    useEffect(() => {
-        if (relatedPaused || !relatedServices || relatedServices.length <= relatedPerView) return
-        const timer = setInterval(() => {
-            setRelatedServicesIndex((prev) => (prev >= relatedServices.length - relatedPerView ? 0 : prev + 1))
-        }, 6000)
-        return () => clearInterval(timer)
-    }, [relatedPaused, relatedServices, relatedPerView])
-
-    const handlePrevRelated = () => {
-        if (!relatedServices) return
-        setRelatedServicesIndex((prev) => (prev === 0 ? Math.max(0, relatedServices.length - relatedPerView) : prev - 1))
-    }
-
-    const handleNextRelated = () => {
-        if (!relatedServices) return
-        setRelatedServicesIndex((prev) => (prev >= relatedServices.length - relatedPerView ? 0 : prev + 1))
-    }
-
     const responsePackages = [
         {
             title: 'Essential Home Response',
@@ -317,57 +284,27 @@ export default function ServicePageTemplate({
                 </section>
             )}
 
-            {/* Related Services Section */}
+            {/* Related Services: shared carousel mechanics, with the service card design */}
             {relatedServices && relatedServices.length > 0 && (
                 <>
                 <div className="relative h-0 z-30">
                     <SectionSeparator className="-top-7" />
                 </div>
                 <section className="flex items-center justify-center bg-white relative pb-8 pt-20 sm:pt-28 overflow-hidden">
-                    <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-100px' }}
-                        transition={{ duration: 0.6, ease: 'easeOut' }}
-                        className="container-fluid mx-auto"
-                    >
-                        <div className="mb-16">
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                className="space-y-4"
-                            >
-                                <div className="section-title-container w-full">
-                                  <div className="flex items-end justify-between">
-                                    <h3 className="section-title text-2xl md:text-3xl lg:text-4xl font-bold text-primary-orange">
-                                        Our Other Services
-                                    </h3>
-                                    <CarouselArrows
-                                        onPrev={handlePrevRelated}
-                                        onNext={handleNextRelated}
-                                        canGoPrev
-                                        canGoNext
-                                    />
-                                  </div>
-                                </div>
-                            </motion.div>
-                        </div>
-
-                        <div className="relative" onMouseEnter={() => setRelatedPaused(true)} onMouseLeave={() => setRelatedPaused(false)}>
-                            <div className="grid md:grid-cols-3 gap-8 pb-12">
-                                {relatedServices.slice(relatedServicesIndex, relatedServicesIndex + relatedPerView).map((service, index) => (
-                                    <Link
-                                        key={relatedServicesIndex + index}
-                                        href={service.link}
-                                        className="block h-full"
-                                    >
-                                    <motion.div
-                                        initial={{ opacity: 0, scale: 0.95 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        transition={{ duration: 0.4, delay: index * 0.1 }}
-                                        className="bg-white rounded-[40px] overflow-hidden shadow-xl hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300 flex flex-col group h-full"
-                                    >
+                    <div className="container-fluid mx-auto">
+                        <ItemCarousel
+                            alignEdges
+                            title="Our Other Services"
+                            items={relatedServices.map((service) => ({
+                                key: service.title,
+                                title: service.title,
+                                summary: service.summary,
+                                image: service.image,
+                                link: service.link,
+                            }))}
+                            renderItem={(service, isClone) => {
+                                const card = (
+                                    <div className="bg-white rounded-[40px] overflow-hidden shadow-xl hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300 flex flex-col group h-full w-full">
                                         <div className="relative w-full aspect-16/9 overflow-hidden">
                                             <Image
                                                 src={service.image}
@@ -392,12 +329,14 @@ export default function ServicePageTemplate({
                                                 </div>
                                             </div>
                                         </div>
-                                    </motion.div>
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </motion.div>
+                                    </div>
+                                )
+                                return isClone ? <div className="block h-full">{card}</div> : (
+                                    <Link href={service.link} className="block h-full">{card}</Link>
+                                )
+                            }}
+                        />
+                    </div>
                 </section>
                 </>
             )}
