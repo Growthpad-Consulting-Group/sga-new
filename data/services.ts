@@ -12,6 +12,9 @@ const SERVICE_COPY = {
     points: [
       "Monitoring of alarm signals through SGA Security control rooms.",
       "Coordination and dispatch of response teams when an alarm is activated.",
+      "Camera placement tailored to site-specific security requirements.",
+      "Video surveillance to support incident detection and review.",
+      "Integration of CCTV systems with wider security solutions.",
     ],
   },
   cctv: {
@@ -20,6 +23,9 @@ const SERVICE_COPY = {
     points: [
       "CCTV installation and video monitoring.",
       "Security surveillance for residential and commercial premises.",
+      "Camera placement tailored to site-specific security requirements.",
+      "Video surveillance to support incident detection and review.",
+      "Integration of CCTV systems with wider security solutions.",
     ],
   },
   courier: {
@@ -28,6 +34,9 @@ const SERVICE_COPY = {
     points: [
       "Collection and delivery of client consignments.",
       "Access to a network of courier service locations.",
+      "Parcel handling and distribution services.",
+      "Support for business and individual delivery requirements.",
+      "Convenient access to courier services through branch and drop-off networks.",
     ],
   },
   closeProtection: {
@@ -36,6 +45,9 @@ const SERVICE_COPY = {
     points: [
       "VIP personal protection.",
       "Security escort services.",
+      "Personal security planning based on individual requirements.",
+      "Protection support during travel, movements and public engagements.",
+      "Security arrangements tailored to individual risk assessments.",
     ],
   },
   business: {
@@ -52,6 +64,9 @@ const SERVICE_COPY = {
     points: [
       "Secure transportation of cash and valuables using tracked, armoured vehicles.",
       "Cash handling, collection and management solutions.",
+      "Scheduled cash collection and delivery services.",
+      "Secure handling procedures throughout cash transportation.",
+      "Cash management support tailored to client operational requirements.",
     ],
   },
   tracking: {
@@ -60,6 +75,9 @@ const SERVICE_COPY = {
     points: [
       "Electronic tracking of cargo movements.",
       "Monitoring of consignments and transport activities.",
+      "Improved visibility of cargo movement throughout transit.",
+      "Support for monitoring transportation routes and journeys.",
+      "Tracking solutions to support cargo security and logistics management.",
     ],
   },
   fire: {
@@ -68,6 +86,9 @@ const SERVICE_COPY = {
     points: [
       "Fire detection system installation and support.",
       "Fixed fire suppression solutions.",
+      "Fire alarm systems for early warning and detection.",
+      "Fire protection solutions tailored to premises requirements.",
+      "Support for improved fire safety and property protection.",
     ],
   },
   controlRoom: {
@@ -76,6 +97,9 @@ const SERVICE_COPY = {
     points: [
       "Monitoring of CCTV, alarms and tracking activities.",
       "Coordination of security communication and incident response.",
+      "Centralised oversight of security operations.",
+      "Monitoring and reporting of security incidents.",
+      "Coordination with response teams and relevant security personnel.",
     ],
   },
   reception: {
@@ -84,6 +108,9 @@ const SERVICE_COPY = {
     points: [
       "Reception and visitor management.",
       "Professional front-office support.",
+      "Visitor registration and access coordination.",
+      "Assistance with directing visitors and managing enquiries.",
+      "Support for an organised and welcoming reception environment.",
     ],
   },
   risk: {
@@ -92,6 +119,9 @@ const SERVICE_COPY = {
     points: [
       "Identification and assessment of security risks.",
       "Recommendations to support security planning and risk management.",
+      "Assessment of vulnerabilities across premises and operations.",
+      "Evaluation of existing security measures and controls.",
+      "Development of recommendations to strengthen security arrangements.",
     ],
   },
   k9: {
@@ -100,6 +130,9 @@ const SERVICE_COPY = {
     points: [
       "Canine security support and patrols.",
       "Deployment based on specific security requirements.",
+      "Verification of alarm activations to identify potential security incidents.",
+      "Coordination with clients during alarm-related incidents.",
+      "Support for residential and commercial alarm response requirements.",
     ],
   },
 }
@@ -223,13 +256,17 @@ const riskAssessment: ServiceData = {
 // -------------------------------------------------------------------
 
 const securityGuardingLive: Partial<ServiceData> = {
-    heroDescription:
-        "Professional guarding that welcomes visitors warmly and steps up when your assets need protecting.",
-    overviewDescription:
-        "Security personnel at SGA are more than just a presence at your premises or office; SGA staff embody approachability, warmly welcome visitors and create a friendly and inviting atmosphere.\n\nHowever, when the situation calls for it, SGA staff seamlessly transition into a more assertive stance to safeguard your assets.",
+    heroDescription: "SGA Security provides professional guarding services supported by trained personnel, security procedures and technology to protect people, property and premises.",
+    overviewDescription: "SGA Security provides professional guarding services supported by trained personnel, security procedures and technology to protect people, property and premises.",
     handlePointsIntro: '',
-    handlePointsTitle: 'Unique Features',
-    handlePoints: ['Well trained', 'Vigilant', 'Physically fit', 'Good communication skills', 'Honesty and Integrity'],
+    handlePointsTitle: 'Key Points',
+    handlePoints: [
+      "Day and night guarding, including mobile patrols.",
+      "Security personnel deployed according to client and site requirements.",
+      "Trained handlers working alongside security dogs.",
+      "Support for perimeter security and access control operations.",
+      "Canine deployment for security screening and threat detection.",
+    ],
     featuresTitle: '',
     features: [],
 }
@@ -620,7 +657,7 @@ export const coreServices: CoreService[] = [
   {
     title: 'Guarding Services',
     detailSlugs: { corporate: 'security-guarding' },
-    description: 'Professional guarding for offices, malls, logistics yards and estates.',
+    description: 'SGA Security provides professional guarding services supported by trained personnel, security procedures and technology to protect people, property and premises.',
     imageUrl: '/images/group/core-services/guarding.jpg',
   },
   {
