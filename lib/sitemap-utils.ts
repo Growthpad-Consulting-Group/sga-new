@@ -135,11 +135,11 @@ export function groupRoutesByCategory(routes: Route[]) {
         grouped['Group Pages'].push({ href: routePath, label })
       }
     } else if (routePath.startsWith('/ke')) {
-      grouped['Kenya'].push({ href: routePath, label: label.replace('Ke - ', '') || 'Kenya Home' })
+      grouped['Kenya'].push({ href: routePath, label: routePath === '/ke' ? 'Home' : label.replace('Ke - ', '') })
     } else if (routePath.startsWith('/tz')) {
-      grouped['Tanzania'].push({ href: routePath, label: label.replace('Tz - ', '') || 'Tanzania Home' })
+      grouped['Tanzania'].push({ href: routePath, label: routePath === '/tz' ? 'Home' : label.replace('Tz - ', '') })
     } else if (routePath.startsWith('/ug')) {
-      grouped['Uganda'].push({ href: routePath, label: label.replace('Ug - ', '') || 'Uganda Home' })
+      grouped['Uganda'].push({ href: routePath, label: routePath === '/ug' ? 'Home' : label.replace('Ug - ', '') })
     }
   })
 
