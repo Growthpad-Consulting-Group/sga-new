@@ -132,9 +132,9 @@ export default function ServicePageTemplate({
                             className="space-y-4 sm:space-y-6 flex flex-col justify-center relative"
                         >
 
-                            <h2 className="text-xl md:text-2xl lg:text-4xl font-bold text-primary-orange leading-tight">
+                            <h1 className="text-xl md:text-2xl lg:text-4xl font-bold text-primary-orange leading-tight">
                                 {serviceName}
-                            </h2>
+                            </h1>
                             <p className="text-base md:text-xl text-gray-700 leading-relaxed max-w-xl">
                                 {heroDescription}
                             </p>

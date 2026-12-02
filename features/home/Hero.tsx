@@ -87,9 +87,9 @@ export default function Hero({
               </h3>
             )}
             {customTitle && orangeBackground ? (
-              <h2 className={`text-4xl md:text-5xl xl:text-6xl font-bold ${textColorClass}`}>
+              <h1 className={`text-4xl md:text-5xl xl:text-6xl font-bold ${textColorClass}`}>
                 {customTitle}
-              </h2>
+              </h1>
             ) : (
               <h1 className={`text-4xl md:text-5xl font-bold ${textColorClass}`}>
                 {customTitle || (

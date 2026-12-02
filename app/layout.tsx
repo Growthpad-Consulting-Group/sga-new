@@ -7,17 +7,36 @@ import { CVModalProvider } from '@/contexts/CVModalContext'
 import { CountryProvider } from '@/contexts/CountryContext'
 import { CountryModalProvider } from '@/contexts/CountryModalContext'
 import { headers } from 'next/headers'
-import { getCanonicalUrl, formatHrefLangLinks, getCountryMetadata } from '@/lib/seoHelpers'
+import { getCanonicalUrl, formatHrefLangLinks, getCountryMetadata, getSiteUrl } from '@/lib/seoHelpers'
+import { organizationSchema } from '@/lib/structuredData'
+import JsonLd from '@/components/seo/JsonLd'
 import { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { ViewTransitions } from 'next-view-transitions'
 import SmoothAnchorScroll from '@/components/ui/SmoothAnchorScroll'
 import { getAllJobPostings } from '@/lib/sanity'
 
+const SITE_NAME = 'SGA Security Group'
+const SITE_DESCRIPTION = 'Professional security services across Kenya, Uganda, and Tanzania. Trusted protection for businesses and communities.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: 'SGA Security Group - Leading Security Solutions in East Africa',
-  description: 'Professional security services across Kenya, Uganda, and Tanzania. Trusted protection for businesses and communities.',
-  keywords: 'security services, security guards, East Africa, Kenya, Uganda, Tanzania',
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    title: 'SGA Security Group - Leading Security Solutions in East Africa',
+    description: SITE_DESCRIPTION,
+    url: getSiteUrl(),
+    type: 'website',
+    images: ['/images/group/about/hero.png'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SGA Security Group - Leading Security Solutions in East Africa',
+    description: SITE_DESCRIPTION,
+    images: ['/images/group/about/hero.png'],
+  },
   icons: {
     icon: '/images/logo.svg',
     shortcut: '/images/logo.svg',
@@ -65,6 +84,9 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             href={link.href}
           />
         ))}
+
+        {/* Organization details for search engines */}
+        <JsonLd data={organizationSchema()} />
 
         {/* Country-specific metadata */}
         <meta name="geo.region" content={countryMeta.region} />

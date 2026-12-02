@@ -5,6 +5,11 @@
 
 import { getAllCountries, isSubdomainEnabled, getMainDomain } from './countryConfig'
 
+// The live site address, e.g. https://sgasecurity.com (used for the sitemap, robots and social links)
+export function getSiteUrl(): string {
+  return `https://${getMainDomain()}`
+}
+
 // HrefLang link interface
 export interface HrefLangLink {
   rel: string

@@ -1,5 +1,7 @@
 import { Icon } from '@iconify/react'
 import { Link } from 'next-view-transitions'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbSchema } from '@/lib/structuredData'
 
 export interface BreadcrumbItem {
   label: string
@@ -16,6 +18,7 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items, className = '' }: BreadcrumbProps): React.JSX.Element {
   return (
     <nav aria-label="Breadcrumb" className={className}>
+      <JsonLd data={breadcrumbSchema(items)} />
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
         {items.map((item, index) => {
           const isLast = index === items.length - 1
