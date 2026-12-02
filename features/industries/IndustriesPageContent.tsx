@@ -8,7 +8,6 @@ import SectionSeparator from '@/components/ui/SectionSeparator'
 import { industriesData, resolveIndustryData } from '@/data/industries-data'
 import { countryIndustries, type CountryCodeWithIndustries } from '@/data/industry-clients'
 import { kenyaIndustryDescriptions, ugIndustryDescriptions, tanzaniaIndustryDescriptions } from '@/data/industry-descriptions'
-import IndustriesCta from '@/features/industries/IndustriesCta'
 import type { CountryContact } from '@/data/countries-data'
 
 // Some industry images referenced in the data haven't been uploaded yet —
@@ -85,7 +84,6 @@ export default function IndustriesPageContent({ country, countryCode }: Industri
                     <IndustriesAccordion industries={industries} />
                 )}
             </div>
-            {country ? <IndustriesCta /> : null}
             {country ? (
                 <FloatingWhatsApp
                     singleCountry={true}
