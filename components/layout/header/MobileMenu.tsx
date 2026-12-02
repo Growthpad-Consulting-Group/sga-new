@@ -18,6 +18,8 @@ interface ServiceItem {
 }
 
 interface MobileMenuProps {
+  /** Line under the Navigation label */
+  subtitle?: string
   isOpen: boolean
   onClose: () => void
   navItems: NavItem[]
@@ -40,6 +42,7 @@ const tileIdle = 'bg-light-grey/70 text-dark-charcoal hover:bg-primary-orange/10
 const tileActive = 'bg-primary-orange text-white shadow-md shadow-primary-orange/20'
 
 export default function MobileMenu({
+  subtitle = 'Explore SGA Security',
   isOpen,
   onClose,
   navItems,
@@ -67,7 +70,7 @@ export default function MobileMenu({
           <div className="mb-3 flex items-center justify-between px-1">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary-orange">Navigation</p>
-              <p className="mt-0.5 text-xs text-dark-charcoal/55">Explore SGA Security</p>
+              <p className="mt-0.5 text-xs text-dark-charcoal/55">{subtitle}</p>
             </div>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-orange/10 text-primary-orange">
               <Icon icon="solar:compass-big-broken" className="h-5 w-5" />
