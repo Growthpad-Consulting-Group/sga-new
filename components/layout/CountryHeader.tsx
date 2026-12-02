@@ -80,6 +80,8 @@ export default function CountryHeader(): React.JSX.Element {
   }
 
   const countryPrefix = getCountryPrefix()
+  const countryNameByPrefix: Record<string, string> = { '/ke': 'Kenya', '/ug': 'Uganda', '/tz': 'Tanzania' }
+  const countryName = countryNameByPrefix[countryPrefix] ?? ''
   const currentCountryCode = pathname.split('/')[1] as keyof typeof countriesData
   const currentCountry = countriesData[currentCountryCode]
 
@@ -288,6 +290,7 @@ export default function CountryHeader(): React.JSX.Element {
         <AnimatePresence>
           {mobileMenuOpen && (
             <MobileMenu
+              subtitle={countryName ? `Explore SGA Security ${countryName}` : 'Explore SGA Security'}
               isOpen={mobileMenuOpen}
               onClose={() => setMobileMenuOpen(false)}
               navItems={navItems}
