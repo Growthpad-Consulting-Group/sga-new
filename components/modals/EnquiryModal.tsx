@@ -11,6 +11,19 @@ import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
 import Button from '@/components/ui/Button'
 import type { OpenEnquiryOptions } from '@/contexts/EnquiryModalContext'
 
+// Phone numbers: digits, spaces, dashes and brackets, with an optional leading +
+const sanitizePhone = (value: string): string => {
+  const cleaned = value.replace(/[^\d+\s()-]/g, '')
+  return cleaned.startsWith('+') ? '+' + cleaned.slice(1).replace(/\+/g, '') : cleaned.replace(/\+/g, '')
+}
+
+// Fill the calling code in when a country is picked and the phone field is empty or holds only a code
+const phoneWithDialCode = (country: string, phone: string): string => {
+  const dialCode = countries.find((c) => c.name === country)?.dialCode
+  const phoneIsDialCodeOnly = phone.trim() === '' || allDialCodes.includes(phone.trim())
+  return dialCode && phoneIsDialCodeOnly ? dialCode : phone
+}
+
 // Every calling code in the country list, used to tell when the phone field holds only a code
 const allDialCodes: string[] = countries.map((c) => c.dialCode).filter((code): code is string => Boolean(code))
 
@@ -89,6 +102,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
     setFormData(prev => ({
       ...prev,
       country: routeCountry,
+      phone: phoneWithDialCode(routeCountry, prev.phone),
     }))
   }, [isOpen, routeCountry])
 
@@ -322,12 +336,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                         <CountrySearchSelect
                           id="callback-country"
                           value={callbackData.country}
-                          onChange={(country) => setCallbackData(prev => {
-                            // Fill in the calling code when the phone is empty or still has another country's code
-                            const dialCode = countries.find((c) => c.name === country)?.dialCode
-                            const phoneIsDialCodeOnly = prev.phone.trim() === '' || allDialCodes.includes(prev.phone.trim())
-                            return { ...prev, country, phone: dialCode && phoneIsDialCodeOnly ? dialCode : prev.phone }
-                          })}
+                          onChange={(country) => setCallbackData(prev => ({ ...prev, country, phone: phoneWithDialCode(country, prev.phone) }))}
                         />
                       </div>
                       <div>
@@ -338,7 +347,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                           required
                           placeholder="Enter your telephone number"
                           value={callbackData.phone}
-                          onChange={(e) => setCallbackData(prev => ({ ...prev, phone: e.target.value }))}
+                          onChange={(e) => setCallbackData(prev => ({ ...prev, phone: sanitizePhone(e.target.value) }))}
                           className="w-full rounded-lg border border-gray-300 px-4 py-3 text-dark-charcoal placeholder:text-gray-400 focus:outline-none focus:border-primary-orange"
                         />
                       </div>
@@ -459,7 +468,8 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                         name="phone"
                         required
                         value={formData.phone}
-                        onChange={handleInputChange}
+                        onChange={(e) => setFormData(prev => ({ ...prev, phone: sanitizePhone(e.target.value) }))}
+                        inputMode="tel"
                         className="w-full px-4 py-3 text-base border-2 border-gray-300 rounded-lg focus:border-navy-blue focus:outline-hidden transition-colors"
                         placeholder="Enter your phone number"
                       />
@@ -473,7 +483,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                       <CountrySearchSelect
                         id="country"
                         value={formData.country}
-                        onChange={(country) => setFormData(prev => ({ ...prev, country }))}
+                        onChange={(country) => setFormData(prev => ({ ...prev, country, phone: phoneWithDialCode(country, prev.phone) }))}
                       />
                     </div>
                   </div>

@@ -106,12 +106,6 @@ export default function ContactInfo({ providedCountry }: ContactInfoProps): Reac
 
                 </div>
 
-                {/* View on Map Button */}
-                <div className="mt-auto pt-6">
-                  <Button href={office.mapUrl} variant="white" size="small" arrow={false} newTab className="w-fit!">
-                    View on Map
-                  </Button>
-                </div>
               </div>
             ))}
           </div>
