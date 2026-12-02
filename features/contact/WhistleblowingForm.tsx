@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { isValidEmail } from '@/lib/validation'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import Button from '@/components/ui/Button'
@@ -20,11 +21,14 @@ export default function WhistleblowingForm(): React.JSX.Element {
   const [category, setCategory] = useState('')
   const [description, setDescription] = useState('')
   const [consent, setConsent] = useState(false)
+  const [email, setEmail] = useState('')
+  // Optional, but if something is typed it must be a valid address
+  const emailInvalid = email !== '' && !isValidEmail(email)
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (!category || !description || !consent) {
+    if (!category || !description || !consent || emailInvalid) {
       return
     }
 
@@ -207,8 +211,14 @@ export default function WhistleblowingForm(): React.JSX.Element {
                 <input
                   id="email"
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={emailInvalid}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-dark-charcoal focus:outline-hidden focus:border-primary-orange"
                 />
+                {emailInvalid && (
+                  <p className="mt-1 text-sm text-red-600">Please enter a valid email address, for example name@example.com</p>
+                )}
               </div>
             </div>
           </motion.div>

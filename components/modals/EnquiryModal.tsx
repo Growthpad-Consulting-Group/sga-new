@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { usePathname } from 'next/navigation'
 import { useBodyScrollLock } from '@/lib/useBodyScrollLock'
+import { isValidEmail } from '@/lib/validation'
 import countries from '@/data/countries.json'
 import { individualServicesMenu, corporateServicesMenu } from '@/data/services'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
@@ -104,6 +105,11 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
       country: routeCountry,
       phone: phoneWithDialCode(routeCountry, prev.phone),
     }))
+    setCallbackData(prev => ({
+      ...prev,
+      country: routeCountry,
+      phone: phoneWithDialCode(routeCountry, prev.phone),
+    }))
   }, [isOpen, routeCountry])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -134,7 +140,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
     e.preventDefault()
 
     // Validate form (country is chosen in a react-select, so check it here)
-    if (!formData.country || formData.interests.length === 0 || !formData.agreeToContact) {
+    if (!formData.country || formData.interests.length === 0 || !formData.agreeToContact || !isValidEmail(formData.email)) {
       return
     }
 
@@ -170,7 +176,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
 
   const handleCallbackSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!callbackData.country) return
+    if (!callbackData.country || !isValidEmail(callbackData.email)) return
 
     // Handle callback request here (same as the enquiry form, no backend yet)
     console.log('Call back requested:', callbackData)
@@ -324,8 +330,12 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                           placeholder="Enter your email"
                           value={callbackData.email}
                           onChange={(e) => setCallbackData(prev => ({ ...prev, email: e.target.value }))}
+                          aria-invalid={callbackData.email !== '' && !isValidEmail(callbackData.email)}
                           className="w-full rounded-lg border border-gray-300 px-4 py-3 text-dark-charcoal placeholder:text-gray-400 focus:outline-none focus:border-primary-orange"
                         />
+                        {callbackData.email !== '' && !isValidEmail(callbackData.email) && (
+                          <p className="mt-1 text-sm text-red-600">Please enter a valid email address, for example name@example.com</p>
+                        )}
                       </div>
                     </div>
 
@@ -452,9 +462,13 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                         required
                         value={formData.email}
                         onChange={handleInputChange}
+                        aria-invalid={formData.email !== '' && !isValidEmail(formData.email)}
                         className="w-full px-4 py-3 text-base border-2 border-gray-300 rounded-lg focus:border-navy-blue focus:outline-hidden transition-colors"
                         placeholder="Enter your email"
                       />
+                      {formData.email !== '' && !isValidEmail(formData.email) && (
+                        <p className="mt-1 text-sm text-red-600">Please enter a valid email address, for example name@example.com</p>
+                      )}
                     </div>
 
                     {/* Phone Number */}
