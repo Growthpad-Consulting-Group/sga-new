@@ -9,7 +9,7 @@ import { isValidCountry, isSubdomainEnabled, getDefaultCountry } from './lib/cou
 function getCountryFromSubdomain(host: string | null): string | null {
   if (!host) return null
 
-  // Remove port if present (for localhost:3001)
+  // Remove port if present (for localhost:3000)
   const hostWithoutPort = host.split(':')[0]
   
   // Split by dots
