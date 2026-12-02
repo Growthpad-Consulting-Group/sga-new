@@ -49,7 +49,7 @@ export function isSubdomainEnabled(): boolean {
 
 // Get main domain from environment
 export function getMainDomain(): string {
-  return process.env.NEXT_PUBLIC_DOMAIN || 'localhost:3001'
+  return process.env.NEXT_PUBLIC_DOMAIN || 'sgasecurity.com'
 }
 
 // Get all countries as array
