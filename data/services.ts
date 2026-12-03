@@ -41,13 +41,13 @@ const SERVICE_COPY = {
   },
   closeProtection: {
     name: "Close Protection Services",
-    description: "Our close protection services provide tailored personal security for individuals who require additional protection during their movements and activities.",
+    description: "Personal security for individuals who need extra protection when travelling, attending events or going about their day.",
     points: [
-      "VIP personal protection.",
-      "Security escort services.",
-      "Personal security planning based on individual requirements.",
-      "Protection support during travel, movements and public engagements.",
-      "Security arrangements tailored to individual risk assessments.",
+      "Close protection for VIPs and executives",
+      "Security escorts for travel and movements",
+      "Protection at public events and engagements",
+      "Security plans based on a risk assessment",
+      "Arrangements built around your schedule",
     ],
   },
   business: {
