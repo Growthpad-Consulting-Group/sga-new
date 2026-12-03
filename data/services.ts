@@ -115,13 +115,13 @@ const SERVICE_COPY = {
   },
   risk: {
     name: "Risk Assessment Services",
-    description: "Our risk assessment services help organisations identify security risks and vulnerabilities, providing a basis for developing appropriate security measures.",
+    description: "A review of your premises and operations that identifies security risks and shows you where to strengthen protection.",
     points: [
-      "Identification and assessment of security risks.",
-      "Recommendations to support security planning and risk management.",
-      "Assessment of vulnerabilities across premises and operations.",
-      "Evaluation of existing security measures and controls.",
-      "Development of recommendations to strengthen security arrangements.",
+      "Identification of security risks and vulnerabilities",
+      "Review of premises and operations",
+      "Evaluation of your current security measures",
+      "Practical recommendations to close gaps",
+      "A basis for security planning and risk management",
     ],
   },
   k9: {
