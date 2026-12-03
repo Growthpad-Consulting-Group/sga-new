@@ -731,8 +731,8 @@ export const coreServices: CoreService[] = [
   },
   {
     title: 'Business Security Solutions',
-    detailSlugs: { corporate: 'business-solutions' },
     description: SERVICE_COPY.business.description,
+    href: 'https://www.sgasecurity.com/home-security-solution/',
     imageUrl: '/images/group/core-services/guarding.jpg',
   },
 ]
