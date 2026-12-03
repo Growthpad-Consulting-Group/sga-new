@@ -717,6 +717,24 @@ export const coreServices: CoreService[] = [
     description: SERVICE_COPY.closeProtection.description,
     imageUrl: '/images/group/core-services/close-protection.jpg',
   },
+  {
+    title: 'Risk Assessment Services',
+    detailSlugs: { corporate: 'risk-assessment' },
+    description: SERVICE_COPY.risk.description,
+    imageUrl: '/images/group/guarding.png',
+  },
+  {
+    title: 'Fire Detection and Suppression Services',
+    detailSlugs: { corporate: 'fire-detection' },
+    description: SERVICE_COPY.fire.description,
+    imageUrl: '/images/group/core-services/alarm.jpg',
+  },
+  {
+    title: 'Business Security Solutions',
+    detailSlugs: { corporate: 'business-solutions' },
+    description: SERVICE_COPY.business.description,
+    imageUrl: '/images/group/core-services/guarding.jpg',
+  },
 ]
 
 export const coreServiceInterestOptions = coreServices.map((service) => service.title)
