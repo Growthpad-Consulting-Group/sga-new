@@ -71,13 +71,13 @@ const SERVICE_COPY = {
   },
   tracking: {
     name: "Electronic Cargo Tracking System",
-    description: "Our Electronic Cargo Tracking System enables the monitoring of cargo movements, helping clients maintain visibility of their consignments while in transit.",
+    description: "Electronic tracking that shows where your cargo is throughout its journey, from departure to delivery.",
     points: [
-      "Electronic tracking of cargo movements.",
-      "Monitoring of consignments and transport activities.",
-      "Improved visibility of cargo movement throughout transit.",
-      "Support for monitoring transportation routes and journeys.",
-      "Tracking solutions to support cargo security and logistics management.",
+      "Electronic tracking of cargo and consignments",
+      "Monitoring of routes and journeys",
+      "Visibility from departure to delivery",
+      "Tracking supported by SGA control rooms",
+      "Support for cargo security and logistics planning",
     ],
   },
   fire: {
