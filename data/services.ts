@@ -8,13 +8,13 @@
 const SERVICE_COPY = {
   alarm: {
     name: "Alarm Response Services",
-    description: "Our alarm response services combine control room monitoring and dedicated response teams to verify alarm activations and respond to potential security incidents.",
+    description: "When your alarm goes off, our control room checks the signal and sends a response team to your location.",
     points: [
-      "Monitoring of alarm signals through SGA Security control rooms.",
-      "Coordination and dispatch of response teams when an alarm is activated.",
-      "Camera placement tailored to site-specific security requirements.",
-      "Video surveillance to support incident detection and review.",
-      "Integration of CCTV systems with wider security solutions.",
+      "Alarm signals monitored by SGA control rooms",
+      "Every alarm activation verified",
+      "Response teams dispatched to your location",
+      "Updates to you throughout the incident",
+      "Cover for homes and business premises",
     ],
   },
   cctv: {
