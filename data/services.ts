@@ -60,13 +60,13 @@ const SERVICE_COPY = {
   },
   cash: {
     name: "CIT & Cash Management Services",
-    description: "Our Cash-in-Transit and Cash Management services provide secure solutions for the collection, transportation, handling and management of cash and valuables.",
+    description: "Secure collection, transport and handling of cash and valuables, using tracked armoured vehicles and strict procedures.",
     points: [
-      "Secure transportation of cash and valuables using tracked, armoured vehicles.",
-      "Cash handling, collection and management solutions.",
-      "Scheduled cash collection and delivery services.",
-      "Secure handling procedures throughout cash transportation.",
-      "Cash management support tailored to client operational requirements.",
+      "Cash and valuables moved in tracked, armoured vehicles",
+      "Scheduled collections and deliveries",
+      "Cash handling and management",
+      "Strict security procedures at every stage",
+      "Services matched to your operations",
     ],
   },
   tracking: {
