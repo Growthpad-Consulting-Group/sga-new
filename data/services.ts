@@ -30,13 +30,13 @@ const SERVICE_COPY = {
   },
   courier: {
     name: "Courier Services",
-    description: "SGA Security Courier provides professional collection and delivery services, supported by a network of branches, depots and drop-off points.",
+    description: "Collection and delivery of parcels and documents through our network of branches, depots and drop-off points.",
     points: [
-      "Collection and delivery of client consignments.",
-      "Access to a network of courier service locations.",
-      "Parcel handling and distribution services.",
-      "Support for business and individual delivery requirements.",
-      "Convenient access to courier services through branch and drop-off networks.",
+      "Collection and delivery of parcels and documents",
+      "Branches, depots and drop-off points near you",
+      "Secure handling from pickup to delivery",
+      "Services for individuals and businesses",
+      "Deliveries for one-off and regular needs",
     ],
   },
   closeProtection: {
