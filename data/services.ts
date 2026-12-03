@@ -713,6 +713,7 @@ export const coreServices: CoreService[] = [
   },
   {
     title: 'Close Protection Services',
+    detailSlugs: { individual: 'close-protection', corporate: 'close-protection' },
     description: SERVICE_COPY.closeProtection.description,
     imageUrl: '/images/group/core-services/close-protection.jpg',
   },

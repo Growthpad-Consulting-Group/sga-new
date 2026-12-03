@@ -81,7 +81,7 @@ export default function WhereWeOperate(): React.JSX.Element {
                   Kenya
                 </h4>
                 <p className="text-sm xl:text-base text-white/90 leading-snug mb-2">
-                  Nairobi-based Head Office serving nationwide clients.
+                  Headquartered in Nairobi with full nationwide coverage and rapid response.
                 </p>
                 <Link
                   href="/ke"
@@ -111,7 +111,7 @@ export default function WhereWeOperate(): React.JSX.Element {
                   Uganda
                 </h4>
                 <p className="text-sm xl:text-base text-white/90 leading-snug mb-2">
-                  Reliable services across key urban centers.
+                  Integrated guarding, alarm response, and monitoring across major hubs.
                 </p>
                 <Link
                   href="/ug"
@@ -141,7 +141,7 @@ export default function WhereWeOperate(): React.JSX.Element {
                   Tanzania
                 </h4>
                 <p className="text-sm xl:text-base text-white/90 leading-snug mb-2">
-                  Coast-to-inland coverage with rapid response.
+                  Coast-to-inland security operations built for commercial and residential sites.
                 </p>
                 <Link
                   href="/tz"
