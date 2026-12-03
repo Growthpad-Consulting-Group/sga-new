@@ -31,6 +31,26 @@ export default function WhereWeOperate(): React.JSX.Element {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className="container-fluid mx-auto"
       >
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 md:mb-14"
+        >
+          <p className="text-sm xl:text-base font-medium text-dark-charcoal uppercase tracking-wider mb-2">
+            Where We Operate
+          </p>
+          <div className="section-title-container">
+            <h3 className="section-title text-2xl md:text-3xl lg:text-4xl font-bold text-primary-orange">
+              Protecting East Africa
+            </h3>
+          </div>
+          <p className="mt-3 text-sm md:text-base text-dark-charcoal leading-relaxed">
+            With operations across Kenya, Uganda and Tanzania, we provide reliable security services supported by regional experience and local expertise.
+          </p>
+        </motion.div>
+
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -39,17 +59,7 @@ export default function WhereWeOperate(): React.JSX.Element {
             transition={{ duration: 0.6 }}
             className="space-y-3 flex flex-col lg:col-span-2"
           >
-            <div>
-              <p className="text-sm xl:text-base font-medium text-dark-charcoal uppercase tracking-wider mb-2">
-                Where We Operate
-              </p>
-              <div className="section-title-container">
-                <h3 className="section-title text-2xl md:text-3xl lg:text-4xl font-bold text-primary-orange">
-                  Geographic Footprint
-                </h3>
-              </div>
-            </div>
-            <div className="flex flex-col gap-3 pt-2 mt-4 flex-1 overflow-y-auto max-w-md">
+            <div className="flex flex-col gap-3 pt-2 flex-1 overflow-y-auto max-w-md">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}

@@ -40,6 +40,7 @@ interface GroupIntegratedSolutionsProps {
 
 export default function GroupIntegratedSolutions({
   title = "What We Offer",
+  description,
   countryCode,
   solutions = coreServices
 }: GroupIntegratedSolutionsProps & { solutions?: Solution[] }) {
@@ -82,7 +83,7 @@ export default function GroupIntegratedSolutions({
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className="container-fluid mx-auto"
       >
-        <CircleCarousel title={title} items={items} />
+        <CircleCarousel title={title} description={description} items={items} />
 
         {/* Request a Quote Button */}
         <motion.div

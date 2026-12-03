@@ -60,8 +60,11 @@ export default function NewsHero({ imageUrl = '/images/contact/hero.png' }: News
                 Group Updates
               </p>
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-primary-orange">News & Insights</span>
+                <span className="text-primary-orange">The Latest from SGA Security</span>
               </h1>
+              <p className="text-sm md:text-base lg:text-sm xl:text-base text-white/90">
+                Explore company updates, industry developments and insights into the security solutions and services shaping our work across East Africa.
+              </p>
             </motion.div>
           </div>
         </div>

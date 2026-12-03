@@ -34,15 +34,12 @@ export default function AboutIntro({ imageUrl = '/images/group/about/about-2.png
               />
               <div className="relative z-10">
                 <h2 className="text-xl md:text-6xl lg:text-5xl xl:text-5xl font-bold text-primary-orange">
-                  Protecting people, businesses, and communities since 1969.
+                  Protecting People, Property and Businesses
                 </h2>
               </div>
             </div>
             <p className="text-sm md:text-2xl lg:text-xl xl:text-xl text-gray-600">
-              SGA Security is the region's leading Security Solutions provider with fixed base operations in East Africa servicing security contracts throughout the continent.
-              <br />
-              <br />
-              With over 55 years of service, SGA Security is dedicated to supporting sustainable safety and security for customers and the community by providing the best security solutions founded in our people, innovation and our commitment to social responsibility.</p>
+              We deliver professional security solutions across East Africa, combining experienced personnel, technology and reliable response services to protect people and assets.</p>
 
           </motion.div>
 
