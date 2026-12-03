@@ -32,7 +32,7 @@ const bottomRowStats: Stat[] = [
     label: 'Total Assets',
   },
   {
-    number: '$78m',
+    number: '$90m',
     label: 'Group Revenue',
   },
   {
