@@ -104,13 +104,13 @@ const SERVICE_COPY = {
   },
   reception: {
     name: "Front Office & Reception Services",
-    description: "Our front office and reception services provide professional reception support, helping organisations manage visitors and maintain an organised front-office environment.",
+    description: "Professional reception staff who welcome visitors, manage access and keep your front office running smoothly.",
     points: [
-      "Reception and visitor management.",
-      "Professional front-office support.",
-      "Visitor registration and access coordination.",
-      "Assistance with directing visitors and managing enquiries.",
-      "Support for an organised and welcoming reception environment.",
+      "Reception and front-desk staffing",
+      "Visitor registration and sign-in",
+      "Access coordination with security teams",
+      "Handling enquiries and directing visitors",
+      "A well-run, welcoming reception area",
     ],
   },
   risk: {
