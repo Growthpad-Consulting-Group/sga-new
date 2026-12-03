@@ -81,8 +81,11 @@ export default function DocumentPreviewModal({
     category,
     country,
     year,
-    summary,
+    summary: rawSummary,
 }: DocumentPreviewModalProps) {
+    // The sidebar already has a "Strategic Significance" heading, so drop a
+    // leading copy of that label from the summary text to avoid repeating it.
+    const summary = rawSummary?.replace(/^\s*strategic significance:\s*/i, '')
     const [pages, setPages] = useState<string[] | null>(null)
     const [error, setError] = useState<string | null>(null)
     const [zoom, setZoom] = useState(1)
