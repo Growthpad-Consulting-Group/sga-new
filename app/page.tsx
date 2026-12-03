@@ -61,7 +61,8 @@ export default async function HomePage(): Promise<React.JSX.Element> {
 
       <div className="relative ">
         <GroupIntegratedSolutions
-          title="Our Product & Services"
+          title="Security Solutions for Every Need"
+          description="We offer a comprehensive range of security services tailored to individuals and corporate clients, providing reliable protection through professional guarding, advanced surveillance, alarm response and specialised security solutions."
         />
         <SectionSeparator />
       </div>
