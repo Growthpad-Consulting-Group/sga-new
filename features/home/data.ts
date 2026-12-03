@@ -64,8 +64,8 @@ export const homeData: Record<string, HomeContent> = {
     },
     ug: {
         hero: {
-            title: "Protect what matters most - your home and family",
-            description: "From Kampala neighborhoods to businesses across Uganda, SGA Security provides reliable, round-the-clock protection.",
+            title: "Trusted security for your home, business, and people",
+            description: "From Kampala neighborhoods to enterprises across Uganda, get 24/7 guarding, rapid alarm response, and smart surveillance.",
             imageUrl: "/images/ug/ug-hero.png",
             buttons: [
                 { label: "Explore services for Individual", href: "/ug/services/individual?scroll=services-grid", primary: true },

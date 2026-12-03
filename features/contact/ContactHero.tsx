@@ -49,8 +49,11 @@ export default function ContactHero({ imageUrl = '/images/contact/hero.png' }: C
                 We’re here to help
               </p>
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-primary-orange">Get In Touch With SGA Security</span>
+                <span className="text-primary-orange">Get in Touch with SGA Security</span>
               </h1>
+              <p className="text-sm md:text-base lg:text-sm xl:text-base text-white/90">
+                Whether you need security support or would like to learn more about our services, our team is ready to assist you.
+              </p>
             </motion.div>
           </div>
         </div>
