@@ -56,8 +56,11 @@ export default function Hero({ imageUrl = '/images/misc/blog-placeholder' }) {
                 SGA Group Careers
               </p>
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-primary-orange">Build a Career That Protects What Matters</span>
+                <span className="text-primary-orange">Build Your Career with SGA Security</span>
               </h1>
+              <p className="text-sm md:text-base lg:text-sm xl:text-base text-white/90">
+                Join a team committed to professionalism, service excellence and creating safer environments for the people and businesses we serve.
+              </p>
             </motion.div>
           </div>
         </div>

@@ -84,10 +84,10 @@ export default function SustainabilityESG(): React.JSX.Element {
             </p>
             <div className="section-title-container">
               <h3 className="section-title text-2xl md:text-3xl lg:text-4xl font-bold text-primary-orange">
-                Sustainable Development Goals
+                Building a Safer and More Sustainable Future
               </h3>
             </div>
-            <p className="text-base md:text-lg text-dark-charcoal leading-relaxed">SGA aligns its environmental, social and governance initiatives with the UN SDGs. Here are the goals we actively support.</p>
+            <p className="text-base md:text-lg text-dark-charcoal leading-relaxed">We are committed to responsible business practices that support our people, communities and the environments in which we operate.</p>
           </motion.div>
         </div>
 
