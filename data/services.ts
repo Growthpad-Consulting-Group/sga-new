@@ -82,13 +82,13 @@ const SERVICE_COPY = {
   },
   fire: {
     name: "Fire Detection and Suppression Services",
-    description: "Our fire detection and suppression services provide systems designed to identify fire risks and help protect people, property and business premises.",
+    description: "Systems that detect fire early and help contain it, protecting your people, property and premises.",
     points: [
-      "Fire detection system installation and support.",
-      "Fixed fire suppression solutions.",
-      "Fire alarm systems for early warning and detection.",
-      "Fire protection solutions tailored to premises requirements.",
-      "Support for improved fire safety and property protection.",
+      "Fire detection system installation and support",
+      "Fire alarms for early warning",
+      "Fixed fire suppression systems",
+      "Solutions designed for your premises",
+      "Support to improve fire safety on site",
     ],
   },
   controlRoom: {
