@@ -256,16 +256,16 @@ const riskAssessment: ServiceData = {
 // -------------------------------------------------------------------
 
 const securityGuardingLive: Partial<ServiceData> = {
-    heroDescription: "SGA Security provides professional guarding services supported by trained personnel, security procedures and technology to protect people, property and premises.",
-    overviewDescription: "SGA Security provides professional guarding services supported by trained personnel, security procedures and technology to protect people, property and premises.",
+    heroDescription: "Trained security officers who protect your premises, control who comes in and patrol your property day and night.",
+    overviewDescription: "Trained security officers who protect your premises, control who comes in and patrol your property day and night.",
     handlePointsIntro: '',
     handlePointsTitle: 'Key Points',
     handlePoints: [
-      "Day and night guarding, including mobile patrols.",
-      "Security personnel deployed according to client and site requirements.",
-      "Trained handlers working alongside security dogs.",
-      "Support for perimeter security and access control operations.",
-      "Canine deployment for security screening and threat detection.",
+      "Day and night guarding, including mobile patrols",
+      "Officers deployed to suit your site and schedule",
+      "Access control at gates and entry points",
+      "Perimeter security and regular patrols",
+      "Officers backed by SGA control rooms",
     ],
     featuresTitle: '',
     features: [],
