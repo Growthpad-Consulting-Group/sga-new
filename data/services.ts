@@ -19,13 +19,13 @@ const SERVICE_COPY = {
   },
   cctv: {
     name: "CCTV Services",
-    description: "Our CCTV services provide video surveillance solutions that help clients monitor their premises and improve visibility of their security environments.",
+    description: "Camera systems that show you what is happening on your property, with footage you can review when you need it.",
     points: [
-      "CCTV installation and video monitoring.",
-      "Security surveillance for residential and commercial premises.",
-      "Camera placement tailored to site-specific security requirements.",
-      "Video surveillance to support incident detection and review.",
-      "Integration of CCTV systems with wider security solutions.",
+      "CCTV installation for homes and businesses",
+      "Cameras placed to cover your key risk areas",
+      "Live video monitoring",
+      "Recorded footage for incident review",
+      "Links with your alarms and other security systems",
     ],
   },
   courier: {
