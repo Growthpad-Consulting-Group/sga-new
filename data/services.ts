@@ -126,13 +126,13 @@ const SERVICE_COPY = {
   },
   k9: {
     name: "K-9 Services",
-    description: "Our K-9 services use security dogs and trained handlers to support security operations and strengthen the protection of people, property and premises.",
+    description: "Security dogs and trained handlers that deter intruders and help detect threats on your property.",
     points: [
-      "Canine security support and patrols.",
-      "Deployment based on specific security requirements.",
-      "Verification of alarm activations to identify potential security incidents.",
-      "Coordination with clients during alarm-related incidents.",
-      "Support for residential and commercial alarm response requirements.",
+      "Trained handlers working with security dogs",
+      "Canine patrols for homes and premises",
+      "Security screening and threat detection",
+      "Deployment based on your security needs",
+      "Support for guarding and perimeter security",
     ],
   },
 }
