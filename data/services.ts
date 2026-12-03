@@ -93,13 +93,13 @@ const SERVICE_COPY = {
   },
   controlRoom: {
     name: "Control Room Services",
-    description: "Our control room services support the monitoring and coordination of security activities, helping organisations maintain oversight of their security operations.",
+    description: "Central monitoring and coordination of your security operations, from alarms and CCTV to cargo tracking.",
     points: [
-      "Monitoring of CCTV, alarms and tracking activities.",
-      "Coordination of security communication and incident response.",
-      "Centralised oversight of security operations.",
-      "Monitoring and reporting of security incidents.",
-      "Coordination with response teams and relevant security personnel.",
+      "Monitoring of CCTV, alarms and tracking systems",
+      "Central oversight of security operations",
+      "Coordination of incident response",
+      "Direct communication with response teams",
+      "Incident monitoring and reporting",
     ],
   },
   reception: {
