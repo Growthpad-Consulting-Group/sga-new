@@ -25,9 +25,17 @@ const whistleblowingItems = [
     id: 'raise-your-voice',
     title: 'Raise Your Voice',
     content: (
-      <p className="text-sm md:text-base text-gray-700 leading-relaxed">
-        At SGA Security, we encourage our clients/stakeholders to speak out on any suspected wrongdoing or concerns on our operational procedures. Raising integrity concerns protects the SGA Security community: i.e. our company, our colleagues and our stakeholders. If you have a concern about compliance with any of SGA Security policy, you have a responsibility to raise that concern. We treat all disclosures with utmost confidentiality and respect in accordance with the SGA Security values. Both your identity and the information shared will be on a "need-to-know" basis with those responsible for resolving the concern.
-      </p>
+      <div className="space-y-4 text-sm md:text-base text-gray-700 leading-relaxed">
+        <p>
+          At SGA Security, we encourage our clients, stakeholders and employees to speak out on any suspected wrongdoing, concerns regarding our operational procedures or misconduct by our employees. Raising integrity concerns protects the SGA Security community, including our company, colleagues and stakeholders.
+        </p>
+        <p>
+          If you have any concerns about compliance with SGA Security policies and procedures, you have a responsibility to raise them.
+        </p>
+        <p>
+          We treat all disclosures with the utmost confidentiality and respect, in accordance with SGA Security's values. Both your identity and the information shared will be handled strictly on a need-to-know basis and disclosed only to those responsible for reviewing, investigating and resolving the concern. SGA Security prohibits retaliation against anyone who raises a concern in good faith.
+        </p>
+      </div>
     ),
   },
   {
@@ -49,6 +57,15 @@ const whistleblowingItems = [
               A phone call or SMS to SGA Security Corporate Ombudsperson. Email:{' '}
               <a href="mailto:ombudsman@sgasecurity.com" className="text-primary-orange font-semibold hover:underline">
                 ombudsman@sgasecurity.com
+              </a>
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <Icon icon="mdi:chevron-right" className="w-5 h-5 mt-0.5 text-primary-orange shrink-0" />
+            <span>
+              Make a call through our toll-free whistleblowing line:{' '}
+              <a href="tel:0800723910" className="text-primary-orange font-semibold hover:underline">
+                0800 723910
               </a>
             </span>
           </li>
@@ -100,13 +117,13 @@ const whistleblowingItems = [
     content: (
       <div className="space-y-4 text-sm md:text-base text-gray-700 leading-relaxed">
         <p>
-          SGA Security values the help of our clients and stakeholders who identify potential problems that the Company needs to address and prohibits retaliation against anyone for raising or helping to address an integrity concern.
+          SGA Security values the support of our clients and stakeholders in identifying potential problems that the Company needs to address and strictly prohibits retaliation against anyone who raises or assists in addressing an integrity concern in good faith.
         </p>
         <p>
-          We assure our clients/stakeholders that they will be protected from reprisals or victimization for whistle blowing in good faith. If at any time the whistle-blower is dissatisfied with the response or outcome of the investigation, the whistle-blower is at liberty to report the concern to the Country Director or Group Chief Executive Officer of SGA Group.
+          We assure our clients and stakeholders that they will be protected from reprisals, victimisation or any form of retaliation for whistleblowing in good faith. If, at any time, a whistleblower is dissatisfied with the response or outcome of an investigation, they may escalate the concern to the Country Director or the Group Chief Executive Officer of SGA Group.
         </p>
         <p>
-          This again is without prejudice to the whistle-blower's fundamental right to report the concern to appropriate regulatory body or seek further redress in a court of law.
+          This is without prejudice to the whistleblower's fundamental right to report the concern to the appropriate regulatory authorities or seek further redress through a court of law.
         </p>
       </div>
     ),
