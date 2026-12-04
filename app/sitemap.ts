@@ -8,6 +8,9 @@ import { individualServices, corporateServices } from '@/data/services'
 
 const COUNTRY_CODES = ['ke', 'ug', 'tz']
 
+// Regenerate the sitemap at most once an hour, so newly published Sanity posts appear
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl()
   const now = new Date()
