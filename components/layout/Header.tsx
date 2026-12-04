@@ -165,7 +165,7 @@ export default function Header() {
             'margin 500ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.65, 0, 0.35, 1)',
         }}
         className={`pointer-events-auto relative isolate ${
-          isScrolled ? 'mx-4 mt-4 rounded-3xl sm:mx-6 sm:mt-4 lg:mx-12' : 'mx-0 mt-0 w-full rounded-none'
+          isScrolled ? 'mx-4 mt-0 rounded-b-3xl rounded-t-none sm:mx-6 sm:mt-0 lg:mx-12' : 'mx-0 mt-0 w-full rounded-none'
         }`}
       >
       {/* "Liquid glass": a distorted+blurred backdrop layer, a faint white
