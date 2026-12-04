@@ -95,7 +95,7 @@ export const categoriesQuery = groq`
 
 // Get management team members in display order
 export const managementMembersQuery = groq`
-  *[_type == "managementMember"] | order(order asc, name asc) {
+  *[_type == "managementMember"] | order(orderRank asc) {
     _id,
     name,
     title,

@@ -1,4 +1,5 @@
 import { defineType, defineField } from 'sanity'
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
 
 export default defineType({
   name: 'managementMember',
@@ -32,21 +33,10 @@ export default defineType({
       rows: 8,
       description: 'Shown in the popup when the person is selected on the About page.',
     }),
-    defineField({
-      name: 'order',
-      title: 'Display order',
-      type: 'number',
-      description: 'Lower numbers appear first.',
-      initialValue: 99,
-    }),
+    // Hidden ordering field, set by drag-and-drop in the Management Team list
+    orderRankField({ type: 'managementMember' }),
   ],
-  orderings: [
-    {
-      title: 'Display order',
-      name: 'orderAsc',
-      by: [{ field: 'order', direction: 'asc' }],
-    },
-  ],
+  orderings: [orderRankOrdering],
   preview: {
     select: {
       title: 'name',
