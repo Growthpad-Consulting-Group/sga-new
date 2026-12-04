@@ -210,7 +210,8 @@ export const industriesData: Record<string, IndustryData> = {
 export const industryNames: string[] = Object.values(industriesData).map((industry) => industry.industryName)
 
 // Homepage carousel cards, derived from industriesData
-export const industryCards = Object.values(industriesData).map((industry) => ({
+export const industryCards = Object.entries(industriesData).map(([slug, industry]) => ({
+    slug,
     name: industry.industryName,
     icon: industry.industryIcon,
     image: industry.cardImage ?? industry.heroImage,

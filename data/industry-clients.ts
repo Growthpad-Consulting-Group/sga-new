@@ -249,3 +249,8 @@ export const countryIndustries: Record<CountryCodeWithIndustries, CountryIndustr
     },
   ],
 }
+
+/** Section ids on /[country]/industries. Undefined when that page lists every industry (Tanzania). */
+export function industrySectionIds(countryCode: string): string[] | undefined {
+  return countryIndustries[countryCode as CountryCodeWithIndustries]?.map((industry) => industry.id)
+}

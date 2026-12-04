@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button'
 import CircleCarousel, { type CircleCarouselItem } from '@/components/ui/CircleCarousel'
 
 export interface IndustryCarouselItem {
+  slug?: string
   name: string
   icon: string
   image: string
@@ -16,6 +17,8 @@ interface IndustriesProps {
   countryName?: string
   ctaLink?: string
   subtext?: string
+  /** Section ids on the industries page; undefined means every industry has one */
+  sectionIds?: string[]
 }
 
 export default function Industries({
@@ -24,12 +27,19 @@ export default function Industries({
   countryName = 'Kenya',
   ctaLink = '#industries',
   subtext,
+  sectionIds,
 }: IndustriesProps) {
-  const items: CircleCarouselItem[] = industries.map((industry) => ({
-    key: industry.name,
-    title: industry.name,
-    imageUrl: industry.image,
-  }))
+  // Each card opens its section on the industries page (sections use the industry slug as id).
+  // Cards with no section on that page stay unlinked.
+  const items: CircleCarouselItem[] = industries.map((industry) => {
+    const hasSection = !!industry.slug && (!sectionIds || sectionIds.includes(industry.slug))
+    return {
+      key: industry.name,
+      title: industry.name,
+      imageUrl: industry.image,
+      href: hasSection ? `${ctaLink}#${industry.slug}` : undefined,
+    }
+  })
 
   return (
     <section id="industries" className={`flex items-center justify-center ${backgroundColor} relative min-h-[85vh] py-12 md:py-16 overflow-x-hidden`}>

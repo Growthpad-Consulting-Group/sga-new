@@ -9,6 +9,7 @@ import SectionSeparator from '@/components/ui/SectionSeparator'
 import { getAllNewsPosts } from '@/lib/sanity'
 import { homeData } from '@/features/home/data'
 import { countries } from '@/data/countries-data'
+import { industrySectionIds } from '@/data/industry-clients'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -86,6 +87,7 @@ export default async function CountryHomePage({ params }: Props) {
                     industries={data.industries.items}
                     countryName={c.name}
                     ctaLink={`/${country}/industries`}
+                    sectionIds={industrySectionIds(country)}
                     backgroundColor="bg-light-grey"
                     subtext={data.industries.subtext}
                 />
