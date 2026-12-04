@@ -6,7 +6,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "migrate:sanity": "ts-node -O '{\"module\":\"commonjs\"}' scripts/migrate-news-to-sanity.ts",
     "migrate:rss": "ts-node -O '{\"module\":\"commonjs\"}' scripts/migrate-rss-to-sanity.ts",
     "migrate:all": "ts-node -O '{\"module\":\"commonjs\"}' scripts/migrate-all-content.ts"
