@@ -34,10 +34,10 @@ export default function Industries({
   sectionIds,
 }: IndustriesProps) {
   // Each card opens its section on the industries page (sections use the industry slug as id).
-  // Cards with no section on that page stay unlinked and show no "Learn more" button.
+  // Cards with no section on that page open the industries page itself.
   const items: CircleCarouselItem[] = industries.map((industry) => {
     const hasSection = !!industry.slug && (!sectionIds || sectionIds.includes(industry.slug))
-    const href = hasSection ? `${ctaLink}#${industry.slug}` : undefined
+    const href = hasSection ? `${ctaLink}#${industry.slug}` : ctaLink
     return {
       key: industry.name,
       title: industry.name,
