@@ -1,8 +1,12 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { Link } from 'next-view-transitions'
 import Button from '@/components/ui/Button'
 import CircleCarousel, { type CircleCarouselItem } from '@/components/ui/CircleCarousel'
+
+// Same "Learn more" style as the products carousel
+const ctaClass = 'inline-block px-5 py-2 rounded-full bg-primary-orange text-white font-semibold text-sm lg:text-xs hover:opacity-90 transition-opacity duration-300 ease-in-out'
 
 export interface IndustryCarouselItem {
   slug?: string
@@ -30,14 +34,20 @@ export default function Industries({
   sectionIds,
 }: IndustriesProps) {
   // Each card opens its section on the industries page (sections use the industry slug as id).
-  // Cards with no section on that page stay unlinked.
+  // Cards with no section on that page stay unlinked and show no "Learn more" button.
   const items: CircleCarouselItem[] = industries.map((industry) => {
     const hasSection = !!industry.slug && (!sectionIds || sectionIds.includes(industry.slug))
+    const href = hasSection ? `${ctaLink}#${industry.slug}` : undefined
     return {
       key: industry.name,
       title: industry.name,
       imageUrl: industry.image,
-      href: hasSection ? `${ctaLink}#${industry.slug}` : undefined,
+      href,
+      action: href ? (
+        <Link href={href} className={ctaClass}>
+          Learn more
+        </Link>
+      ) : undefined,
     }
   })
 
