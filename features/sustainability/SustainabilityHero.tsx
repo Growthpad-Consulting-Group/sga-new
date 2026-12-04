@@ -21,7 +21,7 @@ export default function SustainabilityHero({ imageUrl = '/images/sustainability/
           />
 
           {/* Dark wash so the text stays readable over the photo */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
 
           <div className="absolute inset-x-0 bottom-0 pb-12 md:pb-16">
             <div className="container-fluid mx-auto">
