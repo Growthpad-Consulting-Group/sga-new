@@ -54,7 +54,7 @@ const whistleblowingItems = [
           <li className="flex items-start gap-2">
             <Icon icon="mdi:chevron-right" className="w-5 h-5 mt-0.5 text-primary-orange shrink-0" />
             <span>
-              A phone call or SMS to SGA Security Corporate Ombudsperson. Email:{' '}
+              Email to SGA Security Corporate Ombudsperson. Email:{' '}
               <a href="mailto:ombudsman@sgasecurity.com" className="text-primary-orange font-semibold hover:underline">
                 ombudsman@sgasecurity.com
               </a>
@@ -74,15 +74,12 @@ const whistleblowingItems = [
             <span>This dedicated web form to submit the whistle-blower's concern.</span>
           </li>
         </ul>
-        <p>
-          Please fill in this web form to report any suspected wrongdoing to the management of SGA Security Group for review and action.
-        </p>
       </div>
     ),
   },
   {
     id: 'what-happens',
-    title: 'What Happens When an Integrity Concern Is Raised?',
+    title: 'What Happens When an Integrity Concern is Raised',
     content: (
       <div className="space-y-4 text-sm md:text-base text-gray-700 leading-relaxed">
         <p>
