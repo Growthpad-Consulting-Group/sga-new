@@ -138,3 +138,11 @@ export const jobPostingsQuery = groq`
     applicationDeadline
   }
 `
+
+// Published news post slugs for the sitemap (drafts excluded)
+export const sitemapNewsPostsQuery = groq`
+  *[_type == "newsPost" && !(_id in path("drafts.**")) && defined(slug.current)] {
+    "slug": slug.current,
+    publishedAt
+  }
+`

@@ -481,7 +481,7 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                     className="absolute inset-0 z-0"
                 >
                     <Image
-                        src={urlFor(blog.mainImage).url() || '/images/misc/blog-placeholder'}
+                        src={blog.mainImage ? urlFor(blog.mainImage).url() : '/images/misc/blog-placeholder'}
                         alt={blog.title}
                         fill
                         className="object-cover"
