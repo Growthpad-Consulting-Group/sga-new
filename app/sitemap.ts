@@ -19,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = getAllRoutes()
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }))
@@ -64,14 +63,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const { type, slugs } of serviceTypes) {
       serviceEntries.push({
         url: `${baseUrl}${prefix}/services/${type}`,
-        lastModified: now,
         changeFrequency: 'monthly',
         priority: prefix ? 0.7 : 0.6,
       })
       for (const slug of slugs) {
         serviceEntries.push({
           url: `${baseUrl}${prefix}/services/${type}/${slug}`,
-          lastModified: now,
           changeFrequency: 'monthly',
           priority: prefix ? 0.7 : 0.6,
         })
