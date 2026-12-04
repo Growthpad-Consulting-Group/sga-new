@@ -331,8 +331,8 @@ export default function ServicePageTemplate({
                                         </div>
                                     </div>
                                 )
-                                return isClone ? <div className="block h-full">{card}</div> : (
-                                    <Link href={service.link} className="block h-full">{card}</Link>
+                                return isClone ? <div className="block h-full w-full">{card}</div> : (
+                                    <Link href={service.link} className="block h-full w-full">{card}</Link>
                                 )
                             }}
                         />
