@@ -305,7 +305,7 @@ export default function ServicePageTemplate({
                             renderItem={(service, isClone) => {
                                 const card = (
                                     <div className="bg-white rounded-[40px] overflow-hidden shadow-xl hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300 flex flex-col group h-full w-full">
-                                        <div className="relative w-full aspect-16/9 overflow-hidden">
+                                        <div className="relative w-full aspect-16/9 shrink-0 overflow-hidden">
                                             <Image
                                                 src={service.image}
                                                 alt={service.title}
@@ -323,7 +323,7 @@ export default function ServicePageTemplate({
                                             <p className="text-white/90 text-base leading-relaxed grow font-medium mb-6">
                                                 {service.summary}
                                             </p>
-                                            <div className="self-start">
+                                            <div className="self-start mt-auto">
                                                 <div className="inline-block bg-white text-primary-orange px-5 py-2 rounded-full font-black text-[10px] uppercase tracking-[0.16em] hover:bg-gray-50 transition-all shadow-lg">
                                                     {service.link.startsWith("http") ? "LEARN MORE" : "VIEW DETAILS"}
                                                 </div>
