@@ -255,7 +255,7 @@ export default function CountryHeader(): React.JSX.Element {
             <Button
               variant="white"
               size="compact"
-              className="w-auto! uppercase"
+              className="w-auto! uppercase xl:hover:pr-12"
               onClick={openModal}
             >
               Enquire Now

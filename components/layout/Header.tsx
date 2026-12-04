@@ -388,7 +388,7 @@ export default function Header() {
             <Button
               variant={isCountryPage && !isScrolled ? 'white' : 'solid'}
               size="compact"
-              className="w-auto! uppercase"
+              className="w-auto! uppercase xl:hover:pr-12"
               onClick={openModal}
             >
               Enquire Now
