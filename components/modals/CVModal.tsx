@@ -172,7 +172,7 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
               aria-labelledby="cv-modal-title"
               className="flex h-[100dvh] max-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-white shadow-2xl sm:h-[90vh] sm:max-h-[90vh] sm:rounded-lg md:flex-row"
             >
-              <aside className="hidden w-full bg-primary-orange p-7 text-white md:flex md:w-[30%] md:flex-col md:justify-between md:p-10">
+              <aside className="hidden w-full bg-primary-orange p-7 text-white lg:flex lg:w-[30%] lg:flex-col lg:justify-between lg:p-10">
                 <div>
                   <h2 id="cv-modal-title" className="text-3xl md:text-4xl font-bold mb-4 text-white">
                     Join our team
@@ -206,12 +206,12 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
                   </div>
                 </div>
 
-                <div className="hidden md:flex justify-center">
+                <div className="hidden lg:flex justify-center">
                   <Icon icon="mdi:plus-thick" className="w-20 h-20 text-white/20" />
                 </div>
               </aside>
 
-              <div className="relative h-full w-full overflow-y-auto p-4 sm:p-6 md:w-[70%] md:p-8">
+              <div className="relative h-full w-full overflow-y-auto p-4 sm:p-6 lg:w-[70%] md:p-8">
                 <div className="sticky -top-4 z-20 -mx-4 -mt-4 mb-5 border-b border-gray-200 bg-white px-4 pb-3 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:mb-7 sm:px-6 md:-top-8 md:-mx-8 md:-mt-8 md:px-8">
                   <button
                     type="button"
