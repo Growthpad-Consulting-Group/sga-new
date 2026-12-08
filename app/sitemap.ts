@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   // News posts: Sanity posts plus the local newsItems fallback.
-  // Group pages live at /news-reports/[slug]; country pages at /[country]/updates/[slug].
+  // Group pages live at /news-reports/[slug]; country pages at /[country]/news-reports/[slug].
   const sanityPosts: { slug: string; publishedAt?: string }[] = await client.fetch(sitemapNewsPostsQuery)
   const newsSlugs = new Map<string, Date>()
   for (const post of sanityPosts) {
@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     for (const country of COUNTRY_CODES) {
       newsEntries.push({
-        url: `${baseUrl}/${country}/updates/${slug}`,
+        url: `${baseUrl}/${country}/news-reports/${slug}`,
         lastModified,
         changeFrequency: 'monthly',
         priority: 0.6,

@@ -33,8 +33,8 @@ export function getNewsCardKey(item: NewsCardItem, index: number) {
 export default function NewsCard({ item, countryCode }: NewsCardProps) {
   const slug = typeof item.slug === 'string' ? item.slug : item.slug?.current
   const href = slug
-    ? countryCode ? `/${countryCode}/updates/${slug}` : `/news-reports/${slug}`
-    : countryCode ? `/${countryCode}/updates` : '/news-reports'
+    ? countryCode ? `/${countryCode}/news-reports/${slug}` : `/news-reports/${slug}`
+    : countryCode ? `/${countryCode}/news-reports` : '/news-reports'
   const imageUrl = item.image || (item.mainImage ? urlFor(item.mainImage).url() : '/images/misc/blog-placeholder')
   const date = item.date || (item.publishedAt
     ? new Date(item.publishedAt).toLocaleDateString('en-US', {

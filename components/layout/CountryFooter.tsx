@@ -128,7 +128,7 @@ export default function CountryFooter(): React.JSX.Element {
                     <Link href={`/${countryCode}/careers`} className="hover:text-dark-charcoal transition-colors cursor-pointer block">Careers</Link>
                   </li>
                   <li>
-                    <Link href={`/${countryCode}/updates`} className="hover:text-dark-charcoal transition-colors cursor-pointer block">News & Insights</Link>
+                    <Link href={`/${countryCode}/news-reports`} className="hover:text-dark-charcoal transition-colors cursor-pointer block">News & Insights</Link>
                   </li>
                   <li>
                     <Link href={`/${countryCode}/contact#whistleblowing`} className="hover:text-dark-charcoal transition-colors cursor-pointer block">Whistleblowing</Link>

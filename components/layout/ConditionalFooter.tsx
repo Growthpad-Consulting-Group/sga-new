@@ -25,11 +25,9 @@ export default function ConditionalFooter(): React.JSX.Element | null {
     pathname === '/contact' ||
     pathname === '/news-reports' ||
     pathname === '/careers' ||
-    pathname === '/updates' ||
     pathname === '/site-map' ||
     pathname === '/privacy-policy' ||
     pathname === '/terms-conditions' ||
-    pathname?.startsWith('/updates/') ||
     pathname?.startsWith('/news-reports/') ||
     pathname?.startsWith('/services')) {
     return <GroupFooter />

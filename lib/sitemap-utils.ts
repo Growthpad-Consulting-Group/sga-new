@@ -74,7 +74,7 @@ export function getAllRoutes(): Route[] {
         if (routePath === '/') {
           priority = 1
           changeFrequency = 'daily'
-        } else if (routePath.includes('/updates') || routePath.includes('/news-reports')) {
+        } else if (routePath.includes('/news-reports')) {
           changeFrequency = 'weekly'
           priority = 0.7
         } else if (routePath.match(/^\/(ke|tz|ug)$/)) {

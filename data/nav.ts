@@ -31,7 +31,6 @@ export const navItems: NavItem[] = [
   { href: '/news-reports', label: 'NEWS' },
   { href: '/careers', label: 'CAREERS' },
   { href: '/contact', label: 'CONTACT US' },
-  // { href: '/updates', label: 'UPDATES', icon: 'material-symbols:news-outline-rounded' },
 ]
 
 // Country-specific navigation items
@@ -42,7 +41,7 @@ export const getCountryNavItems = (countryCode: string): NavItem[] => {
     { href: `${baseUrl}/about`, label: 'ABOUT US' },
     { href: `${baseUrl}#services`, label: 'PRODUCT & SERVICES' },
     { href: `${baseUrl}#industries`, label: 'INDUSTRIES' },
-    { href: `${baseUrl}/updates`, label: 'NEWS' },
+    { href: `${baseUrl}/news-reports`, label: 'NEWS' },
     { href: `${baseUrl}#contact`, label: 'CONTACT' },
     { href: '/', label: 'SGA GROUP' },
   ]
@@ -94,7 +93,7 @@ export const getCountryHeaderNavItems = (countryPrefix: string): NavItem[] => [
   { href: `${countryPrefix}/about`, label: 'ABOUT US' },
   { href: '#services', label: 'SERVICES', isDropdown: true, dropdownType: 'services' },
   { href: `${countryPrefix}/industries`, label: 'INDUSTRIES', isDropdown: true, dropdownType: 'industries' },
-  { href: `${countryPrefix}/updates`, label: 'NEWS' },
+  { href: `${countryPrefix}/news-reports`, label: 'NEWS' },
   { href: `${countryPrefix}/careers`, label: 'CAREERS' },
   { href: `${countryPrefix}/contact`, label: 'CONTACT' },
 ]

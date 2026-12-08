@@ -448,7 +448,7 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
     const isBlog = blog.category?.toLowerCase() === 'blog'
     // On country pages, related articles and the back link stay within that country
     const countryCode = pathname.match(/^\/(ke|ug|tz)(\/|$)/)?.[1]
-    const articlesBase = countryCode ? `/${countryCode}/updates` : '/news-reports'
+    const articlesBase = countryCode ? `/${countryCode}/news-reports` : '/news-reports'
     const backLabel = isBlog ? 'Return to Blog' : 'Return to News'
 
     return (
