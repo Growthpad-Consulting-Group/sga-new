@@ -1,5 +1,6 @@
 'use client'
 
+import Pagination from '@/components/ui/Pagination'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
@@ -230,76 +231,17 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col items-center justify-center gap-4 mt-12"
+            className="mt-12"
           >
-            <div className="flex items-center gap-2">
-              {/* Previous Button */}
-              <button
-                onClick={() => goToPage(currentPage - 1)}
-                disabled={currentPage === 1}
-                className={`px-3 py-1.5 xl:px-6 xl:py-3 rounded-full border transition-colors flex items-center gap-2 text-xs xl:text-base font-medium uppercase ${currentPage === 1
-                  ? 'opacity-50 cursor-not-allowed text-gray-400 border-gray-300'
-                  : 'border-dark-charcoal text-dark-charcoal hover:border-primary-orange hover:text-primary-orange'
-                  }`}
-              >
-                <Icon icon="mdi:chevron-left" className="w-5 h-5" />
-                Previous
-              </button>
-
-              {/* Page Numbers */}
-              <div className="flex items-center gap-2">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                  // Show first page, last page, current page, and pages around current
-                  const showPage =
-                    page === 1 ||
-                    page === totalPages ||
-                    (page >= currentPage - 1 && page <= currentPage + 1)
-
-                  if (!showPage) {
-                    // Show ellipsis
-                    if (page === currentPage - 2 || page === currentPage + 2) {
-                      return (
-                        <span key={page} className="text-gray-400 px-2">
-                          ...
-                        </span>
-                      )
-                    }
-                    return null
-                  }
-
-                  return (
-                    <button
-                      key={page}
-                      onClick={() => goToPage(page)}
-                      className={`w-8 h-8 xl:w-12 xl:h-12 rounded-full border text-xs xl:text-base font-medium transition-colors ${currentPage === page
-                        ? 'bg-primary-orange text-white border-primary-orange'
-                        : 'border-dark-charcoal text-dark-charcoal hover:border-primary-orange hover:text-primary-orange'
-                        }`}
-                    >
-                      {page}
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Next Button */}
-              <button
-                onClick={() => goToPage(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className={`px-3 py-1.5 xl:px-6 xl:py-3 rounded-full border transition-colors flex items-center gap-2 text-xs xl:text-base font-medium uppercase ${currentPage === totalPages
-                  ? 'opacity-50 cursor-not-allowed text-gray-400 border-gray-300'
-                  : 'border-dark-charcoal text-dark-charcoal hover:border-primary-orange hover:text-primary-orange'
-                  }`}
-              >
-                Next
-                <Icon icon="mdi:chevron-right" className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Page Info */}
-            <p className="text-sm text-gray-600">
-              Showing {startIndex + 1} - {Math.min(endIndex, filteredItems.length)} of {filteredItems.length} results
-            </p>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={goToPage}
+              start={startIndex + 1}
+              end={Math.min(endIndex, filteredItems.length)}
+              total={filteredItems.length}
+              itemLabel="results"
+            />
           </motion.div>
         )}
       </div>

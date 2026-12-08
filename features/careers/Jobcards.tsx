@@ -1,5 +1,6 @@
 'use client'
 
+import Pagination from '@/components/ui/Pagination'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
@@ -321,76 +322,17 @@ export default function JobCards({ jobs, lockedCountry }: JobCardsProps) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col items-center justify-center gap-4 mt-12"
+            className="mt-12"
           >
-            <div className="flex items-center gap-2">
-              {/* Previous Button */}
-              <button
-                onClick={() => goToPage(currentPage - 1)}
-                disabled={currentPage === 1}
-                className={`px-4 py-2 rounded-full border border-primary-orange text-sm font-semibold transition-colors flex items-center gap-2 ${currentPage === 1
-                  ? 'opacity-50 cursor-not-allowed text-gray-400 border-gray-300'
-                  : 'text-primary-orange hover:bg-primary-orange hover:text-white'
-                  }`}
-              >
-                <Icon icon="mdi:chevron-left" className="w-5 h-5" />
-                Previous
-              </button>
-
-              {/* Page Numbers */}
-              <div className="flex items-center gap-2">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                  // Show first page, last page, current page, and pages around current
-                  const showPage =
-                    page === 1 ||
-                    page === totalPages ||
-                    (page >= currentPage - 1 && page <= currentPage + 1)
-
-                  if (!showPage) {
-                    // Show ellipsis
-                    if (page === currentPage - 2 || page === currentPage + 2) {
-                      return (
-                        <span key={page} className="text-gray-400 px-2">
-                          ...
-                        </span>
-                      )
-                    }
-                    return null
-                  }
-
-                  return (
-                    <button
-                      key={page}
-                      onClick={() => goToPage(page)}
-                      className={`w-10 h-10 rounded-full border text-sm font-semibold transition-colors ${currentPage === page
-                        ? 'bg-primary-orange text-white border-primary-orange'
-                        : 'text-primary-orange border-primary-orange hover:bg-primary-orange hover:text-white'
-                        }`}
-                    >
-                      {page}
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Next Button */}
-              <button
-                onClick={() => goToPage(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className={`px-4 py-2 rounded-full border border-primary-orange text-sm font-semibold transition-colors flex items-center gap-2 ${currentPage === totalPages
-                  ? 'opacity-50 cursor-not-allowed text-gray-400 border-gray-300'
-                  : 'text-primary-orange hover:bg-primary-orange hover:text-white'
-                  }`}
-              >
-                Next
-                <Icon icon="mdi:chevron-right" className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Page Info */}
-            <p className="text-sm text-gray-600">
-              Showing {startIndex + 1} - {Math.min(endIndex, filteredItems.length)} of {filteredItems.length} results
-            </p>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={goToPage}
+              start={startIndex + 1}
+              end={Math.min(endIndex, filteredItems.length)}
+              total={filteredItems.length}
+              itemLabel="results"
+            />
           </motion.div>
         )}
 
