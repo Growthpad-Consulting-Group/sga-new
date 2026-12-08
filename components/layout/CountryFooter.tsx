@@ -155,7 +155,7 @@ export default function CountryFooter(): React.JSX.Element {
             {/* Contact Section */}
             <div className="lg:col-span-4 space-y-8">
               <div>
-                <h4 className="font-semibold mb-4 text-white text-xl sm:text-2xl lg:text-lg xl:text-2xl">Talk to us</h4>
+                <h4 className="font-semibold mb-6 text-white text-3xl lg:text-xl xl:text-3xl">Talk to us</h4>
                 <div className="space-y-1.5 text-lg lg:text-sm xl:text-lg text-white/90 leading-relaxed">
                   <div className="space-y-1">
                     {country.address.map((line, index) => (
