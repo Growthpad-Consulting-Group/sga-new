@@ -170,9 +170,9 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                     </div>
 
                     {/* Filters — matching news/reports style */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
                         {/* Search */}
-                        <div className="relative w-full">
+                        <div className="relative col-span-2 w-full md:col-span-1">
                             <input
                                 type="text"
                                 value={searchQuery}
@@ -199,7 +199,7 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                             <select
                                 value={activeCategory}
                                 onChange={(e) => { setActiveCategory(e.target.value as Category); setCurrentPage(1) }}
-                                className="appearance-none w-full px-6 py-2 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
+                                className="appearance-none w-full px-4 md:px-6 py-2 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
                             >
                                 <option value="ALL">All Types</option>
                                 <option value="CERTIFICATION">Certifications</option>
@@ -214,7 +214,7 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                             <select
                                 value={selectedCountry}
                                 onChange={(e) => { setSelectedCountry(e.target.value as Country); setCurrentPage(1) }}
-                                className="appearance-none w-full px-6 py-2 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
+                                className="appearance-none w-full px-4 md:px-6 py-2 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
                             >
                                 <option value="All Country">All Countries</option>
                                 <option value="Kenya">Kenya</option>
