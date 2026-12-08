@@ -29,6 +29,7 @@ export interface NewsPost {
   country: string
   mainImage: any
   body?: any
+  pdfUrl?: string
   publishedAt: string
   featured: boolean
   seo?: {

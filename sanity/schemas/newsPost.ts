@@ -99,6 +99,15 @@ export default defineType({
       ],
     }),
     defineField({
+      name: 'pdf',
+      title: 'PDF Document',
+      type: 'file',
+      description: 'Optional PDF (for example a staff magazine). Shows a View PDF button on the post.',
+      options: {
+        accept: 'application/pdf',
+      },
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Published At',
       type: 'datetime',

@@ -540,8 +540,19 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                             </div>
                         )}
 
-                        <div className="prose prose-xl prose-slate max-w-none 
-              prose-headings:text-dark-charcoal 
+                        {blog.pdfUrl && (
+                            <button
+                                type="button"
+                                onClick={() => setPreviewPdf({ url: blog.pdfUrl as string, title: blog.title })}
+                                className="inline-flex items-center gap-2 mb-10 px-6 py-3 rounded-full bg-primary-orange text-white font-bold text-sm uppercase tracking-wide hover:bg-primary-orange/90 transition-colors"
+                            >
+                                <Icon icon="solar:file-text-broken" className="w-5 h-5" />
+                                View PDF
+                            </button>
+                        )}
+
+                        <div className="prose prose-xl prose-slate max-w-none
+              prose-headings:text-dark-charcoal
               prose-p:text-dark-charcoal/80 prose-p:leading-[1.9]
               prose-strong:text-dark-charcoal prose-strong:font-black
               prose-a:text-primary-orange prose-a:font-black prose-a:underline-offset-4">

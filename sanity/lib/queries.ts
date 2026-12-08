@@ -28,6 +28,7 @@ export const newsPostBySlugQuery = groq`
     country,
     mainImage,
     body,
+    "pdfUrl": pdf.asset->url,
     publishedAt,
     featured,
     seo,
