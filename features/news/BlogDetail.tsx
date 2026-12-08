@@ -578,8 +578,8 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                                 <div className="flex items-center justify-between mb-12">
                                     <h4 className="text-3xl font-bold text-primary-orange capitalize">Recommended For You</h4>
                                 </div>
-                                <div className={`grid md:grid-cols-2 ${headings.length === 0 ? 'lg:grid-cols-3' : ''} gap-8`}>
-                                    {(headings.length > 0 ? relatedPosts.slice(0, 2) : relatedPosts.slice(0, 3)).map((post) => (
+                                <div className="grid md:grid-cols-2 gap-8">
+                                    {relatedPosts.slice(0, 2).map((post) => (
                                         <Link key={post._id} href={`${articlesBase}/${post.slug.current || post.slug}`} className="group">
                                             <div className="bg-white rounded-[2.5rem] border border-gray-100 overflow-hidden transition-all hover:border-primary-orange hover:shadow-2xl hover:shadow-primary-orange/20 h-full flex flex-col">
                                                 <div className="relative h-48 w-full">
