@@ -60,7 +60,8 @@ export default function OurJourney({ events = groupTimelineEvents }: OurJourneyP
 
   useEffect(() => {
     const handleResize = () => {
-      setItemsToShow(window.innerWidth < 768 ? 1 : 3)
+      const width = window.innerWidth
+      setItemsToShow(width < 768 ? 1 : width < 1024 ? 2 : 3)
     }
     handleResize()
     window.addEventListener('resize', handleResize)
