@@ -513,7 +513,7 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                             </span>
                         </div>
 
-                        <h1 className="text-4xl md:text-7xl font-black text-white leading-[1.1] tracking-tight max-w-5xl mx-auto drop-shadow-lg capitalize">
+                        <h1 className="text-3xl sm:text-4xl md:text-7xl font-black text-white leading-[1.15] md:leading-[1.1] tracking-tight max-w-5xl mx-auto drop-shadow-lg capitalize text-balance">
                             {blog.title}
                         </h1>
 
