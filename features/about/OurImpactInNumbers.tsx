@@ -125,6 +125,15 @@ export default function OurImpactInNumbers({
   })
   const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%'])
 
+  // Phones show 2 circles per page, tablets show 3
+  const [perPage, setPerPage] = useState(2)
+  useEffect(() => {
+    const handleResize = () => setPerPage(window.innerWidth >= 768 ? 3 : 2)
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
   return (
     <SectionWrapper id="our-impact" className="bg-white relative overflow-hidden">
       {/* Background Image - parallax on scroll */}
@@ -167,10 +176,10 @@ export default function OurImpactInNumbers({
         <div className="lg:hidden">
           <Carousel
             items={[...topRowStats, ...bottomRowStats]}
-            itemsPerPage={2}
+            itemsPerPage={perPage}
             loop
             autoplay={6000}
-            gridCols="grid-cols-2 justify-items-center"
+            gridCols={perPage === 3 ? 'grid-cols-3 justify-items-center' : 'grid-cols-2 justify-items-center'}
             renderItem={(stat: Stat) => renderStat(stat)}
           />
         </div>
