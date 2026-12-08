@@ -178,7 +178,7 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                                 value={searchQuery}
                                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1) }}
                                 placeholder="Search certifications..."
-                                className="w-full pl-12 pr-4 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange text-dark-charcoal placeholder:text-dark-charcoal/50"
+                                className="w-full pl-12 pr-4 py-2 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange text-dark-charcoal placeholder:text-dark-charcoal/50"
                             />
                             <Icon
                                 icon="lucide:search"
@@ -199,7 +199,7 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                             <select
                                 value={activeCategory}
                                 onChange={(e) => { setActiveCategory(e.target.value as Category); setCurrentPage(1) }}
-                                className="appearance-none w-full px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
+                                className="appearance-none w-full px-6 py-2 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
                             >
                                 <option value="ALL">All Types</option>
                                 <option value="CERTIFICATION">Certifications</option>
@@ -214,7 +214,7 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                             <select
                                 value={selectedCountry}
                                 onChange={(e) => { setSelectedCountry(e.target.value as Country); setCurrentPage(1) }}
-                                className="appearance-none w-full px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
+                                className="appearance-none w-full px-6 py-2 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer font-medium"
                             >
                                 <option value="All Country">All Countries</option>
                                 <option value="Kenya">Kenya</option>
