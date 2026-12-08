@@ -115,9 +115,9 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
 
 
           {/* Search and Filter Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
             {/* 1. Search Form */}
-            <div className="relative w-full">
+            <div className="relative col-span-2 w-full lg:col-span-1">
               <input
                 type="text"
                 value={searchQuery}
@@ -144,7 +144,7 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
               <select
                 value={activeFilter}
                 onChange={(e) => handleFilterChange(e.target.value)}
-                className="appearance-none w-full px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer capitalize font-medium"
+                className="appearance-none w-full px-4 md:px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer capitalize font-medium"
               >
                 {['ALL', 'ADVISORY', 'BLOG', 'MEDIA', 'REPORT'].map(filter => (
                   <option key={filter} value={filter}>
@@ -164,7 +164,7 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
               <select
                 value={selectedCountry}
                 onChange={(e) => handleCountryChange(e.target.value)}
-                className="appearance-none w-full px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer capitalize font-medium"
+                className="appearance-none w-full px-4 md:px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer capitalize font-medium"
               >
                 <option value="All Country">All Countries</option>
                 <option value="Kenya">Kenya</option>
@@ -180,11 +180,11 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
             )}
 
             {/* 4. Year Dropdown */}
-            <div className="relative w-full">
+            <div className="relative col-span-2 w-full lg:col-span-1">
               <select
                 value={selectedYear}
                 onChange={(e) => handleYearChange(e.target.value)}
-                className="appearance-none w-full px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer capitalize font-medium"
+                className="appearance-none w-full px-4 md:px-6 py-3 border border-dark-charcoal rounded-full text-sm focus:outline-hidden focus:border-primary-orange bg-white text-dark-charcoal cursor-pointer capitalize font-medium"
               >
                 <option value="All Years">All Years</option>
                 {availableYears.map(year => (
