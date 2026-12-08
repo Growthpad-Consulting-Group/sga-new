@@ -180,7 +180,7 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
             )}
 
             {/* 4. Year Dropdown */}
-            <div className="relative col-span-2 md:col-span-1 w-full lg:col-span-1">
+            <div className="relative w-full md:col-span-1 lg:col-span-1">
               <select
                 value={selectedYear}
                 onChange={(e) => handleYearChange(e.target.value)}
