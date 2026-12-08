@@ -271,11 +271,11 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                     <p className="hidden md:block text-xs font-bold tracking-[0.18em] uppercase text-primary-orange">SGA Security</p>
                     <span className="hidden md:block h-4 border-l border-gray-300 self-center" aria-hidden="true" />
                     <h3 className="text-xs font-bold tracking-[0.18em] uppercase text-dark-charcoal">Enquire Now</h3>
-                    {/* Phones: the sidebar with the call back button is hidden, so it sits in the heading */}
+                    {/* Phones and tablets: the sidebar with the call back button is hidden, so it sits in the heading */}
                     <button
                       type="button"
                       onClick={() => setIsCallbackOpen(true)}
-                      className="md:hidden ml-auto inline-flex items-center gap-1.5 rounded-full border border-primary-orange px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-orange hover:bg-primary-orange hover:text-white transition-colors"
+                      className="lg:hidden ml-auto inline-flex items-center gap-1.5 rounded-full border border-primary-orange px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-orange hover:bg-primary-orange hover:text-white transition-colors"
                     >
                       <Icon icon="mdi:phone-in-talk" className="w-4 h-4" />
                       Call back
