@@ -193,7 +193,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
               className="flex h-[100dvh] max-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-white shadow-2xl sm:h-[90vh] sm:max-h-[90vh] sm:rounded-lg md:flex-row"
             >
               {/* Left Container - 30% width, Orange background */}
-              <div className="hidden w-full bg-primary-orange p-8 text-white md:flex md:w-[30%] md:flex-col md:justify-between md:p-10">
+              <div className="hidden w-full bg-primary-orange p-8 text-white lg:flex lg:w-[30%] lg:flex-col lg:justify-between lg:p-10">
                 <div>
                   <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Enquire Now</h2>
                   <p className="text-white/90 text-base md:text-lg mb-8 leading-relaxed">
@@ -256,7 +256,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
               </div>
 
               {/* Right Container - 70% width */}
-              <div className="relative h-full w-full overflow-y-auto p-4 sm:p-6 md:w-[70%] md:p-8">
+              <div className="relative h-full w-full overflow-y-auto p-4 sm:p-6 lg:w-[70%] md:p-8">
                 {/* Sticky header with close button (same as the CV modal) */}
                 <div className="sticky -top-4 z-20 -mx-4 -mt-4 mb-5 border-b border-gray-200 bg-white px-4 pb-3 pt-4 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:mb-7 sm:px-6 md:-top-8 md:-mx-8 md:-mt-8 md:px-8">
                   <button
