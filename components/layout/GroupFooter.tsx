@@ -153,7 +153,7 @@ export default function GroupFooter(): React.JSX.Element {
             </div>
 
             {/* All Countries Section with Accordion */}
-            <div className="lg:col-span-4">
+            <div className="md:col-span-2 lg:col-span-4">
               <Accordion
                 items={locationItems}
                 variant="footer"
