@@ -115,9 +115,9 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
 
 
           {/* Search and Filter Section */}
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
             {/* 1. Search Form */}
-            <div className="relative col-span-2 w-full lg:col-span-1">
+            <div className="relative col-span-2 md:col-span-3 w-full lg:col-span-1">
               <input
                 type="text"
                 value={searchQuery}
@@ -180,7 +180,7 @@ export default function NewsReportsCards({ providedCountry, providedCountryCode,
             )}
 
             {/* 4. Year Dropdown */}
-            <div className="relative col-span-2 w-full lg:col-span-1">
+            <div className="relative col-span-2 md:col-span-1 w-full lg:col-span-1">
               <select
                 value={selectedYear}
                 onChange={(e) => handleYearChange(e.target.value)}
