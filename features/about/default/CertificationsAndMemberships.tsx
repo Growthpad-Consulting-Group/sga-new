@@ -53,6 +53,20 @@ const getCategoryIcon = (category: string) => {
     }
 }
 
+// Page numbers to show: first, last, and the current page with one neighbour on each side. Gaps become '…'
+const pageWindow = (current: number, total: number): (number | '…')[] => {
+    if (total <= 5) return Array.from({ length: total }, (_, i) => i + 1)
+    const pages = [...new Set([1, total, current - 1, current, current + 1])]
+        .filter((p) => p >= 1 && p <= total)
+        .sort((a, b) => a - b)
+    const out: (number | '…')[] = []
+    pages.forEach((p, i) => {
+        if (i > 0 && p - pages[i - 1] > 1) out.push('…')
+        out.push(p)
+    })
+    return out
+}
+
 export default function CertificationsAndMemberships({ documents }: CertificationsAndMembershipsProps) {
     const [activeCategory, setActiveCategory] = useState<Category>('ALL')
     const [selectedCountry, setSelectedCountry] = useState<Country>('All Country')
@@ -348,19 +362,27 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                                 Previous
                             </button>
 
-                            <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
-                                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                                    <button
-                                        key={page}
-                                        onClick={() => goToPage(page)}
-                                        className={`w-8 h-8 xl:w-10 xl:h-10 rounded-full border text-xs xl:text-sm font-medium transition-colors ${currentPage === page
-                                            ? 'bg-primary-orange text-white border-primary-orange'
-                                            : 'border-dark-charcoal text-dark-charcoal hover:border-primary-orange hover:text-primary-orange'
-                                            }`}
-                                    >
-                                        {page}
-                                    </button>
-                                ))}
+                            <span className="text-sm font-medium text-dark-charcoal sm:hidden">
+                                Page {currentPage} of {totalPages}
+                            </span>
+
+                            <div className="hidden max-w-full flex-wrap items-center justify-center gap-2 sm:flex">
+                                {pageWindow(currentPage, totalPages).map((item, i) =>
+                                    item === '…' ? (
+                                        <span key={`gap-${i}`} className="px-1 text-dark-charcoal/60">…</span>
+                                    ) : (
+                                        <button
+                                            key={item}
+                                            onClick={() => goToPage(item)}
+                                            className={`w-8 h-8 xl:w-10 xl:h-10 rounded-full border text-xs xl:text-sm font-medium transition-colors ${currentPage === item
+                                                ? 'bg-primary-orange text-white border-primary-orange'
+                                                : 'border-dark-charcoal text-dark-charcoal hover:border-primary-orange hover:text-primary-orange'
+                                                }`}
+                                        >
+                                            {item}
+                                        </button>
+                                    )
+                                )}
                             </div>
 
                             <button
