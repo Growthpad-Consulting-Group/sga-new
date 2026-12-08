@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { useCarousel } from '@/components/ui/Carousel'
@@ -161,7 +161,19 @@ export default function News({ hideCountryDropdown = false, backgroundColor = 'b
   }
 
   // Use carousel hook for pagination
-  const carousel = useCarousel(displayItems.length, 3)
+  // Tablets show 4 cards (2 x 2) so the rows fill evenly; phones and desktop show 3
+  const [perPage, setPerPage] = useState(3)
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth
+      setPerPage(width >= 768 && width < 1024 ? 4 : 3)
+    }
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  const carousel = useCarousel(displayItems.length, perPage)
 
   // Reset to first page when filters change
   const handleFilterChange = (newFilter: string) => {
