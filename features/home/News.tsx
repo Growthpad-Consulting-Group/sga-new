@@ -148,19 +148,6 @@ export default function News({ hideCountryDropdown = false, backgroundColor = 'b
     return matchesFilter && matchesCountry && matchesSearch && itemCountryMatchesProp
   })
 
-  // For group homepage (no country prop), ensure we show one from each country
-  let displayItems = filteredItems
-  if (!country && selectedCountry === 'All Country' && activeFilter === 'ALL' && !searchQuery) {
-    // Get newest article from each country
-    const sorted = [...allNewsItems].sort((a, b) => new Date(b.date || b.publishedAt).getTime() - new Date(a.date || a.publishedAt).getTime())
-    const kenyaArticle = sorted.find(item => item.country === 'Kenya')
-    const tanzaniaArticle = sorted.find(item => item.country === 'Tanzania')
-    const ugandaArticle = sorted.find(item => item.country === 'Uganda')
-
-    displayItems = [kenyaArticle, tanzaniaArticle, ugandaArticle].filter(Boolean)
-  }
-
-  // Use carousel hook for pagination
   // Tablets show 4 cards (2 x 2) so the rows fill evenly; phones and desktop show 3
   const [perPage, setPerPage] = useState(3)
   useEffect(() => {
@@ -172,6 +159,21 @@ export default function News({ hideCountryDropdown = false, backgroundColor = 'b
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
+
+  // For group homepage (no country prop), ensure we show one from each country
+  let displayItems = filteredItems
+  if (!country && selectedCountry === 'All Country' && activeFilter === 'ALL' && !searchQuery) {
+    // Get newest article from each country
+    const sorted = [...allNewsItems].sort((a, b) => new Date(b.date || b.publishedAt).getTime() - new Date(a.date || a.publishedAt).getTime())
+    const kenyaArticle = sorted.find(item => item.country === 'Kenya')
+    const tanzaniaArticle = sorted.find(item => item.country === 'Tanzania')
+    const ugandaArticle = sorted.find(item => item.country === 'Uganda')
+    const countryArticles = [kenyaArticle, tanzaniaArticle, ugandaArticle].filter(Boolean)
+
+    // Tablet: add the next newest article so the 2 x 2 grid is full
+    const nextArticle = sorted.find(item => !countryArticles.includes(item))
+    displayItems = perPage === 4 && nextArticle ? [...countryArticles, nextArticle] : countryArticles
+  }
 
   const carousel = useCarousel(displayItems.length, perPage)
 
