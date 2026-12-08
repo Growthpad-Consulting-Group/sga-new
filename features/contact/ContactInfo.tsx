@@ -34,13 +34,13 @@ export default function ContactInfo({ providedCountry }: ContactInfoProps): Reac
         </div>
 
         {/* Contact Content Area */}
-        <div className={`${providedCountry ? 'mt-0' : 'mt-8'} ${providedCountry ? 'grid lg:grid-cols-3 gap-8 items-stretch' : 'grid md:grid-cols-3 gap-6 md:gap-8'}`}>
+        <div className={`${providedCountry ? 'mt-0' : 'mt-8'} ${providedCountry ? 'grid lg:grid-cols-3 gap-8 items-stretch' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8'}`}>
           {/* Contact Cards */}
           <div className={providedCountry ? 'lg:col-span-1 space-y-6' : 'contents'}>
             {filteredOffices.map((office, index) => (
               <div
                 key={index}
-                className="bg-primary-orange rounded-lg shadow-lg p-6 md:p-8 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 flex flex-col h-full"
+                className={`bg-primary-orange rounded-lg shadow-lg p-6 md:p-8 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 flex flex-col h-full ${providedCountry ? '' : 'md:last:col-span-2 lg:last:col-span-1'}`}
               >
                 <div className="grow">
                   {/* Header */}
