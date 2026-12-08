@@ -80,7 +80,7 @@ export default function NewsCard({ item, countryCode }: NewsCardProps) {
         </div>
 
         <Link href={href}>
-          <h3 className="mb-3 line-clamp-2 text-lg font-bold text-white transition-opacity hover:opacity-80 md:text-3xl lg:text-xl xl:text-[22px]">
+          <h3 className="mb-3 line-clamp-2 text-lg font-bold text-white transition-opacity hover:opacity-80 md:text-2xl lg:text-xl xl:text-[22px]">
             {item.title}
           </h3>
         </Link>
