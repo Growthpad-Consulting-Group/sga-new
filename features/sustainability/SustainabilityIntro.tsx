@@ -70,7 +70,7 @@ export default function SustainabilityIntro(): React.JSX.Element {
               onPointerEnter={(e) => { if (e.pointerType === 'mouse') setExpandedCard(index) }}
               onPointerLeave={(e) => { if (e.pointerType === 'mouse') setExpandedCard(null) }}
               onClick={() => setExpandedCard(expandedCard === index ? null : index)}
-              className="relative h-[350px] md:h-[480px] rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300 group"
+              className="relative h-[350px] md:h-[400px] lg:h-[480px] rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300 group"
             >
               {/* Background Image */}
               <Image
@@ -83,8 +83,8 @@ export default function SustainabilityIntro(): React.JSX.Element {
               {/* Overlay */}
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors duration-300"></div>
               {/* Content */}
-              <div className="absolute inset-0 flex flex-col items-start justify-end p-8 md:p-10 text-left z-10">
-                <h3 className="text-xl md:text-3xl font-medium text-white mb-4">
+              <div className="absolute inset-0 flex flex-col items-start justify-end p-8 md:p-6 lg:p-10 text-left z-10">
+                <h3 className="text-xl md:text-2xl lg:text-3xl font-medium text-white mb-4">
                   {card.title}
                 </h3>
                 <AnimatePresence>
