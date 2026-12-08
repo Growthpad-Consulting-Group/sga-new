@@ -159,7 +159,7 @@ export default function GroupFooter(): React.JSX.Element {
                 variant="footer"
               />
 
-              <div className="pt-8 border-t border-white/20 md:flex md:items-center md:gap-8 lg:block">
+              <div className="pt-8 border-t border-white/20 md:flex md:items-center md:justify-center md:gap-8 lg:block">
                 <h4 className="font-semibold mb-4 md:mb-0 shrink-0 text-white text-2xl lg:text-base xl:text-2xl tracking-wider">Connect With Us</h4>
                 <div className="flex items-center space-x-4 lg:space-x-2 xl:space-x-4 py-2">
                   {socialLinks.map((social) => (
