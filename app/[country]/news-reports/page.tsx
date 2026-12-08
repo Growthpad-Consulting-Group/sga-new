@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { country } = await params
     const c = countries[country]
     if (!c) return {}
-    const meta = resolveMetadata('updates', c.name)
+    const meta = resolveMetadata('news-reports', c.name)
     return {
         title: meta.title,
         description: meta.description,

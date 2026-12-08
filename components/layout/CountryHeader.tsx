@@ -114,7 +114,7 @@ export default function CountryHeader(): React.JSX.Element {
   }
   const currentCountryName = getCountryName()
 
-  const isAboutPage = pathname.includes('/about') || pathname.includes('/why-us') ||
+  const isAboutPage = pathname.includes('/about') ||
     pathname.includes('/industries') ||
     pathname.includes('/services')
 
