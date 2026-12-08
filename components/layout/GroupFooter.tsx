@@ -120,7 +120,7 @@ export default function GroupFooter(): React.JSX.Element {
             <div className="lg:col-span-3">
               <div className="mb-10">
                 <h4 className="font-semibold mb-6 text-white text-3xl lg:text-xl xl:text-3xl">SGA Group</h4>
-                <ul className="space-y-2 text-xl lg:text-sm xl:text-xl text-white/90">
+                <ul className="space-y-2 text-xl lg:text-base xl:text-xl text-white/90">
                   <li>
                     <Link href="/sustainability" className="hover:text-dark-charcoal transition-colors cursor-pointer block">Sustainability</Link>
                   </li>
@@ -138,7 +138,7 @@ export default function GroupFooter(): React.JSX.Element {
 
               <div>
                 <h4 className="font-semibold mb-6 text-white text-3xl lg:text-xl xl:text-3xl">Legal</h4>
-                <ul className="space-y-2 text-xl lg:text-sm xl:text-xl text-white/90">
+                <ul className="space-y-2 text-xl lg:text-base xl:text-xl text-white/90">
                   <li>
                     <Link href="/privacy-policy" className="hover:text-dark-charcoal transition-colors cursor-pointer block">Privacy Policy</Link>
                   </li>
