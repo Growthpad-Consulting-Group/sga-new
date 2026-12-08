@@ -335,7 +335,7 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                 {/* Pagination for cards */}
                 {totalPages > 1 && (
                     <div className="flex flex-col items-center justify-center gap-4 mt-12">
-                        <div className="flex items-center gap-2">
+                        <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
                             <button
                                 onClick={() => goToPage(currentPage - 1)}
                                 disabled={currentPage === 1}
@@ -348,7 +348,7 @@ export default function CertificationsAndMemberships({ documents }: Certificatio
                                 Previous
                             </button>
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
                                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                                     <button
                                         key={page}
