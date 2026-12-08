@@ -128,7 +128,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                             type="button"
                             onClick={(e) => { e.stopPropagation(); goPrev() }}
                             aria-label="Previous person"
-                            className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors"
+                            className="absolute bottom-3 left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white shadow-lg hover:bg-black/80 transition-colors sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
                         >
                             <Icon icon="solar:arrow-left-bold" width={20} />
                         </button>
@@ -143,7 +143,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="management-bio-name"
-                            className="relative grid max-h-[90dvh] w-full max-w-4xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-white shadow-2xl sm:h-[min(80vh,640px)] sm:grid-cols-[2fr_3fr] sm:grid-rows-none"
+                            className="relative grid max-h-[80dvh] w-full max-w-4xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-white shadow-2xl sm:h-[min(80vh,640px)] sm:grid-cols-[2fr_3fr] sm:grid-rows-none"
                         >
                             {/* Image on the left */}
                             <div className="relative min-h-72 bg-gray-100 sm:min-h-full">
@@ -194,7 +194,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                             type="button"
                             onClick={(e) => { e.stopPropagation(); goNext() }}
                             aria-label="Next person"
-                            className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors"
+                            className="absolute bottom-3 right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white shadow-lg hover:bg-black/80 transition-colors sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
                         >
                             <Icon icon="solar:arrow-right-bold" width={20} />
                         </button>
