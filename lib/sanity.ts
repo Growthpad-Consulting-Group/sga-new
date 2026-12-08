@@ -1,4 +1,5 @@
 import { client } from '@/sanity/lib/client'
+import { truncateSummary } from '@/lib/news-summary'
 import {
   newsPostsQuery,
   newsPostBySlugQuery,
@@ -78,29 +79,43 @@ export interface JobPosting {
   applicationDeadline?: string
 }
 
+// Use the editor's summary, or build one from the start of the article when it is empty
+function withSummary<T extends { summary?: string; bodyText?: string }>(post: T): T {
+  const { bodyText, ...rest } = post
+  return {
+    ...rest,
+    summary: post.summary?.trim() || truncateSummary(bodyText ?? '', 200),
+  } as T
+}
+
 // Fetch all news posts
 export async function getAllNewsPosts(): Promise<NewsPost[]> {
-  return await client.fetch(newsPostsQuery)
+  const posts = await client.fetch(newsPostsQuery)
+  return posts.map(withSummary)
 }
 
 // Fetch single news post by slug
 export async function getNewsPostBySlug(slug: string): Promise<NewsPost | null> {
-  return await client.fetch(newsPostBySlugQuery, { slug })
+  const post = await client.fetch(newsPostBySlugQuery, { slug })
+  return post ? withSummary(post) : null
 }
 
 // Fetch news posts by country
 export async function getNewsPostsByCountry(country: string): Promise<NewsPost[]> {
-  return await client.fetch(newsPostsByCountryQuery, { country })
+  const posts = await client.fetch(newsPostsByCountryQuery, { country })
+  return posts.map(withSummary)
 }
 
 // Fetch news posts by category
 export async function getNewsPostsByCategory(category: string): Promise<NewsPost[]> {
-  return await client.fetch(newsPostsByCategoryQuery, { category })
+  const posts = await client.fetch(newsPostsByCategoryQuery, { category })
+  return posts.map(withSummary)
 }
 
 // Fetch featured news posts
 export async function getFeaturedNewsPosts(): Promise<NewsPost[]> {
-  return await client.fetch(featuredNewsPostsQuery)
+  const posts = await client.fetch(featuredNewsPostsQuery)
+  return posts.map(withSummary)
 }
 
 // Fetch all categories

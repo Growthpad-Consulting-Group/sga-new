@@ -1,4 +1,5 @@
 import { defineType, defineField } from 'sanity'
+import NewsSummaryInput from '../components/NewsSummaryInput'
 
 export default defineType({
   name: 'newsPost',
@@ -47,7 +48,11 @@ export default defineType({
       title: 'Summary',
       type: 'text',
       rows: 3,
-      validation: (Rule) => Rule.required().max(200),
+      description: 'Optional. Leave empty to use the start of the article, or use the button to fill it in.',
+      validation: (Rule) => Rule.max(200),
+      components: {
+        input: NewsSummaryInput,
+      },
     }),
     defineField({
       name: 'mainImage',
