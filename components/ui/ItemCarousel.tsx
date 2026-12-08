@@ -42,7 +42,10 @@ export default function ItemCarousel<T extends CarouselItemBase>({
   const [isHovered, setIsHovered] = useState(false)
 
   useEffect(() => {
-    const handleResize = () => setItemsPerPage(window.innerWidth < 768 ? 1 : 3)
+    const handleResize = () => {
+      const width = window.innerWidth
+      setItemsPerPage(width < 768 ? 1 : width < 1280 ? 2 : 3)
+    }
     handleResize()
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)

@@ -15,7 +15,7 @@ interface CircleCardProps {
 export default function CircleCard({ title, imageUrl, description, href, withShadow = true, action }: CircleCardProps) {
   return (
     <div className="flex flex-col items-center transition-transform duration-300 hover:-translate-y-0.5">
-      <div className={`relative w-80 h-80 md:w-[360px] md:h-[360px] lg:w-[300px] lg:h-[300px] xl:w-[360px] xl:h-[360px] rounded-full overflow-hidden group ${withShadow ? 'shadow-2xl' : ''} ${href ? 'cursor-pointer' : ''}`}>
+      <div className={`relative w-80 h-80 md:w-[280px] md:h-[280px] lg:w-[300px] lg:h-[300px] xl:w-[360px] xl:h-[360px] rounded-full overflow-hidden group ${withShadow ? 'shadow-2xl' : ''} ${href ? 'cursor-pointer' : ''}`}>
         {/* Background Image */}
         <Image
           src={imageUrl}
@@ -28,11 +28,11 @@ export default function CircleCard({ title, imageUrl, description, href, withSha
         <div className="absolute inset-0 bg-dark-charcoal/60 group-hover:bg-primary-orange/80 transition-colors duration-300"></div>
         {/* Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
-          <h3 className="text-2xl md:text-3xl lg:text-2xl xl:text-3xl font-bold text-white mb-3">
+          <h3 className="text-2xl md:text-2xl lg:text-2xl xl:text-3xl font-bold text-white mb-3">
             {title}
           </h3>
           {description && (
-            <p className="text-white/90 text-sm md:text-lg lg:text-sm xl:text-lg leading-relaxed max-w-xs mb-3 line-clamp-3">
+            <p className="text-white/90 text-sm md:text-base lg:text-sm xl:text-lg leading-relaxed max-w-xs mb-3 line-clamp-3">
               {description}
             </p>
           )}
