@@ -106,10 +106,10 @@ export default function GroupFooter(): React.JSX.Element {
               </div>
               <div>
                 <div className="flex flex-col lg:flex-row gap-4">
-                  <Button href="/contact" variant="dark" size="small" className="flex-1">
+                  <Button href="/contact" variant="dark" size="small" className="flex-1 text-base!">
                     Contact Us
                   </Button>
-                  <Button onClick={openModal} variant="dark" size="small" className="flex-1">
+                  <Button onClick={openModal} variant="dark" size="small" className="flex-1 text-base!">
                     Request Quote
                   </Button>
                 </div>
