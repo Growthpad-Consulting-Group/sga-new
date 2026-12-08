@@ -45,10 +45,10 @@ export default defineType({
     }),
     defineField({
       name: 'summary',
-      title: 'Summary',
+      title: 'Excerpt',
       type: 'text',
       rows: 3,
-      description: 'Optional. Leave empty to use the start of the article, or use the button to fill it in.',
+      description: 'Optional short teaser, up to 200 characters. Leave empty to use the start of the article, or use the button to fill it in.',
       validation: (Rule) => Rule.max(200),
       components: {
         input: NewsSummaryInput,

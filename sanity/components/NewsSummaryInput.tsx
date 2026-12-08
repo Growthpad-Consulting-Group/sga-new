@@ -4,7 +4,7 @@ import { Button, Text } from '@sanity/ui'
 import { set, useFormValue, type StringInputProps } from 'sanity'
 import { portableTextToPlain, truncateSummary } from '../../lib/news-summary'
 
-// Summary field for news posts, with a button that fills it from the article body
+// Excerpt field for news posts, with a button that fills it from the article body
 export default function NewsSummaryInput(props: StringInputProps) {
   const body = useFormValue(['body'])
   const bodyText = portableTextToPlain(body)
@@ -27,8 +27,8 @@ export default function NewsSummaryInput(props: StringInputProps) {
         />
         <Text size={1} muted>
           {bodyText
-            ? 'Fills the summary with the start of the article. Leave it empty to use the same text automatically.'
-            : 'Write the article body first, then generate the summary here.'}
+            ? 'Fills the excerpt with the start of the article. Leave it empty to use the same text automatically.'
+            : 'Write the article body first, then generate the excerpt here.'}
         </Text>
       </div>
     </div>
