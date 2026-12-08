@@ -28,11 +28,11 @@ export default function CircleCard({ title, imageUrl, description, href, withSha
         <div className="absolute inset-0 bg-dark-charcoal/60 group-hover:bg-primary-orange/80 transition-colors duration-300"></div>
         {/* Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
-          <h3 className="text-2xl md:text-2xl lg:text-2xl xl:text-3xl font-bold text-white mb-3">
+          <h3 className="text-2xl md:text-xl lg:text-2xl xl:text-3xl font-bold text-white mb-3">
             {title}
           </h3>
           {description && (
-            <p className="text-white/90 text-sm md:text-base lg:text-sm xl:text-lg leading-relaxed max-w-xs mb-3 line-clamp-3">
+            <p className="text-white/90 text-sm md:text-base lg:text-sm xl:text-lg leading-relaxed max-w-xs mb-3 line-clamp-3 md:line-clamp-2">
               {description}
             </p>
           )}
