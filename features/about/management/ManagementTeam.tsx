@@ -143,7 +143,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="management-bio-name"
-                            className="relative grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-xl bg-white shadow-2xl sm:h-[min(80vh,640px)] sm:grid-cols-[2fr_3fr]"
+                            className="relative grid max-h-[90dvh] w-full max-w-4xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-white shadow-2xl sm:h-[min(80vh,640px)] sm:grid-cols-[2fr_3fr] sm:grid-rows-none"
                         >
                             {/* Image on the left */}
                             <div className="relative min-h-72 bg-gray-100 sm:min-h-full">
@@ -180,7 +180,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                                     <div className="mt-4 h-px w-12 bg-primary-orange/40" />
                                 </div>
 
-                                <div className="overflow-y-auto px-7 pb-7">
+                                <div className="min-h-0 flex-1 overflow-y-auto px-7 pb-7">
                                     {selected.bio ? (
                                         <p className="whitespace-pre-line text-base leading-7 text-dark-charcoal/70">{selected.bio}</p>
                                     ) : (
