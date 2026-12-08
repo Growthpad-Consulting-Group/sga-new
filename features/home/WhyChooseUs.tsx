@@ -205,8 +205,8 @@ export default function WhyChooseUs({
             className="scroll-mt-32 flex w-full flex-col justify-center"
           >
             {activeClients.length > 0 ? (
-              <div className="h-[450px] w-full overflow-y-auto rounded-2xl bg-white p-4 md:h-[640px] md:p-6">
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="h-[450px] w-full overflow-y-auto rounded-2xl bg-white p-4 md:h-auto md:max-h-[640px] md:p-6 lg:h-[640px]">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
                   {activeClients.map((client) => (
                     <div
                       key={client.name}
