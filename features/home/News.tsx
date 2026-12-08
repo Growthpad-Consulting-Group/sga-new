@@ -220,7 +220,7 @@ export default function News({ hideCountryDropdown = false, backgroundColor = 'b
             <p className="text-sm font-normal md:text-2xl lg:text-base xl:text-2xl text-dark-charcoal pb-4">
               {customSubtext || `Get the latest news, safety tips, and updates from SGA ${country || 'Security'}.`}
             </p>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 w-full">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pt-4 w-full">
               <div className="flex overflow-x-auto sm:flex-wrap gap-2 w-full max-w-[100vw] sm:max-w-none pb-2 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                 {['ALL', 'ADVISORY REPORT', 'BLOG', 'MEDIA']
                   .filter((filter) => filter === 'ALL' || allNewsItems.some(item =>
@@ -253,10 +253,10 @@ export default function News({ hideCountryDropdown = false, backgroundColor = 'b
               </div>
 
               {/* Right side - Country Dropdown + Search */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto sm:ml-auto mt-2 sm:mt-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-row items-start lg:items-center gap-4 w-full lg:w-auto lg:ml-auto mt-2 lg:mt-0">
                 {/* Country Dropdown - Hidden on country-specific pages */}
                 {!hideCountryDropdown && (
-                  <div className="relative w-full sm:w-48">
+                  <div className="relative w-full lg:w-48">
                     <select
                       value={selectedCountry}
                       onChange={(e) => handleCountryChange(e.target.value)}
@@ -275,13 +275,13 @@ export default function News({ hideCountryDropdown = false, backgroundColor = 'b
                 )}
 
                 {/* Search Input */}
-                <div className="relative w-full sm:w-auto">
+                <div className={`relative w-full lg:w-auto ${hideCountryDropdown ? 'md:col-span-2' : ''}`}>
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={handleSearchChange}
                     placeholder="SEARCH..."
-                    className="pl-4 pr-10 py-2 border border-dark-charcoal rounded-full text-xs xl:text-sm focus:outline-hidden focus:border-primary-orange w-full sm:w-64 text-dark-charcoal placeholder:text-dark-charcoal/50"
+                    className="pl-4 pr-10 py-2 border border-dark-charcoal rounded-full text-xs xl:text-sm focus:outline-hidden focus:border-primary-orange w-full lg:w-64 text-dark-charcoal placeholder:text-dark-charcoal/50"
                   />
                   <Icon
                     icon="lucide:search"
