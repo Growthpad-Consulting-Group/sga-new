@@ -556,8 +556,8 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                         </div>
 
                         {/* Author Section */}
-                        <div className="mt-24 p-12 bg-gray-50 rounded-[4rem] border border-gray-100 flex flex-col md:flex-row items-center gap-12">
-                            <div className="w-24 h-24 bg-white rounded-3xl p-4 shadow-xl ring-4 ring-white flex items-center justify-center shrink-0">
+                        <div className="mt-12 md:mt-24 p-6 md:p-12 bg-gray-50 rounded-3xl md:rounded-[4rem] border border-gray-100 flex flex-col md:flex-row items-center gap-6 md:gap-12">
+                            <div className="w-20 h-20 md:w-24 md:h-24 bg-white rounded-3xl p-3 md:p-4 shadow-xl ring-4 ring-white flex items-center justify-center shrink-0">
                                 <Image
                                     src="/images/logo.svg"
                                     alt="SGA logo"
@@ -567,8 +567,8 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                                 />
                             </div>
                             <div className="text-center md:text-left">
-                                <h3 className="text-3xl font-bold text-dark-charcoal capitalize">SGA Team</h3>
-                                <p className="text-gray-900 mt-4 leading-relaxed font-medium text-lg">Daily strategic security insights for East Africa. Trusted for over 50 years.</p>
+                                <h3 className="text-2xl md:text-3xl font-bold text-dark-charcoal capitalize">SGA Team</h3>
+                                <p className="text-gray-900 mt-3 md:mt-4 leading-relaxed font-medium text-base md:text-lg">Daily strategic security insights for East Africa. Trusted for over 50 years.</p>
                             </div>
                         </div>
 
