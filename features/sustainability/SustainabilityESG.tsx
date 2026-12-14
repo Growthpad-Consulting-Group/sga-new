@@ -145,7 +145,7 @@ export default function SustainabilityESG(): React.JSX.Element {
           ))}
 
           {/* Learn More Card */}
-          <div className="rounded-lg overflow-hidden shadow-lg border border-dark-charcoal bg-transparent min-h-[160px] md:min-h-[240px] lg:min-h-[180px] xl:min-h-[240px] cursor-pointer flex flex-col">
+          <div className="rounded-lg overflow-hidden shadow-lg border border-dark-charcoal bg-transparent min-h-[160px] md:min-h-[240px] lg:min-h-[180px] xl:min-h-[240px] flex flex-col">
             <div className="p-5 md:p-6 lg:p-4 xl:p-6 flex-1 flex flex-col">
               <h4 className="text-base md:text-2xl lg:text-lg xl:text-2xl font-medium text-dark-charcoal mb-4 leading-tight">
                 Learn More About Our Sustainability Impact

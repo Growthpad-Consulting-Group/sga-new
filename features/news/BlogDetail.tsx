@@ -103,6 +103,45 @@ const ImageModal = ({ images, currentIndex, onClose, onNext, onPrev }: ImageModa
     )
 }
 
+function getShareLinks(url: string, title: string) {
+    return {
+        facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+        twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+        whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+    }
+}
+
+// Share row for screens below xl, where the floating side bar is hidden
+const InlineShare = ({ url, title }: { url: string; title: string }) => {
+    const shareLinks = getShareLinks(url, title)
+    const colors: Record<string, string> = {
+        facebook: '#1877F2',
+        twitter: '#000000',
+        linkedin: '#0A66C2',
+        whatsapp: '#25D366',
+    }
+
+    return (
+        <div className="flex flex-wrap items-center gap-3 mt-12 xl:hidden">
+            <span className="text-sm font-bold uppercase tracking-wide text-dark-charcoal mr-1">Share</span>
+            {Object.entries(shareLinks).map(([platform, link]) => (
+                <a
+                    key={platform}
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Share on ${platform}`}
+                    className="w-10 h-10 rounded-full flex items-center justify-center transition-transform hover:scale-110"
+                    style={{ backgroundColor: colors[platform] }}
+                >
+                    <Icon icon={platform === 'facebook' ? 'ri:facebook-fill' : `mdi:${platform === 'twitter' ? 'twitter' : platform}`} className="w-5 h-5 text-white" />
+                </a>
+            ))}
+        </div>
+    )
+}
+
 const SocialShare = ({ url, title }: { url: string; title: string }) => {
     const [isVisible, setIsVisible] = useState(false)
     useEffect(() => {
@@ -111,12 +150,7 @@ const SocialShare = ({ url, title }: { url: string; title: string }) => {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
-    const shareLinks = {
-        facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
-        twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
-        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-        whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
-    }
+    const shareLinks = getShareLinks(url, title)
 
     return (
         <AnimatePresence>
@@ -134,7 +168,7 @@ const SocialShare = ({ url, title }: { url: string; title: string }) => {
                                 href={link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-110 hover:-translate-y-1 shadow-xs"
+                                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:-translate-y-1 shadow-xs"
                                 style={{
                                     backgroundColor:
                                         platform === 'facebook' ? '#1877F2' :
@@ -143,7 +177,7 @@ const SocialShare = ({ url, title }: { url: string; title: string }) => {
                                                     platform === 'whatsapp' ? '#25D366' : '#F15522'
                                 }}
                             >
-                                <Icon icon={`mdi:${platform === 'twitter' ? 'twitter' : platform}`} className="w-5 h-5 text-white" />
+                                <Icon icon={platform === 'facebook' ? 'ri:facebook-fill' : `mdi:${platform === 'twitter' ? 'twitter' : platform}`} className="w-5 h-5 text-white" />
                             </a>
                         ))}
                     </div>
@@ -565,6 +599,8 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                                 <p className="whitespace-pre-line">{blog.summary}</p>
                             )}
                         </div>
+
+                        <InlineShare url={currentUrl} title={blog.title} />
 
                         {/* Author Section */}
                         <div className="mt-12 md:mt-24 p-6 md:p-12 bg-gray-50 rounded-3xl md:rounded-[4rem] border border-gray-100 flex flex-col md:flex-row items-center gap-6 md:gap-12">
