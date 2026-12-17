@@ -22,6 +22,8 @@ interface ButtonProps {
   type?: 'button' | 'submit'
   /** Show the arrow that fades in on hover (default true) */
   arrow?: boolean
+  /** Greys the button out and stops clicks (e.g. while a form is submitting) */
+  disabled?: boolean
 }
 
 // Same look and hover as the "Our Sustainability Impact" button on the About section
@@ -46,8 +48,8 @@ const arrowColors = {
   white: 'text-white',
 }
 
-export default function Button({ children, href, onClick, variant = 'light', size = 'default', className = '', icon, arrow = true, type = 'button', newTab = false }: ButtonProps) {
-  const classes = `${variants[variant]} ${sizes[size]} rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 text-center group relative w-full sm:w-auto ${className}`
+export default function Button({ children, href, onClick, variant = 'light', size = 'default', className = '', icon, arrow = true, type = 'button', newTab = false, disabled = false }: ButtonProps) {
+  const classes = `${variants[variant]} ${sizes[size]} rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 text-center group relative w-full sm:w-auto ${disabled ? 'opacity-50 pointer-events-none' : ''} ${className}`
 
   const content = (
     <>
@@ -76,7 +78,7 @@ export default function Button({ children, href, onClick, variant = 'light', siz
   }
 
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} className={classes} disabled={disabled}>
       {content}
     </button>
   )

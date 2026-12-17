@@ -1,9 +1,28 @@
-import { getAllJobPostings } from '@/lib/sanity'
+import { getAllJobPostings, type JobPosting } from '@/lib/sanity'
+import { formatLongDate } from '@/lib/formatDate'
 
-// Shared by the group careers page and the country careers pages
-export async function loadJobCards() {
-  return (await getAllJobPostings()).map((job) => ({
+export interface JobListing {
+  _id: string
+  slug: string
+  location: string
+  country: string
+  city: string
+  department: string
+  title: string
+  jobtype: string
+  summary: string
+  date: string
+  responsibilities?: string[]
+  requirements?: string[]
+  applicationDeadline?: string
+  deadlineLabel?: string
+}
+
+// Shape one Sanity job posting for the listing cards, the detail page and the apply form
+export function toJobListing(job: JobPosting): JobListing {
+  return {
     _id: job._id,
+    slug: job.slug?.current ?? '',
     location: `${job.city}, ${job.country}`,
     country: job.country,
     city: job.city,
@@ -11,16 +30,15 @@ export async function loadJobCards() {
     title: job.title,
     jobtype: `${job.department} • ${job.employmentType}`,
     summary: job.summary,
-    date: new Intl.DateTimeFormat('en', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    }).format(new Date(job.publishedAt)),
+    date: formatLongDate(job.publishedAt),
     responsibilities: job.responsibilities,
     requirements: job.requirements,
     applicationDeadline: job.applicationDeadline,
-    deadlineLabel: job.applicationDeadline
-      ? new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(job.applicationDeadline))
-      : undefined,
-  }))
+    deadlineLabel: job.applicationDeadline ? formatLongDate(job.applicationDeadline) : undefined,
+  }
+}
+
+// Shared by the group careers page and the country careers pages
+export async function loadJobCards(): Promise<JobListing[]> {
+  return (await getAllJobPostings()).map(toJobListing)
 }

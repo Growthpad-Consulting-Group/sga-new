@@ -3,6 +3,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
+import Button from '@/components/ui/Button'
+import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
+import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation'
 
 interface JobApplicationModalProps {
   isOpen: boolean
@@ -66,7 +69,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
     e.preventDefault()
 
     // Validate form
-    if (!formData.fullName || !formData.email || !formData.phone || !formData.country || !formData.cvFile || !formData.agreeToPrivacy) {
+    if (!formData.fullName || !isValidEmail(formData.email) || !formData.phone || !formData.country || !formData.cvFile || !formData.agreeToPrivacy) {
       alert('Please fill in all required fields')
       return
     }
@@ -158,25 +161,22 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
               className="bg-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
             >
               {/* Header */}
-              <div className="bg-white p-6 md:p-8 border-b-2 border-gray-200">
+              <div className="bg-white p-6 md:p-8 border-b border-gray-200">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h2 className="text-3xl md:text-4xl font-bold mb-3 text-primary-orange">
-                      Apply for Position
-                    </h2>
+                    <p className="text-sm font-semibold uppercase tracking-wide text-primary-orange mb-1">
+                      Apply for position
+                    </p>
                     {job && (
                       <>
-                        <p className="text-dark-charcoal text-lg md:text-xl font-semibold mb-2">
+                        <h2 className="text-2xl md:text-3xl font-bold text-dark-charcoal mb-1">
                           {job.title}
-                        </p>
+                        </h2>
                         <p className="text-gray-600 text-sm">
                           {job.location} • {job.jobtype}
                         </p>
                       </>
                     )}
-                    <p className="text-gray-600 text-sm mt-2">
-                      PDF preferred, max 10MB. We only use your information for recruitment.
-                    </p>
                   </div>
                   {/* Close Button */}
                   <button
@@ -192,7 +192,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
 
               {/* Form Content */}
               <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 md:p-8">
-                <div className="space-y-6">
+                <div className="space-y-5">
                   {/* Personal Information */}
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
@@ -236,10 +236,11 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                         id="phone"
                         name="phone"
                         value={formData.phone}
-                        onChange={handleInputChange}
+                        onChange={(e) => setFormData(prev => ({ ...prev, phone: sanitizePhone(e.target.value) }))}
+                        inputMode="tel"
                         required
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-primary-orange"
-                        placeholder="+254 700 000 000"
+                        placeholder="Enter your phone number"
                       />
                     </div>
 
@@ -247,20 +248,11 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                       <label htmlFor="country" className="block text-sm font-semibold text-dark-charcoal mb-2">
                         Country <span className="text-primary-orange">*</span>
                       </label>
-                      <select
+                      <CountrySearchSelect
                         id="country"
-                        name="country"
                         value={formData.country}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-primary-orange"
-                      >
-                        <option value="">Select Country</option>
-                        <option value="Kenya">Kenya</option>
-                        <option value="Tanzania">Tanzania</option>
-                        <option value="Uganda">Uganda</option>
-                        <option value="Other">Other</option>
-                      </select>
+                        onChange={(country) => setFormData(prev => ({ ...prev, country, phone: phoneWithDialCode(country, prev.phone) }))}
+                      />
                     </div>
                   </div>
 
@@ -269,7 +261,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                     <label htmlFor="cvFile" className="block text-sm font-semibold text-dark-charcoal mb-2">
                       Upload CV/Resume (PDF) <span className="text-primary-orange">*</span>
                     </label>
-                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary-orange transition-colors">
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-primary-orange transition-colors">
                       <input
                         type="file"
                         id="cvFile"
@@ -283,7 +275,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                         htmlFor="cvFile"
                         className="cursor-pointer flex flex-col items-center gap-2"
                       >
-                        <Icon icon="mdi:file-upload" className="w-12 h-12 text-gray-400" />
+                        <Icon icon="mdi:file-upload" className="w-8 h-8 text-gray-400" />
                         <span className="text-sm text-gray-600">
                           {formData.cvFile ? formData.cvFile.name : 'Click to upload or drag and drop'}
                         </span>
@@ -305,7 +297,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                       name="coverLetter"
                       value={formData.coverLetter}
                       onChange={handleInputChange}
-                      rows={5}
+                      rows={3}
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-primary-orange"
                       placeholder="Tell us why you're interested in this position..."
                     />
@@ -323,38 +315,19 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                       className="mt-1 w-4 h-4 text-primary-orange border-gray-300 rounded-sm focus:ring-primary-orange"
                     />
                     <label htmlFor="agreeToPrivacy" className="text-sm text-gray-700">
-                      I agree to the privacy policy and consent to the processing of my personal data for recruitment purposes. <span className="text-primary-orange">*</span>
+                      I agree to the privacy policy and consent to my data being used for recruitment. <span className="text-primary-orange">*</span>
                     </label>
                   </div>
                 </div>
 
                 {/* Submit Button */}
                 <div className="flex flex-col sm:flex-row gap-4 justify-end mt-8 pt-6 border-t border-gray-200">
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    disabled={isSubmitting}
-                    className="py-3 px-6 uppercase bg-transparent border border-primary-orange text-primary-orange rounded-full items-center gap-2 hover:bg-primary-orange hover:text-white transition-colors text-sm font-semibold disabled:opacity-50"
-                  >
+                  <Button variant="light" size="small" arrow={false} onClick={handleClose} disabled={isSubmitting}>
                     Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="py-3 px-6 uppercase bg-primary-orange text-white rounded-full items-center gap-2 hover:bg-opacity-90 transition-colors text-sm font-semibold disabled:opacity-50 flex items-center justify-center gap-2"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Icon icon="mdi:loading" className="w-5 h-5 animate-spin" />
-                        Submitting...
-                      </>
-                    ) : (
-                      <>
-                        <Icon icon="mdi:send" className="w-5 h-5" />
-                        Submit Application
-                      </>
-                    )}
-                  </button>
+                  </Button>
+                  <Button type="submit" variant="solid" size="small" arrow={false} icon="mdi:send-outline" disabled={isSubmitting}>
+                    {isSubmitting ? 'Submitting...' : 'Submit application'}
+                  </Button>
                 </div>
               </form>
             </motion.div>
