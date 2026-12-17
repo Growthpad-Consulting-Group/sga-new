@@ -44,7 +44,7 @@ export default function ItemCarousel<T extends CarouselItemBase>({
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth
-      setItemsPerPage(width < 768 ? 1 : width < 1280 ? 2 : 3)
+      setItemsPerPage(width < 768 ? 1 : width < 1024 ? 2 : 3)
     }
     handleResize()
     window.addEventListener('resize', handleResize)

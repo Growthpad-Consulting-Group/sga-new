@@ -7,6 +7,7 @@ export const newsPostsQuery = groq`
     title,
     slug,
     summary,
+    "bodyText": pt::text(body[0...3]),
     "category": category->title,
     country,
     mainImage,
@@ -22,19 +23,15 @@ export const newsPostBySlugQuery = groq`
     title,
     slug,
     summary,
+    "bodyText": pt::text(body[0...3]),
     "category": category->title,
     country,
     mainImage,
     body,
+    "pdfUrl": pdf.asset->url,
     publishedAt,
     featured,
-    seo,
-    "comments": *[_type == "comment" && post._ref == ^._id && approved == true] | order(_createdAt desc) {
-      _id,
-      name,
-      comment,
-      _createdAt
-    }
+    seo
   }
 `
 
@@ -45,6 +42,7 @@ export const newsPostsByCountryQuery = groq`
     title,
     slug,
     summary,
+    "bodyText": pt::text(body[0...3]),
     "category": category->title,
     country,
     mainImage,
@@ -60,6 +58,7 @@ export const newsPostsByCategoryQuery = groq`
     title,
     slug,
     summary,
+    "bodyText": pt::text(body[0...3]),
     "category": category->title,
     country,
     mainImage,
@@ -75,6 +74,7 @@ export const featuredNewsPostsQuery = groq`
     title,
     slug,
     summary,
+    "bodyText": pt::text(body[0...3]),
     "category": category->title,
     country,
     mainImage,
