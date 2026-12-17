@@ -389,42 +389,7 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
     const [currentUrl, setCurrentUrl] = useState('')
     const [selectedImageIndex, setSelectedImageIndex] = useState(-1)
     const [previewPdf, setPreviewPdf] = useState<{ url: string; title: string } | null>(null)
-    const [isSubmitted, setIsSubmitted] = useState(false)
-    const [isSubmitting, setIsSubmitting] = useState(false)
-
     useEffect(() => setCurrentUrl(window.location.href), [])
-
-    const handleCommentSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        setIsSubmitting(true)
-
-        const formData = new FormData(e.currentTarget)
-        const data = {
-            name: formData.get('name'),
-            email: formData.get('email'),
-            comment: formData.get('comment'),
-            postId: blog._id
-        }
-
-        try {
-            const res = await fetch('/api/comment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            })
-
-            if (res.ok) {
-                setIsSubmitted(true)
-            } else {
-                alert('Something went wrong. Please try again.')
-            }
-        } catch (err) {
-            console.error(err)
-            alert('Error submitting comment.')
-        } finally {
-            setIsSubmitting(false)
-        }
-    }
 
     const prepareBody = (body: any[]) => {
         if (!body || !Array.isArray(body)) return body

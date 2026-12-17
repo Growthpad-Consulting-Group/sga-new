@@ -31,13 +31,7 @@ export const newsPostBySlugQuery = groq`
     "pdfUrl": pdf.asset->url,
     publishedAt,
     featured,
-    seo,
-    "comments": *[_type == "comment" && post._ref == ^._id && approved == true] | order(_createdAt desc) {
-      _id,
-      name,
-      comment,
-      _createdAt
-    }
+    seo
   }
 `
 

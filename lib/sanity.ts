@@ -37,12 +37,6 @@ export interface NewsPost {
     metaDescription?: string
     keywords?: string[]
   }
-  comments?: {
-    _id: string
-    name: string
-    comment: string
-    _createdAt: string
-  }[]
 }
 
 export interface Category {
