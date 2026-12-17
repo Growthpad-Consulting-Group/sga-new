@@ -11,6 +11,7 @@ import { PortableText } from '@portabletext/react'
 import { urlFor } from '@/sanity/lib/image'
 import { NewsPost } from '@/lib/sanity'
 import DocumentPreviewModal from '@/features/about/default/DocumentPreviewModal'
+import { formatLongDate } from '@/lib/formatDate'
 
 // --- Types ---
 
@@ -517,7 +518,7 @@ export default function BlogDetail({ blog, relatedPosts = [] }: BlogDetailProps)
                         </h1>
 
                         <div className="pt-8 text-gray-800 text-xs font-bold uppercase tracking-[0.3em] drop-shadow-md">
-                            Date Published: {new Date(blog.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                            Date Published: {formatLongDate(blog.publishedAt)}
                         </div>
                     </motion.div>
                 </div>

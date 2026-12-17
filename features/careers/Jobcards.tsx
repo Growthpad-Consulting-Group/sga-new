@@ -4,43 +4,29 @@ import Pagination from '@/components/ui/Pagination'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
-import JobDetailsModal from '@/features/careers/JobDetailsModal'
-import JobApplicationModal from '@/features/careers/JobApplicationModal'
+import { Link } from 'next-view-transitions'
 import { useCVModal } from '@/contexts/CVModalContext'
+import Button from '@/components/ui/Button'
+import type { JobListing } from '@/features/careers/loadJobCards'
 
-export interface JobItem {
-  _id: string
-  location: string
-  country: string
-  city: string
-  department: string
-  title: string
-  jobtype: string
-  summary: string
-  date: string
-  responsibilities?: string[]
-  requirements?: string[]
-  applicationDeadline?: string
-  deadlineLabel?: string
-}
+export type JobItem = JobListing
 
 interface JobCardsProps {
   jobs: JobItem[]
   /** Set on a country's careers page: the jobs are already limited to that country, so the country buttons are hidden */
   lockedCountry?: string
+  /** Where the job detail pages live, e.g. "/careers" or "/ke/careers" */
+  basePath?: string
 }
 
 const ITEMS_PER_PAGE = 6
 
-export default function JobCards({ jobs, lockedCountry }: JobCardsProps) {
+export default function JobCards({ jobs, lockedCountry, basePath = '/careers' }: JobCardsProps) {
   const { openModal } = useCVModal()
   const [activeFilter, setActiveFilter] = useState('ALL COUNTRIES')
   const [selectedDepartment, setSelectedDepartment] = useState('ALL DEPARTMENTS')
   const [searchQuery, setSearchQuery] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
-  const [selectedJob, setSelectedJob] = useState<JobItem | null>(null)
-  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false)
-  const [isApplicationModalOpen, setIsApplicationModalOpen] = useState(false)
 
   const uniqueDepartments = ['ALL DEPARTMENTS', ...Array.from(new Set(jobs.map(item => item.department))).sort()]
 
@@ -102,30 +88,6 @@ export default function JobCards({ jobs, lockedCountry }: JobCardsProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const handleViewDetails = (job: JobItem) => {
-    setSelectedJob(job)
-    setIsDetailsModalOpen(true)
-  }
-
-  const handleApply = (job: JobItem) => {
-    setSelectedJob(job)
-    setIsApplicationModalOpen(true)
-  }
-
-  const handleCloseDetailsModal = () => {
-    setIsDetailsModalOpen(false)
-    setSelectedJob(null)
-  }
-
-  const handleCloseApplicationModal = () => {
-    setIsApplicationModalOpen(false)
-    setSelectedJob(null)
-  }
-
-  const handleApplyFromDetails = () => {
-    setIsDetailsModalOpen(false)
-    setIsApplicationModalOpen(true)
-  }
 
   return (
     <section id="careers-jobs" className="bg-white py-16 sm:py-20">
@@ -261,7 +223,7 @@ export default function JobCards({ jobs, lockedCountry }: JobCardsProps) {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="bg-white text-dark-charcoal border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow flex flex-col"
+                className="relative bg-white text-dark-charcoal border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow flex flex-col cursor-pointer"
               >
 
                 <div className="p-6 flex flex-col flex-1">
@@ -275,11 +237,17 @@ export default function JobCards({ jobs, lockedCountry }: JobCardsProps) {
 
                   {/* Title */}
                   <h3 className="text-lg font-bold mb-3">
-                    {item.title}
+                    {/* Stretched link: the whole card opens the job's detail page */}
+                    <Link
+                      href={`${basePath}/${item.slug}`}
+                      className="after:absolute after:inset-0 after:content-[''] hover:text-primary-orange transition-colors"
+                    >
+                      {item.title}
+                    </Link>
                   </h3>
 
                   {/* Summary */}
-                  <p className="text-sm leading-relaxed mb-4 text-gray-700">
+                  <p className="text-sm leading-relaxed mb-4 text-gray-700 line-clamp-2">
                     {item.summary}
                   </p>
 
@@ -295,20 +263,11 @@ export default function JobCards({ jobs, lockedCountry }: JobCardsProps) {
                     </p>
                   )}
 
-                  {/* Apply Link */}
-                  <div className='flex justify-between gap-2 mt-auto'>
-                    <button
-                      onClick={() => handleViewDetails(item)}
-                      className="py-2 px-3 flex uppercase bg-transparent border border-primary-orange text-primary-orange rounded-full items-center gap-2 hover:bg-primary-orange hover:text-white transition-colors text-sm font-semibold"
-                    >
-                      <span>View Details</span>
-                    </button>
-                    <button
-                      onClick={() => handleApply(item)}
-                      className="py-2 px-3 flex uppercase bg-primary-orange text-white rounded-full items-center gap-2 hover:bg-opacity-90 transition-colors text-sm font-semibold"
-                    >
-                      <span>Apply</span>
-                    </button>
+                  {/* View Details: the detail page carries the Apply action */}
+                  <div className='flex mt-auto'>
+                    <Button href={`${basePath}/${item.slug}`} variant="light" size="small" className="relative z-10">
+                      View details
+                    </Button>
                   </div>
                 </div>
               </motion.div>
@@ -335,19 +294,6 @@ export default function JobCards({ jobs, lockedCountry }: JobCardsProps) {
             />
           </motion.div>
         )}
-
-        {/* Modals */}
-        <JobDetailsModal
-          isOpen={isDetailsModalOpen}
-          onClose={handleCloseDetailsModal}
-          job={selectedJob}
-          onApply={handleApplyFromDetails}
-        />
-        <JobApplicationModal
-          isOpen={isApplicationModalOpen}
-          onClose={handleCloseApplicationModal}
-          job={selectedJob}
-        />
       </div>
     </section>
   )

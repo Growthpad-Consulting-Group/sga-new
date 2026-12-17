@@ -129,7 +129,7 @@ export const jobPostingsQuery = groq`
     featured,
     country,
     city,
-    department,
+    "department": department->name,
     employmentType,
     summary,
     responsibilities,
@@ -144,5 +144,23 @@ export const sitemapNewsPostsQuery = groq`
   *[_type == "newsPost" && !(_id in path("drafts.**")) && defined(slug.current)] {
     "slug": slug.current,
     publishedAt
+  }
+`
+
+// Get one open job posting by its URL slug
+export const jobPostingBySlugQuery = groq`
+  *[_type == "jobPosting" && slug.current == $slug && isActive == true && (!defined(applicationDeadline) || applicationDeadline >= now())][0] {
+    _id,
+    title,
+    slug,
+    country,
+    city,
+    "department": department->name,
+    employmentType,
+    summary,
+    responsibilities,
+    requirements,
+    publishedAt,
+    applicationDeadline
   }
 `

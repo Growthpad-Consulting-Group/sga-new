@@ -2,6 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
+import { formatLongDate } from '@/lib/formatDate'
 import { Link } from 'next-view-transitions'
 import { urlFor } from '@/sanity/lib/image'
 
@@ -36,13 +37,7 @@ export default function NewsCard({ item, countryCode }: NewsCardProps) {
     ? countryCode ? `/${countryCode}/news-reports/${slug}` : `/news-reports/${slug}`
     : countryCode ? `/${countryCode}/news-reports` : '/news-reports'
   const imageUrl = item.image || (item.mainImage ? urlFor(item.mainImage).url() : '/images/misc/blog-placeholder')
-  const date = item.date || (item.publishedAt
-    ? new Date(item.publishedAt).toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    : '')
+  const date = item.date || (item.publishedAt ? formatLongDate(item.publishedAt) : '')
 
   return (
     <article

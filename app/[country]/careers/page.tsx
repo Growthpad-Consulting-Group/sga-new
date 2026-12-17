@@ -42,7 +42,7 @@ export default async function CountryCareersPage({ params }: Props) {
                 imageUrl="/images/careers/spa-2146-edit.jpg"
             />
             <div className="relative">
-                <JobCards jobs={jobs} lockedCountry={c.name} />
+                <JobCards jobs={jobs} lockedCountry={c.name} basePath={`/${country}/careers`} />
             </div>
             <FloatingWhatsApp
                 singleCountry={true}

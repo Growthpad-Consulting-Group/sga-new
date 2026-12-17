@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import JobSlugInput from '../components/JobSlugInput'
 
 export default defineType({
   name: 'jobPosting',
@@ -16,6 +17,7 @@ export default defineType({
       title: 'URL Slug',
       type: 'slug',
       options: { source: 'title', maxLength: 96 },
+      components: { input: JobSlugInput },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -40,7 +42,10 @@ export default defineType({
     defineField({
       name: 'department',
       title: 'Department',
-      type: 'string',
+      type: 'reference',
+      to: [{ type: 'department' }],
+      options: { disableNew: false },
+      description: 'Pick a department from the list, or type a new name to create it.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({

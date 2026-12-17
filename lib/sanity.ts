@@ -10,6 +10,7 @@ import {
   certificateDocumentsQuery,
   managementMembersQuery,
   jobPostingsQuery,
+  jobPostingBySlugQuery,
 } from '@/sanity/lib/queries'
 
 export interface ManagementMemberDoc {
@@ -131,4 +132,9 @@ export async function getAllManagementMembers(): Promise<ManagementMemberDoc[]> 
 // Fetch all roles marked open for applications
 export async function getAllJobPostings(): Promise<JobPosting[]> {
   return await client.fetch(jobPostingsQuery)
+}
+
+// Fetch one open job posting by slug
+export async function getJobPostingBySlug(slug: string): Promise<JobPosting | null> {
+  return await client.fetch(jobPostingBySlugQuery, { slug })
 }
