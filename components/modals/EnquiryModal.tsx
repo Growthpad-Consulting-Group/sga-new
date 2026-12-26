@@ -10,6 +10,9 @@ import { individualServicesMenu, corporateServicesMenu } from '@/data/services'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
 import Button from '@/components/ui/Button'
 import type { OpenEnquiryOptions } from '@/contexts/EnquiryModalContext'
+import { compact, honeypotValue, isValidApiPhone, postJson, toApiPhone } from '@/lib/sgaApi'
+import { useRecaptcha } from '@/lib/useRecaptcha'
+import Honeypot from '@/components/forms/Honeypot'
 
 const COUNTRY_NAMES_BY_ROUTE: Record<string, string> = {
   ke: 'Kenya',
@@ -49,6 +52,12 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
   const [isInterestsOpen, setIsInterestsOpen] = useState(false)
   const [isCallbackOpen, setIsCallbackOpen] = useState(false)
   const [callbackData, setCallbackData] = useState({ name: '', email: '', phone: '', country: '' })
+  const [callbackConsent, setCallbackConsent] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  // One reCAPTCHA widget per visible form
+  const enquiryCaptcha = useRecaptcha(isOpen && !isCallbackOpen)
+  const callbackCaptcha = useRecaptcha(isOpen && isCallbackOpen)
   const [formData, setFormData] = useState<FormData>({
     fullName: '',
     email: '',
@@ -119,11 +128,19 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
     }))
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  // The country code alone (for example +254) is filled in automatically; it is not a phone number yet.
+  const phoneTypedIn = (value: string) => value.replace(/\D/g, '').length > 4
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isSubmitting) return
 
     // Validate form (country is chosen in a react-select, so check it here)
-    if (!formData.country || formData.interests.length === 0 || !formData.agreeToContact || !isValidEmail(formData.email)) {
+    if (!formData.fullName || !formData.country || formData.interests.length === 0 || !formData.agreeToContact || !isValidEmail(formData.email) || !formData.additionalDetails.trim()) {
+      return
+    }
+    if (phoneTypedIn(formData.phone) && !isValidApiPhone(formData.phone)) {
+      alert('Please enter a valid phone number')
       return
     }
 
@@ -135,12 +152,49 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
       }
     }
 
-    // Handle form submission here
-    console.log('Form submitted:', { enquiryType, ...formData })
-    // You can add API call here
-    alert('Thank you for your enquiry! We will respond within one business day.')
+    const token = enquiryCaptcha.getToken()
+    if (enquiryCaptcha.enabled && !token) {
+      setSubmitError('Please tick the "I\'m not a robot" box first.')
+      return
+    }
+
+    // Corporate-only answers and the chosen services go in `fields`, under names staff can read.
+    const fields = compact({
+      enquiryType,
+      serviceInterests: formData.interests.join(', '),
+      industry: formData.industry,
+      companySize: formData.companySize,
+      jobTitle: formData.jobTitle,
+    })
+
+    const payload = {
+      ...compact({
+        fullName: formData.fullName,
+        email: formData.email,
+        message: formData.additionalDetails,
+        phone: phoneTypedIn(formData.phone) ? toApiPhone(formData.phone) : '',
+        country: formData.country,
+        company: enquiryType === 'Corporate' ? formData.companyName : '',
+      }),
+      fields,
+      consent: true,
+      captchaToken: token,
+      website: honeypotValue(e.currentTarget),
+    }
+
+    setIsSubmitting(true)
+    setSubmitError('')
+    const result = await postJson('/enquiries', payload)
+    setIsSubmitting(false)
+
+    if (!result.ok) {
+      enquiryCaptcha.reset()
+      setSubmitError(result.fieldErrors.length ? result.fieldErrors.map((f) => f.message).join(' ') : result.message)
+      return
+    }
+
+    alert(`Thank you for your enquiry! We will respond within one business day.${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
     onClose()
-    // Reset form
     setFormData({
       fullName: '',
       email: '',
@@ -157,14 +211,47 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
     setEnquiryType('Individual')
   }
 
-  const handleCallbackSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleCallbackSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!callbackData.country || !isValidEmail(callbackData.email)) return
+    if (isSubmitting) return
+    if (!callbackData.name || !callbackData.country || !isValidEmail(callbackData.email) || !callbackConsent) return
+    if (!isValidApiPhone(callbackData.phone)) {
+      alert('Please enter a valid telephone number')
+      return
+    }
 
-    // Handle callback request here (same as the enquiry form, no backend yet)
-    console.log('Call back requested:', callbackData)
-    alert('Thank you! We will call you back shortly.')
+    const token = callbackCaptcha.getToken()
+    if (callbackCaptcha.enabled && !token) {
+      setSubmitError('Please tick the "I\'m not a robot" box first.')
+      return
+    }
+
+    const payload = {
+      ...compact({
+        fullName: callbackData.name,
+        phone: toApiPhone(callbackData.phone),
+        email: callbackData.email,
+        country: callbackData.country,
+      }),
+      consent: true,
+      captchaToken: token,
+      website: honeypotValue(e.currentTarget),
+    }
+
+    setIsSubmitting(true)
+    setSubmitError('')
+    const result = await postJson('/callbacks', payload)
+    setIsSubmitting(false)
+
+    if (!result.ok) {
+      callbackCaptcha.reset()
+      setSubmitError(result.fieldErrors.length ? result.fieldErrors.map((f) => f.message).join(' ') : result.message)
+      return
+    }
+
+    alert(`Thank you! We will call you back shortly.${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
     setCallbackData({ name: '', email: '', phone: '', country: '' })
+    setCallbackConsent(false)
     setIsCallbackOpen(false)
   }
 
@@ -346,9 +433,27 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                       </div>
                     </div>
 
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        id="callbackConsent"
+                        checked={callbackConsent}
+                        onChange={(e) => setCallbackConsent(e.target.checked)}
+                        required
+                        className="w-5 h-5 shrink-0 text-navy-blue border-gray-300 rounded-sm focus:ring-navy-blue"
+                      />
+                      <label htmlFor="callbackConsent" className="text-sm text-dark-charcoal">
+                        I agree to be contacted by SGA Security regarding my call back request *
+                      </label>
+                    </div>
+
+                    <div ref={callbackCaptcha.containerRef} />
+                    {submitError && <p className="text-red-600 text-sm" role="alert">{submitError}</p>}
+                    <Honeypot />
+
                     <div className="flex flex-wrap gap-3">
-                      <Button type="submit" variant="solid" size="small" arrow={false} className="w-auto">
-                        Submit
+                      <Button type="submit" variant="solid" size="small" arrow={false} className="w-auto" disabled={isSubmitting || !callbackConsent}>
+                        {isSubmitting ? 'Submitting...' : 'Submit'}
                       </Button>
                       <Button
                         variant="light"
@@ -655,11 +760,13 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                   {/* Additional Details */}
                   <div>
                     <label htmlFor="additionalDetails" className="block text-sm font-semibold text-dark-charcoal mb-2">
-                      Additional Details
+                      Message *
                     </label>
                     <textarea
                       id="additionalDetails"
                       name="additionalDetails"
+                      required
+                      maxLength={5000}
                       rows={4}
                       value={formData.additionalDetails}
                       onChange={handleInputChange}
@@ -684,14 +791,18 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
                     </label>
                   </div>
 
+                  <div ref={enquiryCaptcha.containerRef} />
+                  {submitError && <p className="text-red-600 text-sm" role="alert">{submitError}</p>}
+                  <Honeypot />
+
                   <div className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
                     {/* Submit Button */}
                     <button
                       type="submit"
-                      disabled={formData.interests.length === 0 || !formData.agreeToContact}
+                      disabled={isSubmitting || formData.interests.length === 0 || !formData.agreeToContact}
                       className="w-full bg-primary-orange text-white px-6 py-2 rounded-full font-semibold text-sm hover:bg-navy-blue transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed sm:w-auto"
                     >
-                      Submit enquiry
+                      {isSubmitting ? 'Submitting...' : 'Submit enquiry'}
                     </button>
 
                     {/* Note */}

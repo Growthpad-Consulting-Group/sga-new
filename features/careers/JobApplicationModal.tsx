@@ -6,6 +6,12 @@ import { Icon } from '@iconify/react'
 import Button from '@/components/ui/Button'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
 import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation'
+import { compact, honeypotValue, isValidApiPhone, postMultipart, toApiPhone } from '@/lib/sgaApi'
+import { useRecaptcha } from '@/lib/useRecaptcha'
+import Honeypot from '@/components/forms/Honeypot'
+
+const MAX_FILE_BYTES = 5 * 1024 * 1024
+const CV_TYPES = /\.(pdf|docx?)$/i
 
 interface JobApplicationModalProps {
   isOpen: boolean
@@ -26,6 +32,8 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
 
   const [fileError, setFileError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const captcha = useRecaptcha(isOpen)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -38,15 +46,13 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
-      // Check file size (10MB = 10 * 1024 * 1024 bytes)
-      if (file.size > 10 * 1024 * 1024) {
-        setFileError('File size must be less than 10MB')
+      if (file.size > MAX_FILE_BYTES) {
+        setFileError('File size must be 5MB or smaller')
         setFormData(prev => ({ ...prev, cvFile: null }))
         return
       }
-      // Check if it's a PDF
-      if (file.type !== 'application/pdf') {
-        setFileError('Please upload a PDF file')
+      if (!CV_TYPES.test(file.name)) {
+        setFileError('Please upload a PDF, DOC or DOCX file')
         setFormData(prev => ({ ...prev, cvFile: null }))
         return
       }
@@ -65,61 +71,63 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isSubmitting) return
 
-    // Validate form
-    if (!formData.fullName || !isValidEmail(formData.email) || !formData.phone || !formData.country || !formData.cvFile || !formData.agreeToPrivacy) {
+    if (!formData.fullName || !isValidEmail(formData.email) || !isValidApiPhone(formData.phone) || !formData.country || !formData.cvFile || !formData.agreeToPrivacy) {
       alert('Please fill in all required fields')
       return
     }
 
-    setIsSubmitting(true)
-
-    try {
-      // Create FormData for file upload
-      const submitData = new FormData()
-      submitData.append('fullName', formData.fullName)
-      submitData.append('email', formData.email)
-      submitData.append('phone', formData.phone)
-      submitData.append('country', formData.country)
-      submitData.append('coverLetter', formData.coverLetter)
-      submitData.append('cvFile', formData.cvFile)
-      submitData.append('jobTitle', job?.title || '')
-      submitData.append('jobLocation', job?.location || '')
-
-      // Here you would typically send the data to your API
-      // await fetch('/api/job-application', { method: 'POST', body: submitData })
-
-      console.log('Job Application submitted:', {
-        ...formData,
-        jobTitle: job?.title,
-        jobLocation: job?.location
-      })
-
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
-
-      alert(`Thank you for applying to ${job?.title || 'this position'}! We will review your application and get back to you soon.`)
-
-      // Reset form
-      setFormData({
-        fullName: '',
-        email: '',
-        phone: '',
-        country: '',
-        cvFile: null,
-        coverLetter: '',
-        agreeToPrivacy: false,
-      })
-      setFileError('')
-      onClose()
-    } catch (error) {
-      console.error('Error submitting application:', error)
-      alert('There was an error submitting your application. Please try again.')
-    } finally {
-      setIsSubmitting(false)
+    const token = captcha.getToken()
+    if (captcha.enabled && !token) {
+      alert('Please tick the "I\'m not a robot" box first.')
+      return
     }
+
+    // The vacancy slug identifies the job; the API stores it exactly as sent.
+    const fields = compact({
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: toApiPhone(formData.phone),
+      country: formData.country,
+      jobReference: job?.slug,
+      jobTitle: job?.title,
+      coverNote: formData.coverLetter,
+    })
+
+    const data = new FormData()
+    Object.entries(fields).forEach(([name, value]) => data.append(name, String(value)))
+    data.append('cv', formData.cvFile)
+    data.append('consent', 'true')
+    data.append('captchaToken', token)
+    data.append('website', honeypotValue(e.currentTarget))
+
+    setIsSubmitting(true)
+    setSubmitError('')
+    const result = await postMultipart('/job-applications', data)
+    setIsSubmitting(false)
+
+    if (!result.ok) {
+      captcha.reset()
+      setSubmitError(result.fieldErrors.length ? result.fieldErrors.map((f) => f.message).join(' ') : result.message)
+      return
+    }
+
+    alert(`Thank you for applying to ${job?.title || 'this position'}!${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
+
+    setFormData({
+      fullName: '',
+      email: '',
+      phone: '',
+      country: '',
+      cvFile: null,
+      coverLetter: '',
+      agreeToPrivacy: false,
+    })
+    setFileError('')
+    onClose()
   }
 
   const handleClose = () => {
@@ -266,7 +274,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                         type="file"
                         id="cvFile"
                         name="cvFile"
-                        accept=".pdf"
+                        accept=".pdf,.doc,.docx"
                         onChange={handleFileChange}
                         required
                         className="hidden"
@@ -279,7 +287,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                         <span className="text-sm text-gray-600">
                           {formData.cvFile ? formData.cvFile.name : 'Click to upload or drag and drop'}
                         </span>
-                        <span className="text-xs text-gray-500">PDF only, max 10MB</span>
+                        <span className="text-xs text-gray-500">PDF, DOC or DOCX, max 5MB</span>
                       </label>
                     </div>
                     {fileError && (
@@ -319,6 +327,10 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
                     </label>
                   </div>
                 </div>
+
+                <div ref={captcha.containerRef} className="mt-6" />
+                {submitError && <p className="text-red-600 text-sm mt-4" role="alert">{submitError}</p>}
+                <Honeypot />
 
                 {/* Submit Button */}
                 <div className="flex flex-col sm:flex-row gap-4 justify-end mt-8 pt-6 border-t border-gray-200">

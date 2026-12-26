@@ -6,6 +6,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
 import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation'
+import { compact, honeypotValue, isValidApiPhone, postMultipart, toApiPhone } from '@/lib/sgaApi'
+import { useRecaptcha } from '@/lib/useRecaptcha'
+import Honeypot from '@/components/forms/Honeypot'
+
+const MAX_FILE_BYTES = 5 * 1024 * 1024
+const CV_TYPES = /\.(pdf|docx?)$/i
 
 interface CVFormData {
   fullName: string
@@ -45,6 +51,9 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
 
   const [fileError, setFileError] = useState<string>('')
   const [isDraggingFile, setIsDraggingFile] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string>('')
+  const captcha = useRecaptcha(isOpen)
 
   useEffect(() => {
     if (!isOpen) return
@@ -71,14 +80,14 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
   }
 
   const selectCVFile = (file: File) => {
-    if (file.size > 10 * 1024 * 1024) {
-      setFileError('File size must be less than 10MB')
+    if (file.size > MAX_FILE_BYTES) {
+      setFileError('File size must be 5MB or smaller')
       setFormData(prev => ({ ...prev, cvFile: null }))
       return
     }
 
-    if (file.type !== 'application/pdf') {
-      setFileError('Please upload a PDF file')
+    if (!CV_TYPES.test(file.name)) {
+      setFileError('Please upload a PDF, DOC or DOCX file')
       setFormData(prev => ({ ...prev, cvFile: null }))
       return
     }
@@ -107,33 +116,51 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
     }))
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isSubmitting) return
 
-    // Validate form
-    if (!formData.fullName || !isValidEmail(formData.email) || !formData.phone || !formData.country || !formData.jobTitle || !formData.cvFile || !formData.agreeToPrivacy) {
+    if (!formData.fullName || !isValidEmail(formData.email) || !isValidApiPhone(formData.phone) || !formData.country || !formData.jobTitle || !formData.cvFile || !formData.agreeToPrivacy) {
       alert('Please fill in all required fields')
       return
     }
 
-    // Handle form submission here
-    console.log('CV Form submitted:', formData)
-    // You can add API call here to upload the file and submit the form
+    const token = captcha.getToken()
+    if (captcha.enabled && !token) {
+      alert('Please tick the "I\'m not a robot" box first.')
+      return
+    }
 
-    // Create FormData for file upload
-    const submitData = new FormData()
-    submitData.append('fullName', formData.fullName)
-    submitData.append('email', formData.email)
-    submitData.append('phone', formData.phone)
-    submitData.append('country', formData.country)
-    submitData.append('jobTitle', formData.jobTitle)
-    submitData.append('cvFile', formData.cvFile)
-    submitData.append('coverNote', formData.coverNote)
+    const fields = compact({
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: toApiPhone(formData.phone),
+      country: formData.country,
+      areaOfInterest: formData.jobTitle,
+      coverNote: formData.coverNote,
+    })
 
-    alert('Thank you for your application! We will review your CV and get back to you soon.')
+    const data = new FormData()
+    Object.entries(fields).forEach(([name, value]) => data.append(name, String(value)))
+    data.append('cv', formData.cvFile)
+    data.append('consent', 'true')
+    data.append('captchaToken', token)
+    data.append('website', honeypotValue(e.currentTarget))
+
+    setIsSubmitting(true)
+    setSubmitError('')
+    const result = await postMultipart('/cv-submissions', data)
+    setIsSubmitting(false)
+
+    if (!result.ok) {
+      captcha.reset()
+      setSubmitError(result.fieldErrors.length ? result.fieldErrors.map((f) => f.message).join(' ') : result.message)
+      return
+    }
+
+    alert(`${result.message}${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
     onClose()
 
-    // Reset form
     setFormData({
       fullName: '',
       email: '',
@@ -351,14 +378,14 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
                             {formData.cvFile ? formData.cvFile.name : isDraggingFile ? 'Drop your CV here' : 'Choose or drop your CV'}
                           </p>
                           <p className="text-sm text-gray-600">
-                            {formData.cvFile ? `${(formData.cvFile.size / 1024 / 1024).toFixed(2)} MB · PDF` : 'PDF format · Maximum file size 10MB'}
+                            {formData.cvFile ? `${(formData.cvFile.size / 1024 / 1024).toFixed(2)} MB` :'PDF, DOC or DOCX · Maximum file size 5MB'}
                           </p>
                         </div>
                         <input
                           type="file"
                           id="cvFile"
                           name="cvFile"
-                          accept=".pdf,application/pdf"
+                          accept=".pdf,.doc,.docx"
                           required
                           onChange={handleFileChange}
                           className="block w-full sm:w-auto text-sm text-transparent file:mr-0 file:py-2.5 file:px-5 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-orange file:text-white hover:file:bg-navy-blue file:cursor-pointer cursor-pointer"
@@ -406,6 +433,10 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
                     </label>
                   </div>
 
+                  <div ref={captcha.containerRef} />
+                  {submitError && <p className="text-red-600 text-sm" role="alert">{submitError}</p>}
+                  <Honeypot />
+
                   {/* Buttons */}
                   <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-2">
                     <button
@@ -417,10 +448,10 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
                     </button>
                     <button
                       type="submit"
-                      disabled={!formData.agreeToPrivacy || !formData.cvFile || !!fileError}
+                      disabled={isSubmitting || !formData.agreeToPrivacy || !formData.cvFile || !!fileError}
                       className="w-full bg-primary-orange text-white px-7 py-3 rounded-full font-semibold text-base hover:bg-navy-blue transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed sm:w-auto"
                     >
-                      Submit application
+                      {isSubmitting ? 'Submitting...' : 'Submit application'}
                     </button>
                   </div>
                 </form>
