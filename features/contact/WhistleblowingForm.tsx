@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { isValidEmail } from '@/lib/validation'
 import { compact, honeypotValue, isValidApiPhone, postMultipart, toApiPhone } from '@/lib/sgaApi'
-import { useRecaptcha } from '@/lib/useRecaptcha'
+import { CAPTCHA_LOAD_ERROR, useRecaptcha } from '@/lib/useRecaptcha'
 import Honeypot from '@/components/forms/Honeypot'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
@@ -72,6 +72,10 @@ export default function WhistleblowingForm(): React.JSX.Element {
       return
     }
 
+    if (captcha.loadError) {
+      setSubmitError(CAPTCHA_LOAD_ERROR)
+      return
+    }
     const token = captcha.getToken()
     if (captcha.enabled && !token) {
       setSubmitError('Please tick the "I\'m not a robot" box first.')

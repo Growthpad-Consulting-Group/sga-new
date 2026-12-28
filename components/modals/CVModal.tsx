@@ -7,7 +7,7 @@ import { Icon } from '@iconify/react'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
 import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation'
 import { compact, honeypotValue, isValidApiPhone, postMultipart, toApiPhone } from '@/lib/sgaApi'
-import { useRecaptcha } from '@/lib/useRecaptcha'
+import { CAPTCHA_LOAD_ERROR, useRecaptcha } from '@/lib/useRecaptcha'
 import Honeypot from '@/components/forms/Honeypot'
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024
@@ -125,6 +125,10 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
       return
     }
 
+    if (captcha.loadError) {
+      setSubmitError(CAPTCHA_LOAD_ERROR)
+      return
+    }
     const token = captcha.getToken()
     if (captcha.enabled && !token) {
       alert('Please tick the "I\'m not a robot" box first.')
