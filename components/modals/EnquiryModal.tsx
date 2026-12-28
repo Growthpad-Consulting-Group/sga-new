@@ -11,7 +11,7 @@ import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
 import Button from '@/components/ui/Button'
 import type { OpenEnquiryOptions } from '@/contexts/EnquiryModalContext'
 import { compact, honeypotValue, isValidApiPhone, postJson, toApiPhone } from '@/lib/sgaApi'
-import { useRecaptcha } from '@/lib/useRecaptcha'
+import { CAPTCHA_LOAD_ERROR, useRecaptcha } from '@/lib/useRecaptcha'
 import Honeypot from '@/components/forms/Honeypot'
 
 const COUNTRY_NAMES_BY_ROUTE: Record<string, string> = {
@@ -152,6 +152,10 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
       }
     }
 
+    if (enquiryCaptcha.loadError) {
+      setSubmitError(CAPTCHA_LOAD_ERROR)
+      return
+    }
     const token = enquiryCaptcha.getToken()
     if (enquiryCaptcha.enabled && !token) {
       setSubmitError('Please tick the "I\'m not a robot" box first.')
@@ -220,6 +224,10 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
       return
     }
 
+    if (callbackCaptcha.loadError) {
+      setSubmitError(CAPTCHA_LOAD_ERROR)
+      return
+    }
     const token = callbackCaptcha.getToken()
     if (callbackCaptcha.enabled && !token) {
       setSubmitError('Please tick the "I\'m not a robot" box first.')

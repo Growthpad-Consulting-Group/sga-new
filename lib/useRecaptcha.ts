@@ -17,6 +17,9 @@ declare global {
   }
 }
 
+export const CAPTCHA_LOAD_ERROR =
+  "We couldn't load the security check. Please reload the page and try again."
+
 let scriptPromise: Promise<void> | null = null
 
 function loadRecaptchaScript(): Promise<void> {
@@ -51,25 +54,42 @@ export function useRecaptcha(active: boolean) {
   const containerRef = useRef<HTMLDivElement>(null)
   const widgetId = useRef<number | null>(null)
   const [enabled, setEnabled] = useState(false)
+  // True when CAPTCHA should be shown but could not load. Forms must not submit in this state.
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
     if (!active) return
     let cancelled = false
+    setLoadError(false)
 
     ;(async () => {
       const config = await getCaptchaConfig()
-      if (cancelled || !config || config.provider !== 'recaptcha-v2' || !config.siteKey) return
+      if (cancelled) return
+      // SGA has turned CAPTCHA off: nothing to show, and no token is needed.
+      if (config?.provider === 'none') return
+      // Anything else (request failed, unknown provider, missing site key) is an error.
+      if (!config || config.provider !== 'recaptcha-v2' || !config.siteKey) {
+        setLoadError(true)
+        return
+      }
       await loadRecaptchaScript()
-      if (cancelled || !containerRef.current || !window.grecaptcha) return
+      if (cancelled) return
+      if (!containerRef.current || !window.grecaptcha) {
+        setLoadError(true)
+        return
+      }
       containerRef.current.innerHTML = ''
       widgetId.current = window.grecaptcha.render(containerRef.current, { sitekey: config.siteKey })
       setEnabled(true)
-    })().catch(() => setEnabled(false))
+    })().catch(() => {
+      if (!cancelled) setLoadError(true)
+    })
 
     return () => {
       cancelled = true
       widgetId.current = null
       setEnabled(false)
+      setLoadError(false)
     }
   }, [active])
 
@@ -86,5 +106,5 @@ export function useRecaptcha(active: boolean) {
     }
   }, [enabled])
 
-  return { containerRef, enabled, getToken, reset }
+  return { containerRef, enabled, loadError, getToken, reset }
 }
