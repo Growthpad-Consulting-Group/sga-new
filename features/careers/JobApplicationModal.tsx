@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import Button from '@/components/ui/Button'
@@ -9,6 +10,7 @@ import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation
 import { compact, honeypotValue, isValidApiPhone, postMultipart, toApiPhone } from '@/lib/sgaApi'
 import { CAPTCHA_LOAD_ERROR, useRecaptcha } from '@/lib/useRecaptcha'
 import Honeypot from '@/components/forms/Honeypot'
+import { storeSubmissionConfirmation } from '@/lib/submissionConfirmation'
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024
 const CV_TYPES = /\.(pdf|docx?)$/i
@@ -33,6 +35,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
   const [fileError, setFileError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const router = useRouter()
   const captcha = useRecaptcha(isOpen)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -76,7 +79,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
     if (isSubmitting) return
 
     if (!formData.fullName || !isValidEmail(formData.email) || !isValidApiPhone(formData.phone) || !formData.country || !formData.cvFile || !formData.agreeToPrivacy) {
-      alert('Please fill in all required fields')
+      setSubmitError('Please fill in all required fields.')
       return
     }
 
@@ -86,7 +89,7 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
     }
     const token = captcha.getToken()
     if (captcha.enabled && !token) {
-      alert('Please tick the "I\'m not a robot" box first.')
+      setSubmitError('Please tick the "I\'m not a robot" box first.')
       return
     }
 
@@ -119,8 +122,13 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
       return
     }
 
-    alert(`Thank you for applying to ${job?.title || 'this position'}!${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
-
+    storeSubmissionConfirmation({
+      title: 'Application received',
+      message: `Thank you for applying to ${job?.title || 'this position'}. We will be in touch.`,
+      reference: result.reference,
+    })
+    onClose()
+    router.push('/thank-you')
     setFormData({
       fullName: '',
       email: '',
@@ -131,7 +139,6 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
       agreeToPrivacy: false,
     })
     setFileError('')
-    onClose()
   }
 
   const handleClose = () => {

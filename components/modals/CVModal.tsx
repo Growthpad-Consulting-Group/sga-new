@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import CountrySearchSelect from '@/components/ui/CountrySearchSelect'
@@ -9,6 +9,7 @@ import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation
 import { compact, honeypotValue, isValidApiPhone, postMultipart, toApiPhone } from '@/lib/sgaApi'
 import { CAPTCHA_LOAD_ERROR, useRecaptcha } from '@/lib/useRecaptcha'
 import Honeypot from '@/components/forms/Honeypot'
+import { storeSubmissionConfirmation } from '@/lib/submissionConfirmation'
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024
 const CV_TYPES = /\.(pdf|docx?)$/i
@@ -53,6 +54,7 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
   const [isDraggingFile, setIsDraggingFile] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string>('')
+  const router = useRouter()
   const captcha = useRecaptcha(isOpen)
 
   useEffect(() => {
@@ -121,7 +123,7 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
     if (isSubmitting) return
 
     if (!formData.fullName || !isValidEmail(formData.email) || !isValidApiPhone(formData.phone) || !formData.country || !formData.jobTitle || !formData.cvFile || !formData.agreeToPrivacy) {
-      alert('Please fill in all required fields')
+      setSubmitError('Please fill in all required fields.')
       return
     }
 
@@ -131,7 +133,7 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
     }
     const token = captcha.getToken()
     if (captcha.enabled && !token) {
-      alert('Please tick the "I\'m not a robot" box first.')
+      setSubmitError('Please tick the "I\'m not a robot" box first.')
       return
     }
 
@@ -162,8 +164,13 @@ export default function CVModal({ isOpen, onClose, jobTitles }: CVModalProps): R
       return
     }
 
-    alert(`${result.message}${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
+    storeSubmissionConfirmation({
+      title: 'Application received',
+      message: result.message,
+      reference: result.reference,
+    })
     onClose()
+    router.push('/thank-you')
 
     setFormData({
       fullName: '',
