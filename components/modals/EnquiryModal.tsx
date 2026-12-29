@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useBodyScrollLock } from '@/lib/useBodyScrollLock'
 import { isValidEmail, sanitizePhone, phoneWithDialCode } from '@/lib/validation'
 import { individualServicesMenu, corporateServicesMenu } from '@/data/services'
@@ -13,6 +13,7 @@ import type { OpenEnquiryOptions } from '@/contexts/EnquiryModalContext'
 import { compact, honeypotValue, isValidApiPhone, postJson, toApiPhone } from '@/lib/sgaApi'
 import { CAPTCHA_LOAD_ERROR, useRecaptcha } from '@/lib/useRecaptcha'
 import Honeypot from '@/components/forms/Honeypot'
+import { storeSubmissionConfirmation } from '@/lib/submissionConfirmation'
 
 const COUNTRY_NAMES_BY_ROUTE: Record<string, string> = {
   ke: 'Kenya',
@@ -55,6 +56,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
   const [callbackConsent, setCallbackConsent] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const router = useRouter()
   // One reCAPTCHA widget per visible form
   const enquiryCaptcha = useRecaptcha(isOpen && !isCallbackOpen)
   const callbackCaptcha = useRecaptcha(isOpen && isCallbackOpen)
@@ -140,14 +142,14 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
       return
     }
     if (phoneTypedIn(formData.phone) && !isValidApiPhone(formData.phone)) {
-      alert('Please enter a valid phone number')
+      setSubmitError('Please enter a valid phone number.')
       return
     }
 
     // Validate corporate fields if Corporate is selected
     if (enquiryType === 'Corporate') {
       if (!formData.companyName || !formData.jobTitle || !formData.companySize || !formData.industry) {
-        alert('Please fill in all corporate fields')
+        setSubmitError('Please fill in all corporate fields.')
         return
       }
     }
@@ -197,8 +199,13 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
       return
     }
 
-    alert(`Thank you for your enquiry! We will respond within one business day.${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
+    storeSubmissionConfirmation({
+      title: 'Thank you for your enquiry',
+      message: 'We will respond within one business day.',
+      reference: result.reference,
+    })
     onClose()
+    router.push('/thank-you')
     setFormData({
       fullName: '',
       email: '',
@@ -220,7 +227,7 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
     if (isSubmitting) return
     if (!callbackData.name || !callbackData.country || !isValidEmail(callbackData.email) || !callbackConsent) return
     if (!isValidApiPhone(callbackData.phone)) {
-      alert('Please enter a valid telephone number')
+      setSubmitError('Please enter a valid telephone number.')
       return
     }
 
@@ -257,10 +264,16 @@ export default function EnquiryModal({ isOpen, onClose, preset }: EnquiryModalPr
       return
     }
 
-    alert(`Thank you! We will call you back shortly.${result.reference ? `\n\nYour reference: ${result.reference}` : ''}`)
+    storeSubmissionConfirmation({
+      title: 'Thank you',
+      message: 'We will call you back shortly.',
+      reference: result.reference,
+    })
     setCallbackData({ name: '', email: '', phone: '', country: '' })
     setCallbackConsent(false)
     setIsCallbackOpen(false)
+    onClose()
+    router.push('/thank-you')
   }
 
   useBodyScrollLock(isOpen)
