@@ -1,9 +1,17 @@
 // Client for the SGA Website API (see SGA-Website-API-Guide v1.5).
 // The browser key is public by design; the base URL and key come from env so SGA can change them.
 
-const BASE_URL = process.env.NEXT_PUBLIC_SGA_API_BASE_URL || 'https://dsstest.sgasecurity.com/sga-web'
+// No fallback URL: if these are missing, forms stop instead of sending to another environment.
+const BASE_URL = process.env.NEXT_PUBLIC_SGA_API_BASE_URL || ''
 const API_KEY = process.env.NEXT_PUBLIC_SGA_API_KEY || ''
 const API = `${BASE_URL}/api/v1`
+const API_CONFIGURED = Boolean(BASE_URL && API_KEY)
+
+if (!API_CONFIGURED) {
+  console.error('SGA Website API is not configured: set NEXT_PUBLIC_SGA_API_BASE_URL and NEXT_PUBLIC_SGA_API_KEY.')
+}
+
+const NOT_CONFIGURED_MESSAGE = 'This form is temporarily unavailable. Please try again later.'
 
 export interface ApiFieldError {
   field: string
@@ -41,6 +49,10 @@ export const compact = <T extends Record<string, unknown>>(values: T): Partial<T
 }
 
 async function send(path: string, init: RequestInit): Promise<SubmitResult> {
+  if (!API_CONFIGURED) {
+    return { ok: false, error: 'NOT_CONFIGURED', message: NOT_CONFIGURED_MESSAGE, fieldErrors: [] }
+  }
+
   let response: Response
   try {
     response = await fetch(`${API}${path}`, {
@@ -92,6 +104,7 @@ export interface CaptchaConfig {
 
 // Which CAPTCHA to show, and its site key. Read once when a page with a form loads.
 export async function getCaptchaConfig(): Promise<CaptchaConfig | null> {
+  if (!API_CONFIGURED) return null
   try {
     const response = await fetch(`${API}/captcha`, { headers: { 'X-API-Key': API_KEY } })
     if (!response.ok) return null
