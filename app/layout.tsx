@@ -14,6 +14,7 @@ import { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { ViewTransitions } from 'next-view-transitions'
 import SmoothAnchorScroll from '@/components/ui/SmoothAnchorScroll'
+import Analytics from '@/components/analytics/Analytics'
 import { getAllJobPostings } from '@/lib/sanity'
 
 const SITE_NAME = 'SGA Security Group'
@@ -93,6 +94,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         <meta name="geo.placename" content={countryMeta.name} />
       </head>
       <body>
+        <Analytics />
         <SmoothAnchorScroll />
         <CountryProvider country={country}>
           <CountryModalProvider>
