@@ -24,14 +24,14 @@ export default function Footer() {
             <div className="relative">
               <Icon
                 icon="mdi:plus-thick"
-                className="absolute -top-2 -left-2 w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary-orange font-bold"
+                className="absolute -top-2 -left-6 sm:-left-7 md:-left-8 w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary-orange font-bold"
                 style={{ strokeWidth: 3 }}
               />
-              <p className="text-light-grey text-sm sm:text-base pl-5 sm:pl-6 mt-2 leading-relaxed">
+              <p className="text-light-grey text-sm sm:text-base mt-2 leading-relaxed">
                 Integrated security across Kenya, Uganda and Tanzania protecting what matters for people and organizations.
               </p>
             </div>
-            <div className="flex items-center space-x-3 sm:space-x-4 mt-5 sm:mt-6 pl-5 sm:pl-6">
+            <div className="flex items-center space-x-3 sm:space-x-4 mt-5 sm:mt-6">
               {socialLinks.map((social) => (
                 <a
                   key={social.icon}

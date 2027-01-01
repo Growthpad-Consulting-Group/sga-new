@@ -455,8 +455,11 @@ export default function Header() {
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {currentNavItems.map((item) => {
-                  const isRoute = !item.href.startsWith('#')
-                  const isActive = isRoute ? pathname === item.href : false
+                  // The main site has no #services anchor (only country pages do), so the
+                  // mobile SERVICES item goes to the Individual services page instead.
+                  const href = item.dropdownType === 'services' && !isCountryPage ? '/services/individual' : item.href
+                  const isRoute = !href.startsWith('#')
+                  const isActive = isRoute ? pathname === href : false
                   const itemClasses = `group flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${isActive
                     ? 'bg-primary-orange text-white shadow-md shadow-primary-orange/20'
                     : 'bg-light-grey/70 text-dark-charcoal hover:bg-primary-orange/10 hover:text-primary-orange'
@@ -482,14 +485,14 @@ export default function Header() {
 
                   if (isRoute) {
                     return (
-                      <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className={itemClasses}>
+                      <Link key={item.href} href={href} onClick={() => setMobileMenuOpen(false)} className={itemClasses}>
                         {content}
                       </Link>
                     )
                   }
 
                   return (
-                    <a key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className={itemClasses}>
+                    <a key={item.href} href={href} onClick={() => setMobileMenuOpen(false)} className={itemClasses}>
                       {content}
                     </a>
                   )
