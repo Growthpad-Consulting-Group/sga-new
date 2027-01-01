@@ -183,9 +183,6 @@ export default function JobApplicationModal({ isOpen, onClose, job }: JobApplica
               <div className="bg-white p-6 md:p-8 border-b border-gray-200">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm font-semibold uppercase tracking-wide text-primary-orange mb-1">
-                      Apply for position
-                    </p>
                     {job && (
                       <>
                         <h2 className="text-2xl md:text-3xl font-bold text-dark-charcoal mb-1">

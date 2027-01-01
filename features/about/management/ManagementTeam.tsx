@@ -128,7 +128,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                             type="button"
                             onClick={(e) => { e.stopPropagation(); goPrev() }}
                             aria-label="Previous person"
-                            className="absolute bottom-3 left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white shadow-lg hover:bg-black/80 transition-colors sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
+                            className="absolute left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow-lg transition-colors hover:bg-black/80 sm:flex"
                         >
                             <Icon icon="solar:arrow-left-bold" width={20} />
                         </button>
@@ -143,10 +143,19 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="management-bio-name"
-                            className="relative grid max-h-[80dvh] w-full max-w-4xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-white shadow-2xl sm:h-[min(80vh,640px)] sm:grid-cols-[2fr_3fr] sm:grid-rows-none"
+                            className="relative grid max-h-[92dvh] w-full max-w-4xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-white shadow-2xl sm:h-[min(80vh,640px)] sm:grid-cols-[2fr_3fr] sm:grid-rows-none"
                         >
+                            <button
+                                type="button"
+                                onClick={close}
+                                aria-label="Close"
+                                className="absolute right-4 top-4 z-20 flex rounded-full bg-white/90 text-primary-orange shadow-md transition hover:opacity-70"
+                            >
+                                <Icon icon="solar:close-circle-broken" width={28} />
+                            </button>
+
                             {/* Image on the left */}
-                            <div className="relative min-h-72 bg-gray-100 sm:min-h-full">
+                            <div className="relative h-64 shrink-0 bg-gray-100 sm:h-auto sm:min-h-full">
                                 {selected.imageUrl && (
                                     <Image
                                         src={selected.imageUrl}
@@ -156,21 +165,35 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                                         className="object-cover object-top"
                                     />
                                 )}
+
+                                {/* Mobile only: counter and arrows overlaid on the photo */}
+                                <div className="absolute bottom-3 right-4 z-10 flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-white sm:hidden">
+                                    <span className="px-1 text-xs font-medium">
+                                        {selectedIndex + 1} / {members.length}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={(e) => { e.stopPropagation(); goPrev() }}
+                                        aria-label="Previous person"
+                                        className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/15"
+                                    >
+                                        <Icon icon="solar:arrow-left-bold" width={16} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={(e) => { e.stopPropagation(); goNext() }}
+                                        aria-label="Next person"
+                                        className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-white/15"
+                                    >
+                                        <Icon icon="solar:arrow-right-bold" width={16} />
+                                    </button>
+                                </div>
                             </div>
 
                             {/* Data on the right */}
                             <div className="relative flex h-full min-h-0 flex-col">
-                                <button
-                                    type="button"
-                                    onClick={close}
-                                    aria-label="Close"
-                                    className="absolute right-4 top-4 z-10 text-primary-orange transition hover:opacity-70"
-                                >
-                                    <Icon icon="solar:close-circle-broken" width={28} />
-                                </button>
-
                                 <div className="sticky top-0 z-0 bg-white px-7 pt-7 pb-4">
-                                    <p className="mb-4 text-xs text-dark-charcoal/40">
+                                    <p className="mb-4 hidden text-xs text-dark-charcoal/40 sm:block">
                                         {selectedIndex + 1} / {members.length}
                                     </p>
                                     <h2 id="management-bio-name" className="pr-10 text-2xl font-bold text-dark-charcoal">
@@ -187,6 +210,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                                         <p className="text-base leading-7 text-dark-charcoal/50 italic">Bio coming soon.</p>
                                     )}
                                 </div>
+
                             </div>
                         </motion.div>
 
@@ -194,7 +218,7 @@ export default function ManagementTeam({ members }: ManagementTeamProps): React.
                             type="button"
                             onClick={(e) => { e.stopPropagation(); goNext() }}
                             aria-label="Next person"
-                            className="absolute bottom-3 right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white shadow-lg hover:bg-black/80 transition-colors sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
+                            className="absolute right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow-lg transition-colors hover:bg-black/80 sm:flex"
                         >
                             <Icon icon="solar:arrow-right-bold" width={20} />
                         </button>
