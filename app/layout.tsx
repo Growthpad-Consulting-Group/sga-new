@@ -22,6 +22,9 @@ const SITE_DESCRIPTION = 'Professional security services across Kenya, Uganda, a
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
+  verification: {
+    google: '3FNJ5JRN9-6WMC70K8yWC5Q6gEqgJdW90d6S0LvcjYA',
+  },
   title: 'SGA Security Group - Leading Security Solutions in East Africa',
   description: SITE_DESCRIPTION,
   openGraph: {
